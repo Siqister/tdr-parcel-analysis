@@ -1,0 +1,94 @@
+# Roadmap
+
+**Next — Chunk 1.1, prepare and load the local parcel data.** Planned. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering. No implementation work has been verified yet.
+
+## Delivery plan
+
+| Milestone | Outcome | Open questions |
+| --- | --- | --- |
+| 1. Local parcel exploration | Inspect, color, filter and select parcels on a desktop map. | OQ-5 for the map |
+| 2. Zoning tree | Explore the same parcels by zoning while retaining analytical state. | OQ-3 and OQ-5 for the tree |
+| 3. Hosting and storage | Open the app remotely and verify a shared scenario can be written and read. | OQ-1, OQ-2 |
+| 4. Collaborative scenarios | Shortlist parcels together with named groups, notes and manual Save and Reload. | |
+| 5. Clusters and workshop rehearsal | Explore similarity and verify the complete workflow across three views. | OQ-4 and OQ-5 for clusters |
+| 6. Data interchange and refinement | Consider exports and workflow improvements after the MVP. | |
+| 7. Future scope | Keep login and future requests uncommitted. | |
+
+**Schedule risk.** The zoning rules and similarity criteria are still undefined. While preparing the map, identify one example zoning path and a few parcels planners expect to be similar or different. Use those examples to test the rules before building each full view. If the tree stalls, Milestones 3 and 4 can follow the map. Reordering work keeps all three views in scope. Reserve time before the workshop to rehearse on separate computers.
+
+## Milestone 1 — Local parcel exploration
+
+### Chunk 1.1 — Prepare and load the local parcel data
+
+**Status** Planned. **Proposed branch** `feature/1-1-local-parcels`.
+
+Use the [parcel data specification](specs/parcel-data.md) and [R-003, R-006 and R-027](requirements.md). This chunk establishes parcel identity and checks the input for R-006. Full scenario import belongs to Milestone 4.
+
+**Inputs.** Obtain the augmented GIS extract in the project folder. A sample annotation CSV helps check the join but is optional for the first map. Choose the local tooling and browser-readable format after inspecting the extract.
+
+**Acceptance criteria**
+
+- [ ] R-027 — Run the documented preparation step and load its output through a local development server. Report the parcel count and inspect a sample record without hosted parcel storage or a CSV.
+- [ ] R-003 — Compare source and output BBLs and parcel counts. Document any discrepancies for manual review. Check sample geometry locations and attributes against the source.
+- [ ] R-006 — Check that an example annotation resolves to its intended BBL without changing base attributes. An unmatched example must leave the base parcel count unchanged.
+- [ ] Repeat preparation on the same input and verify the same BBL set. Run automated checks on a small fixture for identifier preservation and the unmatched case.
+
+Document the actual commands and field inventory. Defer map styling, scenario editing and hosting.
+
+### Remaining local chunks
+
+| Chunk | Observable result | Requirements |
+| --- | --- | --- |
+| 1.2 Map and layout | Define the desktop layout and visual rules, then display and navigate the study area. | R-001, R-011 |
+| 1.3 Inspection | Inspect a parcel's base attributes in the sidebar. Add notes and memberships in Milestone 4. | R-017 |
+| 1.4 Thematic coloring | Choose an attribute and verify the fills against the legend. | R-014 |
+| 1.5 Filtering | Match a known subset and dim remaining parcels. | R-015 |
+| 1.6 Selection | Select and deselect multiple BBLs independently of filters. | R-016 |
+| 1.7 Integration | Exercise the full extract, including selected parcels outside the filter. Record interaction performance and renderer tradeoffs. | R-011, R-014 through R-017 |
+
+## Milestone 2 — Zoning tree
+
+1. **2.1** Define zoning paths, multiple-branch cases and collapsed branch behavior using example parcels.
+2. **2.2** Prototype the layout at the actual parcel count and assess readability and responsiveness.
+3. **2.3–2.4** Implement the interactive tree and connect it to the common exploration state and sidebar ([D-005](decisions.md)).
+4. **2.5** Switch from map to tree and back. Check the same thematic attribute, matching BBLs and selected BBLs, including a parcel represented in multiple branches if applicable (R-012, R-014 through R-017).
+
+## Milestone 3 — Hosting and storage
+
+Choose hosting, access boundaries and storage for whole scenarios. Deploy the available views. Verify that separate computers can open the same dataset and that one can read a sample scenario saved by the other without an in-app login. Defer the complete editing interface to Milestone 4 (R-002, R-020, R-028).
+
+## Milestone 4 — Collaborative scenarios
+
+Create and switch scenarios, incorporate manually prepared annotation CSVs and implement local editing, named groups, group filtering and manual persistence. Test a matching CSV row against its parcel details (R-003, R-004, R-006). Run the following examples in two independent browser sessions using the [agreed save model](decisions.md).
+
+### Example meeting
+
+1. Alice and Bob open the same scenario in separate desktop browsers. Alice selects parcels P and Q. Bob selects parcel R (R-001, R-005, R-011, R-016).
+2. Alice creates “Shortlist” from P and Q and writes a note on P. She sees **Unsaved changes** until she saves the scenario. Bob still sees his selection of R and neither of Alice's edits (R-007 through R-010, R-024, R-026).
+3. Bob reloads. His selection clears. He sees Alice's group and note, creates “Needs review” from P and R and saves. The sidebar for P lists both groups and the note. Q belongs only to “Shortlist” (R-017, R-018, R-020, R-024, R-025).
+4. Bob selects R, colors parcels by attribute and filters by “Shortlist.” P and Q keep their full-opacity fill. R is dimmed with a contrasting outline. P has no extra annotation badge. Alice's view stays unchanged (R-008, R-014 through R-016, R-022, R-023).
+5. Bob edits the note on P and reloads without saving. The edit disappears along with the unsaved indicator, filter, coloring and selection. Both saved groups and Alice's original note remain (R-025, R-026).
+6. Bob selects Q, creates a third group and switches to an empty scenario without saving. His selection clears. Switching back shows only the two saved groups and the original note in a fresh view (R-005, R-021).
+
+### Overwrite example
+
+In a separate test, Alice and Bob load the same empty scenario. Alice saves a group. Bob adds a note to his older copy and saves without reloading, confirming any optional warning. When Alice reloads, she sees Bob's note and her group is gone (R-024, R-025).
+
+## Milestone 5 — Clusters and MVP rehearsal
+
+1. **5.1** Define similarity attributes, missing-value handling and what filtering does to cluster membership. Check the proposed method against the example parcels.
+2. **5.2** Prototype the computation and layout on the full dataset. Evaluate the last part of OQ-5.
+3. **5.3** Integrate cluster exploration, parcel details, named group filtering, selection and thematic colors (R-013 through R-017, R-022).
+4. **5.4** Rehearse on the hosted app. Select parcels on the map, inspect them in the tree and clusters, return to the map and verify the selection, coloring and filter. Save the shortlist and have a second planner reload and confirm the same BBLs and notes (R-007, R-011 through R-018, R-024, R-025, R-028).
+
+## After the MVP
+
+**Milestone 6** covers export and improvements based on workshop feedback. **Milestone 7** holds uncommitted requests, including login.
+
+## Discovery progress
+
+- [x] Confirm the meeting goal of shortlisting parcels for further investigation (confirmed by the project owner).
+- [x] Define group filtering, parcel details and shared editing access (R-017, R-020, R-022).
+- [x] Agree on manual scenario saves, reloads and overwrite behavior (D-004).
+- [x] Confirm all three views in the MVP and local development on one computer (project owner, D-005 and D-006).
+- [ ] Compare a likely candidate with a parcel the team would skip to guide attribute choices and test cases.

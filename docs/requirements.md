@@ -1,0 +1,62 @@
+# Requirements
+
+**MVP scope.** [Milestones 1–5](roadmap.md) include the interactive map, zoning tree, cluster view, hosting and shared scenarios. Exports, additional refinements and login are outside the current MVP. The letters A–G refer to the original brief.
+
+## Users and constraints
+
+A distributed team of 20 urban planners meets to identify a subset of roughly 10,000 parcels for further investigation. Each planner can use a separate computer. Typically only one or two planners record notes and decisions, though everyone has edit access. Prioritize analysis and visualization while keeping collaboration simple (see the [decision log](decisions.md)).
+
+- R-001 — Planners can complete the workflow in a desktop web browser. Mobile and tablet support are out of scope.
+- R-002 — The MVP workflow can be completed without an in-app login.
+- R-020 — All 20 planners can view and edit every scenario. The team does not need author attribution or an activity history.
+- R-027 — During local development, the app can load parcel data from the project folder on the developer's computer without hosted parcel or scenario storage.
+- R-028 — For the workshop, planners on separate computers can open the hosted app and access the same saved scenarios.
+
+## Data and scenarios (G)
+
+The base data is an augmented MapPLUTO extract covering Uptown and Midtown Manhattan, supplied as a geodatabase or GeoPackage. Updates are expected to be rare. The [parcel data specification](specs/parcel-data.md) separates the base data from scenario annotations.
+
+- R-003 — Scenario annotations join to base parcels by BBL (Borough-Block-Lot). The team assumes one BBL per parcel and one parcel per BBL in the base extract. The team validates the data manually.
+- R-004 — A planner can create a new scenario.
+- R-005 — A planner can switch between existing scenarios. The displayed annotations belong to the active scenario.
+- R-006 — The team can incorporate a manually prepared CSV of scenario annotations by BBL. The CSV supplies no base parcel attributes. The import workflow and shared storage format remain open.
+- R-021 — Loading a scenario starts with its latest saved annotations and default view settings. Switching scenarios discards unsaved notes and group edits and resets the planner's view, coloring, filters and selection.
+
+**Import assumption for review.** If an imported BBL has no corresponding base parcel, skip that row and use the matching rows.
+
+## Shared work and private exploration (D, E)
+
+- R-007 — Planners see each other's saved annotations when they load or reload the scenario. Another planner's save leaves their open copy unchanged.
+- R-008 — Changing one planner's view, thematic coloring, filter or working selection leaves other planners' settings intact.
+- R-009 — A planner can edit one shared note per parcel in the local copy of the active scenario.
+- R-010 — A planner can turn the current selection into a named group in the local copy of the active scenario.
+- R-018 — A parcel can belong to multiple named groups in the same scenario. Creating a second group preserves the first group's membership in the local copy.
+
+## Manual save and reload
+
+- R-019 — Superseded by R-025. Automatic updates are no longer part of the workflow.
+- R-024 — **Save scenario** replaces all saved notes and groups in the active scenario with the planner's local copy. The last successful save wins across the entire scenario, including unrelated edits. Private view settings and working selections stay local.
+- R-025 — **Reload scenario** fetches the latest saved copy of the active scenario, discards all local edits and resets private view settings as in R-021. The app does not automatically merge or fetch other planners' edits.
+- R-026 — **Unsaved changes** appears when local notes or groups have unsaved edits and clears after a successful save, reload or scenario switch. Private view changes alone never trigger it.
+
+An optional warning may alert a planner before overwriting a newer saved copy if the storage solution supports this simply. See [D-004](decisions.md).
+
+## Parcel views (A–F)
+
+- R-011 — A planner can explore parcel geography on an interactive map (A-1).
+- R-012 — A planner can explore parcels in a hierarchy based on zoning rules (A-2, OQ-3).
+- R-013 — A planner can explore parcels grouped by similarity (A-3, OQ-4).
+- R-014 — A planner can use fill color to represent a parcel attribute. The thematic coloring persists across views within a scenario (B).
+- R-015 — A planner can filter by attribute. Matches appear at full opacity and nonmatches remain visible but dimmed. The filter persists across views within a scenario (C).
+- R-016 — A planner can select multiple parcels. A contrasting outline marks each selected parcel, even when its fill is dimmed. The selection persists across views within a scenario (D).
+- R-017 — The parcel detail sidebar shows the parcel's base attributes, note and all named groups it belongs to in the planner's local copy of the active scenario (F).
+- R-022 — A planner can filter by membership in a named group from the active scenario. Members are matches under R-015. Applying the filter leaves the working selection unchanged.
+- R-023 — A saved note or group membership adds no visual marker or styling of its own. Planners inspect annotations in parcel details or explicitly filter by group.
+
+## Open questions
+
+- OQ-1 — Where should the team host the app, base parcels and shared scenarios? Who outside the team, if anyone, should have read or write access?
+- OQ-2 — How should the team import annotation CSVs and store whole scenarios for manual Save and Reload? Should CSV or Google Sheets support ongoing external edits?
+- OQ-3 — Which zoning rules define the tree, and where does a parcel that fits multiple branches appear?
+- OQ-4 — What makes parcels similar? Which attributes matter, and should filtering recompute clusters?
+- OQ-5 — Which rendering tools meet the interaction needs at the estimated parcel count? Evaluate the map, tree and clusters separately in Milestones 1, 2 and 5.

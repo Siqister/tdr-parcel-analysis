@@ -1,0 +1,37 @@
+# Raw and generated project data, anywhere in the tree
+data/
+*.gpkg*
+*.csv
+*.geojson
+
+# Local credentials and configuration
+.env*
+*.env
+*.env.*
+*secret*
+*Secret*
+*SECRET*
+*credential*
+*Credential*
+*CREDENTIAL*
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa*
+id_ed25519*
+.ssh/
+.aws/
+.netrc
+.npmrc
+*.local
+*.token
+.auth/
+.codex/
+
+# Local tooling
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
