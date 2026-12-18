@@ -1,6 +1,6 @@
 # Roadmap
 
-**Next — Chunk 1.1, prepare and load the local parcel data.** Planned. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering. No implementation work has been verified yet.
+**Next — Chunk 1.2, map and layout.** Define the desktop layout and evaluate OQ-5 with the full 16,588 parcels. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -20,20 +20,18 @@
 
 ### Chunk 1.1 — Prepare and load the local parcel data
 
-**Status** Planned. **Proposed branch** `feature/1-1-local-parcels`.
+**Status** Verified locally on 2026-12-18. **Branch** `feature/1-1-local-parcels`.
 
 Use the [parcel data specification](specs/parcel-data.md) and [R-003, R-006 and R-027](requirements.md). This chunk establishes parcel identity and checks the input for R-006. Full scenario import belongs to Milestone 4.
 
-**Inputs.** Obtain the augmented GIS extract in the project folder. A sample annotation CSV helps check the join but is optional for the first map. Choose the local tooling and browser-readable format after inspecting the extract.
+**Verification** — [Commands](../README.md) and [field inventory](specs/parcel-data.md). Tested with Python 3.14.3 and QGIS GDAL 3.13.3.
 
-**Acceptance criteria**
+- [x] R-027 — Headless Chrome loaded 16,588 parcels and displayed the first record and MultiPolygon from localhost after preparation without a CSV.
+- [x] R-003 — All 16,588 unique BBLs and 21 other retained fields matched SQLite. No discrepancies. For output positions 1, 8,294 and 16,587, transform the first exterior ring back with `gdaltransform -s_srs EPSG:4326 -t_srs EPSG:2263` and compare to the source ring by BBL. Vertex counts matched (12, 9, 5). Every sampled vertex was within 0.022 US survey feet of a source vertex.
+- [x] R-006 — All four supplied rows matched. The synthetic fixture preserved both group memberships, skipped an unknown BBL and kept the base record and count unchanged.
+- [x] Repeatability — Two runs with and without CSV checking produced identical SHA-256 digests for the GeoJSON. All four unittest cases passed.
 
-- [ ] R-027 — Run the documented preparation step and load its output through a local development server. Report the parcel count and inspect a sample record without hosted parcel storage or a CSV.
-- [ ] R-003 — Compare source and output BBLs and parcel counts. Document any discrepancies for manual review. Check sample geometry locations and attributes against the source.
-- [ ] R-006 — Check that an example annotation resolves to its intended BBL without changing base attributes. An unmatched example must leave the base parcel count unchanged.
-- [ ] Repeat preparation on the same input and verify the same BBL set. Run automated checks on a small fixture for identifier preservation and the unmatched case.
-
-Document the actual commands and field inventory. Defer map styling, scenario editing and hosting.
+Scenario import stays in Milestone 4. Field choices for the map still need planner feedback.
 
 ### Remaining local chunks
 

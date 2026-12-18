@@ -29,3 +29,7 @@ The MVP includes all three views. Represent selection and filter matches by BBL,
 ## D-006 — Start locally and defer shared storage
 
 The developer will use a local server and project-folder data to test the map and zoning tree before deployment. The GIS extract supplies parcel attributes and geometry. CSV supplies scenario annotations only. This lets exploration proceed while hosting and shared storage remain open. Cross-computer access and persistence still need separate verification in Milestones 3 and 4 ([R-006, R-027 and R-028](requirements.md)).
+
+## D-007 — Prepare GeoJSON locally and use BBL strings
+
+For R-003, R-006 and R-027, use Python and GDAL to convert the existing GeoPackage to WGS 84 GeoJSON. The initial field subset produces about 9.8 MiB, small enough to try directly in the browser. Revisit performance during OQ-5. Compare against SQLite before replacing the output. Normalize integral numeric BBLs to ten-digit strings so CSV and browser keys agree without rounding fractional IDs. Check annotations separately so a CSV cannot overwrite base attributes.

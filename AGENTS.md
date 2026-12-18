@@ -34,4 +34,8 @@ This tool serves one decision process. Prefer the simplest implementation that s
 
 ## Development commands
 
-No install, run, test, lint, type-check or build commands are configured yet. Document each command here when its tooling is added. For documentation changes, check relative links, requirement references and acceptance coverage.
+- Install GDAL if needed with `brew install gdal` or use the existing QGIS bundle. See [setup](README.md).
+- Prepare with `python3 src/prepare.py`. Optionally add `--check-csv data/raw/scenario_1.csv`.
+- Serve with `python3 -m http.server 8000 --bind 127.0.0.1 --directory data/prepared`.
+- Test with `python3 -m unittest discover -s tests -v`.
+- No separate lint, type-check or build commands are configured. For documentation changes, check relative links, requirement references and acceptance coverage.

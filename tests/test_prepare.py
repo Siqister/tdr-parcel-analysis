@@ -1,0 +1,50 @@
+from copy import deepcopy
+from io import StringIO
+import unittest
+
+from src.prepare import FIELDS, bbl, check_groups, validate
+
+
+class ParcelTests(unittest.TestCase):
+    def setUp(self):
+        props = dict.fromkeys(FIELDS)
+        props.update(BBL=1000010001.0, Address="Example", LandUse="01")
+        self.rows = [list(props.values())]
+        self.features = [{
+            "properties": props,
+            "geometry": {"type": "Polygon", "coordinates": [[[0, 0], [1, 0], [1, 1], [0, 0]]]},
+        }]
+
+    def test_preserve_identity_and_attributes(self):
+        keys = validate(self.features, self.rows)
+        self.assertEqual(keys, {"1000010001"})
+        props = self.features[0]["properties"]
+        self.assertEqual(props["BBL"], "1000010001")
+        self.assertEqual(props["LandUse"], "01")
+        self.assertEqual(bbl("0000010001"), "0000010001")
+
+    def test_invalid_ids(self):
+        for value in (None, "", 1000010001.5, "1000010001.0", "123"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                bbl(value)
+
+    def test_reject_discrepancies(self):
+        with self.assertRaisesRegex(ValueError, "Duplicate source"):
+            validate(self.features, self.rows * 2)
+        with self.assertRaisesRegex(ValueError, "Duplicate output"):
+            validate(self.features * 2, self.rows)
+        with self.assertRaisesRegex(ValueError, "Missing"):
+            validate([], self.rows)
+        self.features[0]["properties"]["Address"] = "Changed"
+        with self.assertRaisesRegex(ValueError, "Changed attributes"):
+            validate(self.features, self.rows)
+
+    def test_groups_leave_base_intact(self):
+        keys = validate(self.features, self.rows)
+        original = deepcopy(self.features)
+        stream = StringIO("BBL,group_1,group_2\n1000010001,y,y\n1000010002,,y\n")
+        matched, unmatched = check_groups(stream, keys)
+        self.assertEqual(matched, {"1000010001": {"group_1", "group_2"}})
+        self.assertEqual(unmatched, ["1000010002"])
+        self.assertEqual(keys, {"1000010001"})
+        self.assertEqual(self.features, original)

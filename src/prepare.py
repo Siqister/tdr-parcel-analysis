@@ -1,0 +1,119 @@
+"""Prepare the local map dataset and optionally check the sample group CSV."""
+
+import argparse
+import csv
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import sqlite3
+import subprocess
+import tempfile
+
+SOURCE = Path("data/raw/parcel_v1.gpkg")
+OUTPUT = Path("data/prepared")
+LAYER = "mappluto_26v3_lcpa_clip__mappluto_26v3_clipped"
+FIELDS = (
+    "BBL", "Address", "ZoneDist1", "ZoneDist2", "ZoneDist3", "ZoneDist4",
+    "Overlay1", "Overlay2", "SPDist1", "SPDist2", "SPDist3", "SplitZone",
+    "BldgClass", "LandUse", "LotArea", "BldgArea", "BuiltFAR", "ResidFAR",
+    "CommFAR", "FacilFAR", "AffResFAR", "ManuFAR",
+)
+
+
+def bbl(value):
+    if isinstance(value, float) and value.is_integer():
+        value = int(value)
+    if not re.fullmatch(r"[0-9]{10}", str(value)):
+        raise ValueError(f"Invalid BBL: {value!r}")
+    return str(value)
+
+
+def convert():
+    qgis = Path("/Applications/QGIS.app/Contents")
+    tool = shutil.which("ogr2ogr")
+    env = os.environ.copy()
+    if not tool:
+        tool = qgis / "MacOS/ogr2ogr"
+        env["PROJ_DATA"] = str(qgis / "Resources/qgis/proj")
+    if not Path(tool).exists():
+        raise SystemExit("Install GDAL with ogr2ogr on PATH or QGIS for macOS.")
+    result = subprocess.run([
+        tool, "-f", "GeoJSON", "-t_srs", "EPSG:4326", "-lco", "RFC7946=YES",
+        "-select", ",".join(FIELDS), "/vsistdout/", SOURCE, LAYER,
+    ], env=env, stdout=subprocess.PIPE, check=True)
+    return json.loads(result.stdout)
+
+
+def validate(features, rows):
+    source = {}
+    for value, *attributes in rows:
+        key = bbl(value)
+        if key in source:
+            raise ValueError(f"Duplicate source BBL: {key}")
+        source[key] = attributes
+    if not source:
+        raise ValueError("Empty source layer")
+
+    seen = set()
+    for feature in features:
+        props = feature["properties"]
+        key = bbl(props["BBL"])
+        if key in seen:
+            raise ValueError(f"Duplicate output BBL: {key}")
+        seen.add(key)
+        props["BBL"] = key
+        if key in source and [props[f] for f in FIELDS[1:]] != source[key]:
+            raise ValueError(f"Changed attributes: {key}")
+        geometry = feature["geometry"]
+        if not geometry or not geometry["coordinates"]:
+            raise ValueError(f"Missing geometry: {key}")
+    if seen != source.keys():
+        raise ValueError(f"Missing: {sorted(source.keys() - seen)}, extra: {sorted(seen - source.keys())}")
+    return seen
+
+
+def check_groups(stream, keys):
+    rows = csv.DictReader(stream)
+    groups = ["group_1", "group_2"]
+    if rows.fieldnames != ["BBL", *groups]:
+        raise ValueError("Expected BBL,group_1,group_2")
+    matched, unmatched = {}, []
+    for row in rows:
+        key = bbl(row["BBL"])
+        if key not in keys:
+            unmatched.append(key)
+            continue
+        if any(row[g] not in ("y", "") for g in groups):
+            raise ValueError(f"Expected y or blank for {key}")
+        matched.setdefault(key, set()).update(g for g in groups if row[g] == "y")
+    return matched, unmatched
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check-csv", type=Path)
+    args = parser.parse_args()
+    collection = convert()
+    with sqlite3.connect(f"file:{SOURCE}?mode=ro", uri=True) as db:
+        rows = db.execute(f'SELECT {",".join(FIELDS)} FROM "{LAYER}"')
+        keys = validate(collection["features"], rows)
+
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    target = OUTPUT / "parcels.geojson"
+    with tempfile.TemporaryDirectory(dir=OUTPUT) as tmp:
+        staged = Path(tmp) / target.name
+        with staged.open("w", encoding="utf-8") as file:
+            json.dump(collection, file, separators=(",", ":"), allow_nan=False)
+        staged.replace(target)
+    shutil.copyfile(Path(__file__).with_name("index.html"), OUTPUT / "index.html")
+    print(f"{len(keys):,} parcels verified against source → {target}")
+    if args.check_csv:
+        with args.check_csv.open(encoding="utf-8-sig", newline="") as stream:
+            matched, unmatched = check_groups(stream, keys)
+        print(f"Matched {len(matched)} BBLs. Unmatched: {unmatched}")
+
+
+if __name__ == "__main__":
+    main()
