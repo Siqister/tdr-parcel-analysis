@@ -28,6 +28,16 @@ Open one dropdown at a time. Close on a second click, clicking outside, or Escap
 
 For this mockup, list one row per local `scenario_<number>.csv` filename, in numeric order. Only the number enters the page. No annotations load. Create new scenario stays visible even with an empty list. Sync reserves space for the manual workflow in [D-004](../decisions.md). Save replaces shared annotations and Reload discards local edits (R-024, R-025). The preview makes no storage or synchronization decision.
 
+## Parcel inspection (R-016, R-017, R-031, R-032)
+
+Hover gives a temporary highlight. A click keeps the inspected parcel highlighted while the pointer moves away. Clicking another parcel updates the highlight and panel together. Clicking empty map space or pressing Escape clears inspection. Keep the working selection independent.
+
+Lead with address and BBL. Use compact, collapsible two-column sections below, with each label next to its value. Pair codes with verified descriptions where available. Use the [detail configuration](../../src/config.json) for R-033. Start Overview and Floor area ratio open. Show all populated zoning districts together. Start Zoning details, Buildings & units, Site characteristics, Ownership and Preservation & environment closed. Keep the planner’s expanded sections when moving between parcels. Return to the top when the inspected parcel changes.
+
+Use indigo for hover and a teal fill with a dark outline for the inspected parcel. These are temporary cues for inspection in 1.3. Preserve thematic fills when integrating R-014. Show a dash for missing values and “Address unavailable” for a blank address. Keep zeroes, leading code zeroes and units visible.
+
+In Milestone 4, show the active scenario’s group names as pill-shaped tags and display the parcel’s shared comment (R-009, R-018). Leave both out of 1.3.
+
 ## Land use colors (R-014, R-030)
 
 Show labeled swatches in the Land use preview. Reserve these fills for thematic coloring in 1.4. Use the same category colors in the legend and all views. Mapping raw codes to these categories, mixed uses and missing values remains open for 1.4.

@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current — Chunk 1.3, parcel inspection.** Confirm the inspection gesture, how to clear focus and which fields to show first before implementation. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Current — Chunk 1.4, thematic coloring.** Agree on attributes, color scales, category mapping and missing values before implementation. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -50,11 +50,18 @@ See the [visual specification](specs/visual.md), [renderer decision](decisions.m
 - [x] R-030 — Verified one Scenario 1 row with Sync, the Create new scenario action, both filter previews, the four approved swatches and dismissal with Escape or outside click. All 16,588 parcels remain in the count. Five Python and three Chrome tests passed, including zero and multiple numbered filenames in fixtures.
 - [x] Project owner approved the revised preview and the transition to 1.3. Land use code mapping stays in 1.4, filtering in 1.5 and shared scenario actions in Milestone 4.
 
+### Chunk 1.3 — Parcel inspection
+
+**Status** Verified locally on `codex/1-3-parcel-inspection` and approved by the project owner. See the [visual spec](specs/visual.md), [inventory](specs/geopackage-fields.md) and [configuration guide](../README.md).
+
+- [x] R-017 (base attributes), R-032 — Preparation compared 42 fields across all 16,588 parcels with SQLite. Verified the Central Park parcel (1011110001), including land use 09, lot area 36,590,000 ft², zero built FAR and missing floor count. Shared comment and group tags remain in Milestone 4.
+- [x] R-031 — Chrome checked hover, persistent inspection, replacement with 1011300001 (7 floors and 1.84 built FAR), Escape and clearing on empty map space. Check independence from multi-selection again in 1.6.
+- [x] R-033 — Verified ten initially visible rows under address and BBL, five closed sections and a custom configuration with a hidden field and changed label. Six Python tests and five Chrome tests passed.
+
 ### Remaining local chunks
 
 | Chunk | Observable result | Requirements |
 | --- | --- | --- |
-| 1.3 Inspection | Inspect a parcel's base attributes in the sidebar. Add notes and memberships in Milestone 4. | R-017 |
 | 1.4 Thematic coloring | Choose an attribute and verify the fills against the legend. | R-014 |
 | 1.5 Filtering | Match a known subset and dim remaining parcels. | R-015 |
 | 1.6 Selection | Select and deselect multiple BBLs independently of filters. | R-016 |

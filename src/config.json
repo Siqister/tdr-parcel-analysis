@@ -1,0 +1,80 @@
+{
+  "sections": [
+    {
+      "title": "Overview",
+      "open": true,
+      "fields": [
+        {"key": "ZoneDist1", "label": "Zoning", "also": ["ZoneDist2", "ZoneDist3", "ZoneDist4"]},
+        {"key": "LandUse", "label": "Land use"},
+        {"key": "LotArea", "label": "Lot area", "unit": "ft²"},
+        {"key": "BldgArea", "label": "Building area", "unit": "ft²"}
+      ]
+    },
+    {
+      "title": "Floor area ratio (FAR)",
+      "open": true,
+      "fields": [
+        {"key": "BuiltFAR", "label": "Built"},
+        {"key": "ResidFAR", "label": "Residential"},
+        {"key": "CommFAR", "label": "Commercial"},
+        {"key": "FacilFAR", "label": "Community facility"},
+        {"key": "AffResFAR", "label": "Affordable residential"},
+        {"key": "ManuFAR", "label": "Manufacturing"}
+      ]
+    },
+    {
+      "title": "Zoning details",
+      "open": false,
+      "fields": [
+        {"key": "Overlay1", "label": "Overlays", "also": ["Overlay2"]},
+        {"key": "SPDist1", "label": "Special districts", "also": ["SPDist2", "SPDist3"]},
+        {"key": "SplitZone", "label": "Split zoning"},
+        {"key": "LtdHeight", "label": "Limited height"},
+        {"key": "MIHOption1", "label": "MIH option 1"},
+        {"key": "MIHOption2", "label": "MIH option 2"},
+        {"key": "MIHOption3", "label": "MIH option 3"},
+        {"key": "MIHOption4", "label": "MIH option 4"},
+        {"key": "TrnstZone", "label": "Transit zone"}
+      ]
+    },
+    {
+      "title": "Buildings & units",
+      "open": false,
+      "fields": [
+        {"key": "BldgClass", "label": "Building class"},
+        {"key": "NumBldgs", "label": "Buildings"},
+        {"key": "NumFloors", "label": "Floors"},
+        {"key": "UnitsRes", "label": "Residential units"},
+        {"key": "UnitsTotal", "label": "Total units"},
+        {"key": "YearBuilt", "label": "Year built"}
+      ]
+    },
+    {
+      "title": "Site characteristics",
+      "open": false,
+      "fields": [
+        {"key": "LotFront", "label": "Lot frontage", "unit": "ft"},
+        {"key": "LotDepth", "label": "Lot depth", "unit": "ft"},
+        {"key": "IrrLotCode", "label": "Irregular lot"},
+        {"key": "Easements", "label": "Easements"}
+      ]
+    },
+    {
+      "title": "Ownership",
+      "open": false,
+      "fields": [
+        {"key": "OwnerName", "label": "Owner"},
+        {"key": "OwnerType", "label": "Owner type"}
+      ]
+    },
+    {
+      "title": "Preservation & environment",
+      "open": false,
+      "fields": [
+        {"key": "Landmark", "label": "Landmark"},
+        {"key": "HistDist", "label": "Historic district"},
+        {"key": "EDesigNum", "label": "E-designation"}
+      ]
+    }
+  ]
+}

@@ -25,12 +25,14 @@ Use the same BBL representation in the prepared dataset, CSV reader and working 
 
 [Preparation commands](../../README.md) read layer `mappluto_26v3_lcpa_clip__mappluto_26v3_clipped` in EPSG:2263 (US survey feet). The 16,588 MultiPolygons become longitude, latitude coordinates in degrees in `data/prepared/parcels.geojson` (RFC 7946). For verification see the [roadmap](../roadmap.md).
 
-The initial subset keeps identity, zoning, classification and development measures for inspection. All fields support details. Proposed uses for R-014 and R-015 are listed below, pending planner review. Missing counts refer to null or blank values in this extract, in field order. Preserve nulls, zeroes and code strings as supplied.
+See the [complete GeoPackage inventory](geopackage-fields.md) for all source columns and coverage.
+
+The original 22 fields below are part of the 42-field inspection extract. The initial subset keeps identity, zoning, classification and development measures for inspection. All fields support details. Proposed uses for R-014 and R-015 are listed below, pending planner review. Missing counts refer to null or blank values in this extract, in field order. Preserve nulls, zeroes and code strings as supplied.
 
 | Field | Label and unit | Output type | Missing | Proposed additional use |
 | --- | --- | --- | --- | --- |
 | BBL | Borough-block-lot identifier | string | 0 | Exact filter |
-| Address | Street address | string | 6 | Text filter |
+| Address | Street address | string | 12 (6 null, 6 spaces only) | Text filter |
 | ZoneDist1–4 | Zoning districts | string | 0, 14908, 16548, 16585 | Color, filter |
 | Overlay1–2 | Commercial overlays | string | 14432, 16573 | Color, filter |
 | SPDist1–3 | Special purpose districts | string | 10605, 16455, 16588 | Color, filter |
@@ -43,3 +45,9 @@ The initial subset keeps identity, zoning, classification and development measur
 | AffResFAR, ManuFAR | Affordable residential and manufacturing floor area ratios (unitless) | number | 0, 0 | Color, filter |
 
 The source BBL is REAL. Reject fractional, missing, malformed or duplicate base IDs. Store ten ASCII digits as text. The sample CSV has a BBL and two independent membership flags, group_1 and group_2. A y in both means membership in both, and blank means absent. There is no note column. The check reports unmatched IDs separately and writes no annotations. OQ-2 remains open for notes, import and storage.
+
+## Inspection additions (R-017, R-032, R-033)
+
+The [field inventory](geopackage-fields.md) records types and populated counts for all 42 fields. The additional 20 cover ownership, buildings and units, site characteristics, preservation, zoning and environmental designations. The [configuration](../../src/config.json) defines their labels and units. BBL and Address are required even if every optional section is removed.
+
+Use the [NYC PLUTO dictionary](https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/bytes/pluto_datadictionary.pdf) for land use and documented ownership codes. The [Finance building classification table](https://www.nyc.gov/assets/finance/jump/hlpbldgcode.html) supplies the broad building family by first letter. Retain the complete class code. Leave unverified values such as ownership code S in source form. The code descriptions are independent of the proposed thematic palette.

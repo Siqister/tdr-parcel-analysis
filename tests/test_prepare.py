@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from src.prepare import FIELDS, bbl, check_groups, scenario_numbers, validate
+from src.prepare import FIELDS, bbl, check_groups, configured_fields, scenario_numbers, validate
 
 
 class ParcelTests(unittest.TestCase):
@@ -40,6 +40,15 @@ class ParcelTests(unittest.TestCase):
         self.features[0]["properties"]["Address"] = "Changed"
         with self.assertRaisesRegex(ValueError, "Changed attributes"):
             validate(self.features, self.rows)
+
+    def test_config_fields(self):
+        field = {"key": "ZoneDist1", "label": "Districts", "also": ["ZoneDist2"]}
+        config = {"sections": [{"title": "Zoning", "open": True, "fields": [field]}]}
+        self.assertEqual(configured_fields(config), ("BBL", "Address", "ZoneDist1", "ZoneDist2"))
+        for invalid in ["BBL", "ZoneDist2", "name,geom"]:
+            field["key"] = invalid
+            with self.assertRaises(ValueError):
+                configured_fields(config)
 
     def test_scenario_preview_names(self):
         with TemporaryDirectory() as tmp:

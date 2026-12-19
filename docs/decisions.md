@@ -49,3 +49,11 @@ Use [OpenFreeMap](https://openfreemap.org/quick_start/) for grayscale street con
 The design review confirmed the four regions in D-008 and replaced the earlier visual direction with the [analytics precedent](specs/precedent-1.webp). Use compact white dropdowns, subtle rules and a quiet empty sidebar (R-029, R-030). Preview the four [land use colors](specs/visual.md) in the menu so planners can review them before R-014 assigns colors to parcels.
 
 The local preview uses numbered scenario filenames as stand-ins for available scenarios. Keep the per-row Sync button inactive until the manual Save and Reload workflow is implemented. D-004 still applies.
+
+## D-011 — Separate inspection from working selection
+
+Planners can inspect one parcel at a time without changing their shortlist (R-016, R-031). A click keeps the details visible as the pointer moves to the sidebar. Use compact sections and pair codes with their descriptions to help planners interpret source values (R-032). Keep the [sidebar](specs/visual.md) focused on base attributes until Milestone 4 adds the active scenario’s comment and group tags (R-017).
+
+## D-012 — Share field names between preparation and inspection
+
+Use [config.json](../src/config.json) to specify the optional source fields and their sidebar presentation (R-033). Keep BBL and Address fixed for parcel identity. Preparation verifies the field names against the GeoPackage. Labels and grouping can change without editing JavaScript. In 1.5 consider referencing the same keys for filters. Filter types and behavior remain open.

@@ -1,3 +1,5 @@
+import { enableInspection } from "./inspection.js"
+
 const count = document.querySelector("#count")
 const notice = document.querySelector("[role=alert]")
 const fit = document.querySelector("#fit")
@@ -17,7 +19,8 @@ for (const menu of document.querySelectorAll("header details")) {
     if (!menu.contains(event.target)) menu.open = false
   })
   menu.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
+    if (event.key === "Escape" && menu.open) {
+      event.stopPropagation()
       menu.open = false
       menu.querySelector("summary").focus()
     }
@@ -50,13 +53,18 @@ function labels(layer, minzoom, layout) {
 }
 
 const parcelColor = getComputedStyle(document.body).getPropertyValue("--color-parcel").trim()
+const inspected = ["boolean", ["feature-state", "inspected"], false]
+const hovered = ["boolean", ["feature-state", "hover"], false]
 const lots = [
   { id: "parcels", type: "fill", source: "lots",
-    paint: { "fill-color": parcelColor, "fill-opacity": 0.8, "fill-antialias": false } },
+    paint: { "fill-color": ["case", inspected, "#24af99", hovered, "#6865cd", parcelColor], "fill-opacity": 0.8, "fill-antialias": false } },
   { id: "boundaries", type: "line", source: "lots",
     paint: { "line-color": "#434472",
       "line-opacity": ["interpolate", ["linear"], ["zoom"], 11, 0.1, 13, 0.28, 16, 1],
       "line-width": ["interpolate", ["linear"], ["zoom"], 11, 0.25, 15, 0.8, 18, 1.4] } },
+  { id: "inspection", type: "line", source: "lots",
+    paint: { "line-color": ["case", inspected, "#005347", "#302c94"],
+      "line-width": ["case", inspected, 3, hovered, 2, 0] } },
 ]
 
 async function start() {
@@ -92,6 +100,10 @@ async function start() {
           filter: ["match", ["get", "class"], ["suburb", "neighbourhood", "borough", "quarter", "city"], true, false], maxzoom: 15 },
       ],
     },
+  })
+  enableInspection(map, data.features).catch(error => {
+    console.error(error)
+    showNotice("Could not load parcel details. Check config.json and reload.")
   })
   map.touchZoomRotate.disableRotation()
   map.keyboard.disableRotation()

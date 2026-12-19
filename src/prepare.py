@@ -14,12 +14,24 @@ import tempfile
 SOURCE = Path("data/raw/parcel_v1.gpkg")
 OUTPUT = Path("data/prepared")
 LAYER = "mappluto_26v3_lcpa_clip__mappluto_26v3_clipped"
-FIELDS = (
-    "BBL", "Address", "ZoneDist1", "ZoneDist2", "ZoneDist3", "ZoneDist4",
-    "Overlay1", "Overlay2", "SPDist1", "SPDist2", "SPDist3", "SplitZone",
-    "BldgClass", "LandUse", "LotArea", "BldgArea", "BuiltFAR", "ResidFAR",
-    "CommFAR", "FacilFAR", "AffResFAR", "ManuFAR",
-)
+
+def configured_fields(config):
+    fields = ["BBL", "Address"]
+    for section in config["sections"]:
+        if not section["title"] or not isinstance(section["open"], bool):
+            raise ValueError("Each section needs a title and a boolean open setting")
+        for field in section["fields"]:
+            if not field["label"] or not isinstance(field.get("hidden", False), bool):
+                raise ValueError("Expected a label and optional boolean hidden setting")
+            for key in [field["key"], *field.get("also", [])]:
+                if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", key) or key in fields:
+                    raise ValueError(f"Invalid or repeated field: {key}")
+                fields.append(key)
+    return tuple(fields)
+
+
+CONFIG = Path(__file__).with_name("config.json")
+FIELDS = configured_fields(json.loads(CONFIG.read_text(encoding="utf-8")))
 
 
 def bbl(value):
@@ -113,7 +125,8 @@ def prepare_app():
     page = (src / "index.html").read_text(encoding="utf-8")
     page = page.replace("{{scenario_numbers}}", scenario_numbers(SOURCE.parent))
     (OUTPUT / "index.html").write_text(page, encoding="utf-8")
-    shutil.copyfile(src / "map.js", OUTPUT / "map.js")
+    for name in ("map.js", "inspection.js", "config.json"):
+        shutil.copyfile(src / name, OUTPUT / name)
     for name in ("maplibre-gl.js", "maplibre-gl.css", "LICENSE.txt"):
         shutil.copyfile(library / name, OUTPUT / name)
     shutil.copyfile(font / "files/dm-sans-latin-wght-normal.woff2", OUTPUT / "dm-sans.woff2")
@@ -124,8 +137,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check-csv", type=Path)
     args = parser.parse_args()
-    collection = convert()
     with sqlite3.connect(f"file:{SOURCE}?mode=ro", uri=True) as db:
+        columns = {row[1] for row in db.execute(f'PRAGMA table_info("{LAYER}")')}
+        unknown = set(FIELDS) - (columns - {"geom"})
+        if unknown:
+            raise ValueError(f"Unknown attribute(s) in config.json: {sorted(unknown)}")
+        collection = convert()
         rows = db.execute(f'SELECT {",".join(FIELDS)} FROM "{LAYER}"')
         keys = validate(collection["features"], rows)
 

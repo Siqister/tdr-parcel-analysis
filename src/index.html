@@ -69,7 +69,14 @@
   <main class="grid min-h-0 grid-cols-[clamp(280px,25vw,420px)_1fr]">
     <aside aria-labelledby="details" class="overflow-auto border-r border-rule p-6">
       <h1 id="details" class="font-semibold">Parcel details</h1>
-      <p class="mt-3 text-sm text-muted">No parcel selected</p>
+      <p id="empty" class="mt-3 text-sm text-muted">No parcel selected</p>
+      <div id="inspection" hidden>
+        <div aria-live="polite" class="py-4">
+          <h2 id="address" class="text-lg font-semibold tracking-tight"></h2>
+          <p class="mt-1 text-sm text-muted">BBL <span id="bbl" class="tabular-nums text-ink"></span></p>
+        </div>
+        <div id="sections"></div>
+      </div>
       <p hidden role="alert" class="mt-5 rounded-lg bg-surface p-3 text-sm"></p>
     </aside>
 
