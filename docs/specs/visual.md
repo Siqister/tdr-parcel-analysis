@@ -28,13 +28,19 @@ Open one dropdown at a time. Close on a second click, clicking outside, or Escap
 
 For this mockup, list one row per local `scenario_<number>.csv` filename, in numeric order. Only the number enters the page. No annotations load. Create new scenario stays visible even with an empty list. Sync reserves space for the manual workflow in [D-004](../decisions.md). Save replaces shared annotations and Reload discards local edits (R-024, R-025). The preview makes no storage or synchronization decision.
 
-## Parcel inspection (R-016, R-017, R-031, R-032)
+## Parcel selection and inspection (R-016, R-017, R-032, R-038 through R-041)
 
-Hover gives a temporary highlight. A click keeps the inspected parcel highlighted while the pointer moves away. Clicking another parcel updates the highlight and panel together. Clicking empty map space or pressing Escape clears inspection. Keep the working selection independent.
+Hover highlights a parcel temporarily. Click to select one parcel, even when dimmed. Shift-click adds or removes one parcel. Click empty map space or press Escape to clear. Escape dismisses an open menu or cancels drawing first.
+
+Float the view selector and **Select by area** in one row 20 px from the top and left of the visualization. Match their heights and leave 12 px between them. Allow future selection actions such as naming the selection to extend the row to the right. While active, show a dark button, crosshair, marked corners, solid edges, dashed preview, translucent fill and a short instruction. Click corners and double-click to finish a polygon with at least three noncollinear points. Escape or a second button click cancels. Return to navigation after either completion or cancellation.
+
+Use the centroid of the full geometry in map coordinates, weighting separate parts by area and subtracting holes. Include boundary points. Apply current filters at completion. Replace the selection unless Shift is held when activating the tool, starting the polygon or finishing it. In that case keep all previous BBLs and add matches once. In the future tree and cluster views use displayed parcel positions and count each BBL once.
+
+Show “No parcel selected” for an empty set. For two or more, show only the formatted count (“2 parcels selected”) and Clear selection below the heading. One parcel opens its details.
 
 Lead with address and BBL. Use compact, collapsible two-column sections below, with each label next to its value. Pair codes with verified descriptions where available. Use the [detail configuration](../../src/config.json) for R-033. Start Overview and Floor area ratio open. Show all populated zoning districts together. Start Zoning details, Buildings & units, Site characteristics, Ownership and Preservation & environment closed. Keep the planner’s expanded sections when moving between parcels. Return to the top when the inspected parcel changes.
 
-Use an indigo outline on hover and a thicker dark teal outline for the inspected parcel. Preserve thematic fills. Show a dash for missing values and “Address unavailable” for a blank address. Keep zeroes, leading code zeroes and units visible.
+Use an indigo outline on hover and a thicker dark teal outline with a white halo for each selected parcel, including dimmed parcels. Preserve thematic fills. Show a dash for missing values and “Address unavailable” for a blank address. Keep zeroes, leading code zeroes and units visible.
 
 In Milestone 4, show the active scenario’s group names as pill-shaped tags and display the parcel’s shared comment (R-009, R-018). Leave both out of 1.3.
 
@@ -71,7 +77,7 @@ Drag or use arrow keys to pan. Use the wheel, double click, plus or minus to zoo
 Verify at the sketch size and on a smaller laptop with the actual dataset. Check full extent, legible lot boundaries at high zoom, pan, zoom, fit, resize, and behavior with no basemap or missing local data. Record the map part of OQ-5 in the [roadmap](../roadmap.md).
 
 
-## Attribute filters (R-008, R-015, R-031, R-034, R-036, R-037)
+## Attribute filters (R-008, R-015, R-034, R-036, R-037, R-038)
 
 In the same scrolling row, place checkboxes beside categorical swatches. Use the configured land use groups. Landmark and Historic district match the presence of a recorded value. Owner type, Special district and Split zoning are filter-only. Keep the funnel icon and coloring outline independent.
 

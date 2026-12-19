@@ -1,5 +1,5 @@
 import { setupAttributes } from "./coloring.js"
-import { enableInspection } from "./inspection.js"
+import { enableSelection } from "./selection.js"
 
 const count = document.querySelector("#count")
 const notice = document.querySelector("[role=alert]")
@@ -55,7 +55,7 @@ function labels(layer, minzoom, layout) {
 }
 
 const parcelColor = getComputedStyle(document.body).getPropertyValue("--color-parcel").trim()
-const inspected = ["boolean", ["feature-state", "inspected"], false]
+const selected = ["boolean", ["feature-state", "selected"], false]
 const hovered = ["boolean", ["feature-state", "hover"], false]
 const dimmed = ["boolean", ["feature-state", "dimmed"], false]
 const opacity = ["case", dimmed, 0.15, 1]
@@ -66,9 +66,12 @@ const lots = [
     paint: { "line-color": "#434472",
       "line-opacity": ["interpolate", ["linear"], ["zoom"], 11, ["*", opacity, 0.1], 13, ["*", opacity, 0.28], 16, opacity],
       "line-width": ["interpolate", ["linear"], ["zoom"], 11, 0.25, 15, 0.8, 18, 1.4] } },
-  { id: "inspection", type: "line", source: "lots",
-    paint: { "line-color": ["case", inspected, "#005347", "#302c94"],
-      "line-width": ["case", inspected, 3, hovered, 2, 0] } },
+  { id: "selection-halo", type: "line", source: "lots",
+    paint: { "line-color": "#fff", "line-width": ["interpolate", ["linear"], ["zoom"], 12, ["case", selected, 2, 0], 15, ["case", selected, 5, 0]] } },
+  { id: "selection", type: "line", source: "lots",
+    paint: { "line-color": ["case", selected, "#005347", "#302c94"],
+      "line-width": ["interpolate", ["linear"], ["zoom"],
+        12, ["case", selected, 1.2, hovered, 1, 0], 15, ["case", selected, 3, hovered, 2, 0]] } },
 ]
 
 async function start() {
@@ -115,7 +118,7 @@ async function start() {
   map = new maplibregl.Map({
     container: "map", bounds, fitBoundsOptions: { padding: 48 },
     canvasContextAttributes: { antialias: true },
-    minZoom: 9, maxZoom: 20, dragRotate: false, pitchWithRotate: false,
+    minZoom: 9, maxZoom: 20, boxZoom: false, dragRotate: false, pitchWithRotate: false,
     maxPitch: 0, touchPitch: false, attributionControl: false,
     style: {
       version: 8,
@@ -133,7 +136,7 @@ async function start() {
       ],
     },
   })
-  enableInspection(map, data.features, config.sections)
+  enableSelection(map, data.features, config.sections, () => matches)
   map.touchZoomRotate.disableRotation()
   map.keyboard.disableRotation()
   map.addControl(new maplibregl.ScaleControl({ unit: "imperial" }), "bottom-left")
@@ -156,6 +159,7 @@ async function start() {
   map.on("sourcedata", event => {
     if (event.sourceId !== "lots" || !event.isSourceLoaded || !fit.disabled) return
     if (!matches) count.textContent = data.features.length.toLocaleString("en-US") + " parcels"
+    document.querySelector("#select-area").disabled = false
     fit.disabled = plus.disabled = minus.disabled = false
   })
 }

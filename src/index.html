@@ -81,6 +81,10 @@
     <aside aria-labelledby="details" class="overflow-auto border-r border-rule p-6">
       <h1 id="details" class="font-semibold">Parcel details</h1>
       <p id="empty" class="mt-3 text-sm text-muted">No parcel selected</p>
+      <div id="multiple" hidden class="mt-4">
+        <p id="selected-count" aria-live="polite" class="font-medium tabular-nums"></p>
+        <button id="clear-selection" class="mt-3 rounded-lg border border-rule px-3 py-2 text-sm hover:bg-surface">Clear selection</button>
+      </div>
       <div id="inspection" hidden>
         <div aria-live="polite" class="py-4">
           <h2 id="address" class="text-lg font-semibold tracking-tight"></h2>
@@ -93,20 +97,35 @@
 
     <section aria-label="Visualization" class="relative isolate min-w-0 bg-[#f2f2f2]">
       <div id="map" class="absolute! inset-0"></div>
-      <div class="absolute left-5 top-5 flex gap-0.5 rounded-full border border-rule bg-surface p-1 shadow-sm" role="group" aria-label="Parcel views">
-        <span aria-current="true" class="view bg-white shadow-sm">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 5 6-3 8 3 6-3v17l-6 3-8-3-6 3zM8 2v17m8-14v17"/></svg>Map
-        </span>
-        <button disabled class="view" title="Zoning tree is not yet available">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M12 8v4H5v4m7-4h7v4"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>Zoning tree
-        </button>
-        <button disabled class="view" title="Clusters are not yet available">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="7" cy="8" r="4"/><circle cx="17.5" cy="6" r="2.5"/><circle cx="15" cy="17" r="5"/><circle cx="4" cy="17" r="1.5"/></svg>Clusters
+      <div class="pointer-events-none absolute left-5 top-5 z-10 flex gap-3 [&>*]:pointer-events-auto">
+        <div class="flex gap-0.5 rounded-full border border-rule bg-surface p-1 shadow-sm" role="group" aria-label="Parcel views">
+          <span aria-current="true" class="view bg-white shadow-sm">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 5 6-3 8 3 6-3v17l-6 3-8-3-6 3zM8 2v17m8-14v17"/></svg>Map
+          </span>
+          <button disabled class="view" title="Zoning tree is not yet available">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M12 8v4H5v4m7-4h7v4"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>Zoning tree
+          </button>
+          <button disabled class="view" title="Clusters are not yet available">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="7" cy="8" r="4"/><circle cx="17.5" cy="6" r="2.5"/><circle cx="15" cy="17" r="5"/><circle cx="4" cy="17" r="1.5"/></svg>Clusters
+          </button>
+        </div>
+        <button disabled id="select-area" aria-pressed="false" title="Select by area · Hold Shift to add"
+          class="floating flex items-center gap-2 rounded-full px-4 text-sm font-medium hover:bg-surface aria-pressed:bg-ink aria-pressed:text-white">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 6 12-2 3 12-12 4z"/><g fill="white"><circle cx="5" cy="6" r="2.2"/><circle cx="17" cy="4" r="2.2"/><circle cx="20" cy="16" r="2.2"/><circle cx="8" cy="20" r="2.2"/></g></svg>
+          Select by area
         </button>
       </div>
       <div class="absolute right-6 top-5 grid justify-items-center text-xs font-bold" aria-label="North is up">
         N
         <svg aria-hidden="true" class="h-8 w-6" viewBox="0 0 24 32"><path fill="#fff" d="M12 2 3 29l9-5 9 5Z"/><path fill="currentColor" d="M12 2v22l-9 5Z"/></svg>
+      </div>
+      <div id="drawing" hidden class="absolute inset-0 cursor-crosshair select-none">
+        <svg aria-hidden="true" class="pointer-events-none size-full text-indigo-800">
+          <polygon fill="currentColor" fill-opacity=".13" fill-rule="evenodd" stroke-dasharray="5 4"/>
+          <polyline stroke-width="2.5"/>
+          <g fill="white" stroke-width="2"></g>
+        </svg>
+        <p class="floating pointer-events-none absolute bottom-10 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-2 text-sm" aria-live="polite"></p>
       </div>
       <div class="absolute bottom-12 right-5 grid gap-3" role="group" aria-label="Map navigation">
         <button disabled id="fit" class="floating tool" aria-label="Fit study area" title="Fit study area">

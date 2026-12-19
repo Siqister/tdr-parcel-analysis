@@ -1,0 +1,164 @@
+import { buildPanel } from "./inspection.js"
+
+// Translate to a local origin before computing signed triangle areas.
+// Exterior rings contribute area, interior rings subtract it, regardless of winding.
+export function centroid(geometry, project) {
+  const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates
+  const origin = project(polygons[0][0][0])
+  let total = 0, x = 0, y = 0
+  for (const polygon of polygons) {
+    polygon.forEach((ring, index) => {
+      let area = 0, mx = 0, my = 0
+      let ax = 0, ay = 0
+      for (const coordinate of ring) {
+        const point = project(coordinate)
+        const bx = point.x - origin.x, by = point.y - origin.y
+        const cross = ax * by - bx * ay
+        area += cross
+        mx += (ax + bx) * cross
+        my += (ay + by) * cross
+        ax = bx
+        ay = by
+      }
+      const sign = Math.sign(area) * (index ? -1 : 1)
+      total += sign * area
+      x += sign * mx
+      y += sign * my
+    })
+  }
+  return total ? { x: origin.x + x / (3 * total), y: origin.y + y / (3 * total) } : origin
+}
+
+export function contains(vertices, { x, y }) {
+  let inside = false
+  let a = vertices.at(-1)
+  for (const b of vertices) {
+    const cross = (x - a.x) * (b.y - a.y) - (y - a.y) * (b.x - a.x)
+    if (cross === 0 && (x - a.x) * (x - b.x) <= 0 && (y - a.y) * (y - b.y) <= 0) return true
+    if ((a.y > y) !== (b.y > y) && (cross < 0) === (b.y > a.y)) inside = !inside
+    a = b
+  }
+  return inside
+}
+
+export function areaSelection(points, vertices, matches, previous, add) {
+  const next = new Set(add ? previous : [])
+  for (const [id, point] of points) {
+    if ((!matches || matches.has(id)) && contains(vertices, point)) next.add(id)
+  }
+  return next
+}
+
+export function enableSelection(map, features, sections, getMatches) {
+  const parcels = new Map(features.map(({ properties }) => [properties.BBL, properties]))
+  const show = buildPanel(sections, parcels)
+  let selected = new Set()
+  let hovered = null
+  function hover(id) {
+    if (hovered === id) return
+    if (hovered) map.removeFeatureState({ source: "lots", id: hovered }, "hover")
+    hovered = id
+    if (id) map.setFeatureState({ source: "lots", id }, { hover: true })
+    map.getCanvas().style.cursor = id ? "pointer" : ""
+  }
+  function select(next) {
+    hover(null)
+    for (const id of selected) {
+      if (!next.has(id)) map.removeFeatureState({ source: "lots", id }, "selected")
+    }
+    for (const id of next) {
+      if (!selected.has(id)) map.setFeatureState({ source: "lots", id }, { selected: true })
+    }
+    selected = next
+    show(selected)
+  }
+  function hit(event) {
+    if (!map.getLayer("parcels")) return null
+    const [feature] = map.queryRenderedFeatures(event.point, { layers: ["parcels"] })
+    return feature?.properties.BBL ?? null
+  }
+
+  map.on("mousemove", event => hover(hit(event)))
+  map.on("mouseout", () => hover(null))
+  map.on("movestart", () => hover(null))
+  map.on("click", event => {
+    const id = hit(event)
+    if (!id) return select(new Set())
+    const next = new Set(event.originalEvent.shiftKey ? selected : [])
+    if (next.has(id)) next.delete(id)
+    else next.add(id)
+    select(next)
+  })
+  document.querySelector("#clear-selection").onclick = () => select(new Set())
+
+  const button = document.querySelector("#select-area")
+  const drawing = document.querySelector("#drawing")
+  const hint = drawing.querySelector("p")
+  const project = coord => maplibregl.MercatorCoordinate.fromLngLat(coord)
+  let centers
+  let vertices = []
+  let additive = false
+
+  function draw(pointer) {
+    const points = vertices.map(v => map.project(v))
+    const coords = points.map(p => p.x + "," + p.y)
+    drawing.querySelector("polyline").setAttribute("points", coords.join(" "))
+    if (pointer) coords.push(pointer.x + "," + pointer.y)
+    drawing.querySelector("polygon").setAttribute("points", coords.join(" "))
+  }
+  function mode(on) {
+    hover(null)
+    vertices = []
+    additive = false
+    drawing.hidden = !on
+    button.setAttribute("aria-pressed", String(on))
+    drawing.querySelector("g").replaceChildren()
+    hint.textContent = "Click corners · Double-click to finish · Shift to add · Esc to cancel"
+    draw()
+  }
+  button.onclick = event => {
+    map.stop()
+    mode(drawing.hidden)
+    additive = event.shiftKey
+  }
+  map.on("move", () => {
+    if (drawing.hidden) return
+    draw()
+    drawing.querySelectorAll("circle").forEach((circle, i) => {
+      const point = map.project(vertices[i])
+      circle.setAttribute("cx", point.x)
+      circle.setAttribute("cy", point.y)
+    })
+  })
+  drawing.onmousemove = event => draw({ x: event.offsetX, y: event.offsetY })
+  drawing.onclick = event => {
+    if (event.detail > 1) return
+    const last = vertices.length && map.project(vertices.at(-1))
+    if (last && Math.hypot(last.x - event.offsetX, last.y - event.offsetY) < 1) return
+    if (!vertices.length) additive ||= event.shiftKey
+    vertices.push(map.unproject([event.offsetX, event.offsetY]))
+    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle")
+    circle.setAttribute("cx", event.offsetX)
+    circle.setAttribute("cy", event.offsetY)
+    circle.setAttribute("r", 4)
+    drawing.querySelector("g").append(circle)
+    draw()
+  }
+  drawing.ondblclick = event => {
+    const polygon = vertices.map(project)
+    const [a, b] = polygon
+    if (polygon.length < 3 || !polygon.some(c =>
+      Math.abs((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)) > 1e-18)) {
+      hint.textContent = "Draw at least three corners · Double-click to finish · Esc to cancel"
+      return
+    }
+    centers ??= features.map(f => [f.properties.BBL, centroid(f.geometry, project)])
+    select(areaSelection(centers, polygon, getMatches(), selected, additive || event.shiftKey))
+    mode(false)
+  }
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return
+    if (drawing.hidden) select(new Set())
+    else mode(false)
+  })
+}

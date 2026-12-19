@@ -18,7 +18,11 @@ python3 src/prepare.py
 python3 -m http.server 8000 --bind 127.0.0.1 --directory data/prepared
 ```
 
-Open [the local map](http://127.0.0.1:8000/). Drag to pan, scroll to zoom and use the four corners button to fit the study area. The scenario menu, filter area, detail panel and view selector show the [desktop layout](docs/specs/visual.md). Scroll the attribute row or use its arrows. Open a dropdown to see the legend and toggle Color by. Choose None to restore a uniform fill. Click a parcel to inspect it. Click another parcel to replace it, or clear inspection with Escape or a click on empty map space. Preparation lists the numbers from local `data/raw/scenario_<number>.csv` filenames. It leaves the annotations out of the app. Stop the server with Ctrl+C.
+Open [the local map](http://127.0.0.1:8000/). Drag to pan, scroll to zoom and use the four corners button to fit the study area. The scenario menu, filter area, detail panel and view selector show the [desktop layout](docs/specs/visual.md). Scroll the attribute row or use its arrows. Open a dropdown to see the legend and toggle Color by. Choose None to restore a uniform fill.
+
+Click a parcel to see its details. Shift-click to add or remove a parcel. Choose **Select by area**, click polygon corners and double-click to finish. The polygon selects matching parcels by centroid. Hold Shift when finishing to add to your selection. Escape cancels a drawing. When navigating, press Escape or click empty map space to clear the selection.
+
+Preparation lists the numbers from local `data/raw/scenario_<number>.csv` filenames. It leaves the annotations out of the app. Stop the server with Ctrl+C.
 
 Run `npm ci` on initial setup and after dependency changes. Preparation verifies and replaces the GeoJSON, compiles Tailwind and copies the app, font and map library into the served directory. Repeat preparation after changing the extract or frontend. The [OpenFreeMap](https://openfreemap.org/quick_start/) basemap needs internet access. Street tiles and labels can fail independently of the local parcel layer.
 

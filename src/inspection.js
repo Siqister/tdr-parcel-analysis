@@ -38,7 +38,7 @@ function display(field, parcel) {
   return values.join(", ")
 }
 
-function buildPanel(sections) {
+export function buildPanel(sections, parcels) {
   const panel = document.querySelector("#inspection")
   const rows = []
   for (const section of sections) {
@@ -61,47 +61,16 @@ function buildPanel(sections) {
     document.querySelector("#sections").append(group)
   }
 
-  return parcel => {
+  return selected => {
+    const parcel = selected.size === 1 ? parcels.get(selected.values().next().value) : null
+    document.querySelector("#multiple").hidden = selected.size < 2
+    document.querySelector("#selected-count").textContent = number.format(selected.size) + " parcels selected"
     document.querySelector("aside").scrollTop = 0
-    document.querySelector("#empty").hidden = Boolean(parcel)
+    document.querySelector("#empty").hidden = selected.size !== 0
     panel.hidden = !parcel
     if (!parcel) return
     document.querySelector("#address").textContent = parcel.Address?.trim() || "Address unavailable"
     document.querySelector("#bbl").textContent = parcel.BBL
     for (const { field, cell } of rows) cell.textContent = display(field, parcel)
   }
-}
-
-export function enableInspection(map, features, sections) {
-  const show = buildPanel(sections)
-  const parcels = new Map(features.map(({ properties }) => [properties.BBL, properties]))
-  const state = { hover: null, inspected: null }
-  function highlight(key, id) {
-    if (state[key] === id) return
-    if (state[key]) map.removeFeatureState({ source: "lots", id: state[key] }, key)
-    state[key] = id
-    if (id) map.setFeatureState({ source: "lots", id }, { [key]: true })
-  }
-
-  function hit(event) {
-    if (!map.getLayer("parcels")) return null
-    const [feature] = map.queryRenderedFeatures(event.point, { layers: ["parcels"] })
-    return feature?.properties.BBL ?? null
-  }
-  function hover(id) {
-    highlight("hover", id)
-    map.getCanvas().style.cursor = id ? "pointer" : ""
-  }
-  function inspect(id) {
-    hover(null)
-    highlight("inspected", id)
-    show(parcels.get(id))
-  }
-  map.on("mousemove", event => hover(hit(event)))
-  map.on("mouseout", () => hover(null))
-  map.on("movestart", () => hover(null))
-  map.on("click", event => inspect(hit(event)))
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") inspect(null)
-  })
 }

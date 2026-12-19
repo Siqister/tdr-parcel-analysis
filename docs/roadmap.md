@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current — Chunk 1.6, multi-selection.** Confirm area selection and deselection rules before implementation. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Current — Chunk 1.7, integration and performance verification.** Map selection is approved. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -55,7 +55,7 @@ See the [visual specification](specs/visual.md), [renderer decision](decisions.m
 **Status** Verified locally on `codex/1-3-parcel-inspection` and approved by the project owner. See the [visual spec](specs/visual.md), [inventory](specs/geopackage-fields.md) and [configuration guide](../README.md).
 
 - [x] R-017 (base attributes), R-032 — Preparation compared 42 fields across all 16,588 parcels with SQLite. Verified the Central Park parcel (1011110001), including land use 09, lot area 36,590,000 ft², zero built FAR and missing floor count. Shared comment and group tags remain in Milestone 4.
-- [x] R-031 — Chrome checked hover, persistent inspection, replacement with 1011300001 (7 floors and 1.84 built FAR), Escape and clearing on empty map space. Check independence from multi-selection again in 1.6.
+- [x] R-031 — Chrome checked hover, persistent inspection, replacement with 1011300001 (7 floors and 1.84 built FAR), Escape and clearing on empty map space. Chunk 1.6 supersedes separate inspection with R-038 and R-040.
 - [x] R-033 — Verified ten initially visible rows under address and BBL, five closed sections and a custom configuration with a hidden field and changed label. Six Python tests and five Chrome tests passed.
 
 ### Chunk 1.4 — Thematic coloring
@@ -73,13 +73,22 @@ See the [visual specification](specs/visual.md), [renderer decision](decisions.m
 - [x] R-015, R-034 — In Chrome, mixed use or commercial matched 6,676 parcels. Adding built FAR ≤ 4 produced 2,856, matching the full-extract calculation. Both indicators appeared on Land use. Dimmed Central Park remained inspectable.
 - [x] R-036 — Verified secondary districts (C6-1 matched 3, R8 matched 1,832), special district TA (264), missing ownership, split zoning, preservation flags, typed bounds and missing values. Exercised all six sliders by mouse at 1024 × 700.
 - [x] R-037 — With the same FAR limit the land use menu showed 2,137 mixed use, 719 commercial and 5,763 residential. Clearing Land use left 9,901 matches. Including unknown FAR added seven. Global reset kept the inspected parcel and coloring. Seven Python tests, five JavaScript unit tests and nine Chrome tests passed.
-- [ ] Check working selection independence in 1.6 and filter persistence when additional views arrive. Named groups remain in Milestone 4.
+- [ ] Check filter persistence when additional views arrive. Named groups remain in Milestone 4.
+
+### Chunk 1.6 — Map selection
+
+**Status** Verified locally on `codex/1-6-selection` and approved by the project owner. See the [interaction rules](specs/visual.md) and [decision D-015](decisions.md). Seven Python tests, eight JavaScript unit tests and eleven Chrome tests passed.
+
+- [x] R-038, R-040 — In Chrome, Shift-click grew the selection from one to two and back to one. The count gave way to details for BBL 1011300001. Clear selection, empty space and Escape restored the empty panel.
+- [x] R-039 — At 1440 × 1024 and 1024 × 700, Chrome verified the area button aligns with the view selector with a 12 px gap and clears the north arrow. Toggling it off cancels drawing.
+- [x] R-039 — Tested concave polygons, boundaries, holes and multipart centroids. Cancelling an unfinished polygon retained Central Park. A smaller polygon selected 813 parcels and an enclosing polygon selected all 16,588.
+- [x] R-016, R-037, R-039 — Checked selection outlines on the map. With Commercial active, an enclosing polygon selected 2,412 parcels. Shift kept the previously selected park for 2,413. Clearing filters preserved the selected count.
+- [ ] R-016, R-041 — Verify shared selection and area drawing in the tree and clusters in Milestones 2 and 5.
 
 ### Remaining local chunks
 
 | Chunk | Observable result | Requirements |
 | --- | --- | --- |
-| 1.6 Selection | Select and deselect multiple BBLs independently of filters. | R-016 |
 | 1.7 Integration | Exercise the full extract, including selected parcels outside the filter. Record interaction performance and renderer tradeoffs. | R-011, R-014 through R-017 |
 
 ## Milestone 2 — Zoning tree
@@ -87,7 +96,7 @@ See the [visual specification](specs/visual.md), [renderer decision](decisions.m
 1. **2.1** Define zoning paths, multiple-branch cases and collapsed branch behavior using example parcels.
 2. **2.2** Prototype the layout at the actual parcel count and assess readability and responsiveness.
 3. **2.3–2.4** Implement the interactive tree and connect it to the common exploration state and sidebar ([D-005](decisions.md)).
-4. **2.5** Switch from map to tree and back. Check the same thematic attribute, matching BBLs and selected BBLs, including a parcel represented in multiple branches if applicable (R-012, R-014 through R-017).
+4. **2.5** Draw a selection polygon in the tree (R-041). Switch from map to tree and back. Check the same thematic attribute, matching BBLs and selected BBLs, including a parcel represented in multiple branches if applicable (R-012, R-014 through R-017).
 
 ## Milestone 3 — Hosting and storage
 
@@ -101,7 +110,7 @@ Create and switch scenarios, incorporate manually prepared annotation CSVs and i
 
 1. Alice and Bob open the same scenario in separate desktop browsers. Alice selects parcels P and Q. Bob selects parcel R (R-001, R-005, R-011, R-016).
 2. Alice creates “Shortlist” from P and Q and writes a note on P. She sees **Unsaved changes** until she saves the scenario. Bob still sees his selection of R and neither of Alice's edits (R-007 through R-010, R-024, R-026).
-3. Bob reloads. His selection clears. He sees Alice's group and note, creates “Needs review” from P and R and saves. The sidebar for P lists both groups and the note. Q belongs only to “Shortlist” (R-017, R-018, R-020, R-024, R-025).
+3. Bob reloads. His selection clears. He sees Alice's group and note, creates “Needs review” from P and R and saves. Bob selects P alone. Its sidebar lists both groups and the note. Q belongs only to “Shortlist” (R-017, R-018, R-020, R-024, R-025).
 4. Bob selects R, colors parcels by attribute and filters by “Shortlist.” P and Q keep their full-opacity fill. R is dimmed with a contrasting outline. P has no extra annotation badge. Alice's view stays unchanged (R-008, R-014 through R-016, R-022, R-023).
 5. Bob edits the note on P and reloads without saving. The edit disappears along with the unsaved indicator, filter, coloring and selection. Both saved groups and Alice's original note remain (R-025, R-026).
 6. Bob selects Q, creates a third group and switches to an empty scenario without saving. His selection clears. Switching back shows only the two saved groups and the original note in a fresh view (R-005, R-021).
@@ -114,7 +123,7 @@ In a separate test, Alice and Bob load the same empty scenario. Alice saves a gr
 
 1. **5.1** Define similarity attributes, missing-value handling and what filtering does to cluster membership. Check the proposed method against the example parcels.
 2. **5.2** Prototype the computation and layout on the full dataset. Evaluate the last part of OQ-5.
-3. **5.3** Integrate cluster exploration, parcel details, named group filtering, selection and thematic colors (R-013 through R-017, R-022).
+3. **5.3** Integrate cluster exploration, parcel details, named group filtering, polygon selection in cluster coordinates and thematic colors (R-013 through R-017, R-022, R-041).
 4. **5.4** Rehearse on the hosted app. Select parcels on the map, inspect them in the tree and clusters, return to the map and verify the selection, coloring and filter. Save the shortlist and have a second planner reload and confirm the same BBLs and notes (R-007, R-011 through R-018, R-024, R-025, R-028).
 
 ## After the MVP

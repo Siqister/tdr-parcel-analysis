@@ -50,7 +50,7 @@ The design review confirmed the four regions in D-008 and replaced the earlier v
 
 The local preview uses numbered scenario filenames as stand-ins for available scenarios. Keep the per-row Sync button inactive until the manual Save and Reload workflow is implemented. D-004 still applies.
 
-## D-011 — Separate inspection from working selection
+## D-011 — Separate inspection from working selection (superseded in part by D-015)
 
 Planners can inspect one parcel at a time without changing their shortlist (R-016, R-031). A click keeps the details visible as the pointer moves to the sidebar. Use compact sections and pair codes with their descriptions to help planners interpret source values (R-032). Keep the [sidebar](specs/visual.md) focused on base attributes until Milestone 4 adds the active scenario’s comment and group tags (R-017).
 
@@ -69,3 +69,9 @@ Configure scales separately from sidebar presentation in [config.json](../src/co
 A planner choosing another land use should see how many parcels would qualify under the current FAR and site constraints. Apply OR within an attribute, AND across attributes and omit only the current attribute when computing its option counts. Keep the color breaks stable so a color means the same thing as filters change (R-014, R-036, R-037).
 
 Use every zoning district for matching. The extract includes 1,680 parcels with multiple districts, including three parcels with C6-1 only as a secondary district. Keep one primary color per parcel. Maintain private matches by BBL and dim nonmatches through map feature state so inspection still works for nonmatches (R-008, R-015, R-031).
+
+## D-015 — Drive the sidebar from the working selection
+
+A single set of BBLs keeps the outlines, count and detail panel consistent. This replaces the independent inspection state in D-011 and retains its field and annotation rules (R-038, R-040).
+
+Use each full parcel’s area-weighted centroid so touching a corner of a large parcel does not select it. Restrict new area hits to filter matches to support shortlisting. A direct click can still inspect a dimmed parcel. Shift adds area hits without dropping earlier selections. Reserve Shift for selection by disabling the map’s box zoom. The tree and clusters will supply their own display positions to the same containment and BBL rules (R-016, R-039, R-041).
