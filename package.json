@@ -1,6 +1,7 @@
 {
   "name": "tdr-parcel-analysis",
   "private": true,
+  "type": "module",
   "scripts": {
     "css": "tailwindcss -i src/style.css -o data/prepared/style.css --minify",
     "test": "node --test tests/*.test.mjs"

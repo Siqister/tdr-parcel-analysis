@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current — Chunk 1.4, thematic coloring.** Agree on attributes, color scales, category mapping and missing values before implementation. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Current — Chunk 1.5, filtering.** Confirm filter controls, matching rules and reset behavior before implementation. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -58,11 +58,18 @@ See the [visual specification](specs/visual.md), [renderer decision](decisions.m
 - [x] R-031 — Chrome checked hover, persistent inspection, replacement with 1011300001 (7 floors and 1.84 built FAR), Escape and clearing on empty map space. Check independence from multi-selection again in 1.6.
 - [x] R-033 — Verified ten initially visible rows under address and BBL, five closed sections and a custom configuration with a hidden field and changed label. Six Python tests and five Chrome tests passed.
 
+### Chunk 1.4 — Thematic coloring
+
+**Status** Verified locally on `codex/1-4-thematic-coloring` and approved by the project owner. See [visual rules](specs/visual.md) and [configuration](../README.md).
+
+- [x] R-014, R-035 — Exercised ten attributes in Chrome. Evaluated MapLibre expressions on all 16,588 records. Land use counts include 8,207 residential, 4,264 mixed and 36 missing. Zoning shows 68 primary codes. Verified five quantile classes for each area field and built FAR, and 573 missing years including zeros.
+- [x] R-034, R-035 — Tested scrolling, menu placement at 1024 px, switching attributes and restoring uniform fill while retaining inspection. Six Python, three scale and six browser tests passed.
+- [ ] Connect the funnel to active filters in 1.5 and verify both indicators together. Verify coloring across views as each new view is implemented.
+
 ### Remaining local chunks
 
 | Chunk | Observable result | Requirements |
 | --- | --- | --- |
-| 1.4 Thematic coloring | Choose an attribute and verify the fills against the legend. | R-014 |
 | 1.5 Filtering | Match a known subset and dim remaining parcels. | R-015 |
 | 1.6 Selection | Select and deselect multiple BBLs independently of filters. | R-016 |
 | 1.7 Integration | Exercise the full extract, including selected parcels outside the filter. Record interaction performance and renderer tradeoffs. | R-011, R-014 through R-017 |

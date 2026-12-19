@@ -72,10 +72,8 @@ function buildPanel(sections) {
   }
 }
 
-export async function enableInspection(map, features) {
-  const response = await fetch("./config.json", { cache: "no-store" })
-  if (!response.ok) throw new Error("Missing detail configuration")
-  const show = buildPanel((await response.json()).sections)
+export function enableInspection(map, features, sections) {
+  const show = buildPanel(sections)
   const parcels = new Map(features.map(({ properties }) => [properties.BBL, properties]))
   const state = { hover: null, inspected: null }
   function highlight(key, id) {

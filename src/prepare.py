@@ -27,6 +27,18 @@ def configured_fields(config):
                 if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", key) or key in fields:
                     raise ValueError(f"Invalid or repeated field: {key}")
                 fields.append(key)
+    coloring = config.get("coloring")
+    if coloring:
+        keys = set()
+        for attr in coloring["attributes"]:
+            key = attr["key"]
+            if key not in fields or key in keys:
+                raise ValueError(f"Unknown or repeated coloring attribute: {key}")
+            if attr["scale"] not in ("categories", "distinct", "presence", "quantile", "continuous"):
+                raise ValueError(f"Unknown color scale for {key}")
+            keys.add(key)
+        if coloring["default"] is not None and coloring["default"] not in keys:
+            raise ValueError("Unknown default coloring attribute")
     return tuple(fields)
 
 
@@ -125,7 +137,7 @@ def prepare_app():
     page = (src / "index.html").read_text(encoding="utf-8")
     page = page.replace("{{scenario_numbers}}", scenario_numbers(SOURCE.parent))
     (OUTPUT / "index.html").write_text(page, encoding="utf-8")
-    for name in ("map.js", "inspection.js", "config.json"):
+    for name in ("map.js", "inspection.js", "coloring.js", "config.json"):
         shutil.copyfile(src / name, OUTPUT / name)
     for name in ("maplibre-gl.js", "maplibre-gl.css", "LICENSE.txt"):
         shutil.copyfile(library / name, OUTPUT / name)

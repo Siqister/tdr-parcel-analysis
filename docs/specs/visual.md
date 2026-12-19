@@ -24,7 +24,7 @@ Use the [analytics precedent](precedent-1.webp) for its white surfaces, restrain
 
 ### Preview behavior (R-030)
 
-Open one dropdown at a time. Close on a second click, clicking outside, or Escape. Escape returns focus to the trigger. The preview options, Sync and Create new scenario are disabled. Opening menus never changes the parcels, map extent or scenario.
+Open one dropdown at a time. Close on a second click, clicking outside, or Escape. Escape returns focus to the trigger. Sync and Create new scenario are disabled. Attribute menus now follow R-034. Opening menus never changes the parcels, map extent or scenario.
 
 For this mockup, list one row per local `scenario_<number>.csv` filename, in numeric order. Only the number enters the page. No annotations load. Create new scenario stays visible even with an empty list. Sync reserves space for the manual workflow in [D-004](../decisions.md). Save replaces shared annotations and Reload discards local edits (R-024, R-025). The preview makes no storage or synchronization decision.
 
@@ -34,24 +34,37 @@ Hover gives a temporary highlight. A click keeps the inspected parcel highlighte
 
 Lead with address and BBL. Use compact, collapsible two-column sections below, with each label next to its value. Pair codes with verified descriptions where available. Use the [detail configuration](../../src/config.json) for R-033. Start Overview and Floor area ratio open. Show all populated zoning districts together. Start Zoning details, Buildings & units, Site characteristics, Ownership and Preservation & environment closed. Keep the planner’s expanded sections when moving between parcels. Return to the top when the inspected parcel changes.
 
-Use indigo for hover and a teal fill with a dark outline for the inspected parcel. These are temporary cues for inspection in 1.3. Preserve thematic fills when integrating R-014. Show a dash for missing values and “Address unavailable” for a blank address. Keep zeroes, leading code zeroes and units visible.
+Use an indigo outline on hover and a thicker dark teal outline for the inspected parcel. Preserve thematic fills. Show a dash for missing values and “Address unavailable” for a blank address. Keep zeroes, leading code zeroes and units visible.
 
 In Milestone 4, show the active scenario’s group names as pill-shaped tags and display the parcel’s shared comment (R-009, R-018). Leave both out of 1.3.
 
-## Land use colors (R-014, R-030)
+## Attribute dropdowns (R-008, R-014, R-034, R-035)
 
-Show labeled swatches in the Land use preview. Reserve these fills for thematic coloring in 1.4. Use the same category colors in the legend and all views. Mapping raw codes to these categories, mixed uses and missing values remains open for 1.4.
+Use a single horizontally scrolling header row with arrow buttons. Keep the scenario menu and parcel count stationary. The two original placeholder dropdowns are superseded. Each attribute has a Color by switch, a legend and a None action. Opening a menu previews the legend without changing the map. Show a 2 px dark outline on the active coloring attribute. In 1.5 show a funnel only for active filters. Leave the outline and icon independent.
 
-| Category | Fill |
-| --- | --- |
-| Commercial | `#ff7847` |
-| Residential | `#ffe346` |
-| Community facilities | `#cde9f9` |
-| Manufacturing | `#d9d2e9` |
+Land use is the default. Activate one attribute at a time. Switch it off or choose None to restore uniform fill. Preserve inspection and map extent. Counts and scales use the full extract. A planner’s choice is private and should persist across views when they are added.
+
+| LandUse | Category | Fill |
+| --- | --- | --- |
+| 01–03 | Residential | `#ffe346` |
+| 04 | Mixed use | `#ffb347` |
+| 05 | Commercial | `#ff7847` |
+| 06 | Manufacturing | `#d9d2e9` |
+| 07 | Transportation and utilities | `#b8b8b8` |
+| 08 | Community facilities | `#cde9f9` |
+| 09 | Open space and recreation | `#a8d5a2` |
+| 10 | Parking | `#d6d6d6` |
+| 11 | Vacant land | `#f5f5f5` |
+| Missing or unmapped | Missing | `#e5e7eb` |
+
+- Zoning uses the primary district (ZoneDist1), with one swatch per distinct code. Consult parcel details for additional districts.
+- Landmark and Historic district distinguish recorded and unrecorded values. An absent value makes no claim about a parcel’s legal status.
+- Built FAR, lot area and building area use five quantiles. Take lower bounds at sorted indices floor(n × i / 5) for i from 0 through 4. Merge duplicate boundaries and keep ties together. Display observed ranges and counts.
+- Residential FAR, commercial FAR and year built use a linear gradient between observed minimum and maximum. Show endpoints and the populated count. Exclude missing values from all numeric scales and show them separately in gray. Treat year 0 as unknown and retain zero FAR and area.
 
 ## Map (R-011, R-027, R-029)
 
-Start north up with the full local extract in frame. Use a pale monochrome street map. Keep river edges, street names and neighborhood labels quiet enough to distinguish the parcels. Use periwinkle `#9492db` at 80% opacity for all lots and `#434472` for boundaries. At overview scale preserve the street grid. Increase boundary contrast as lots become individually legible. The default fill conveys no land use. Notes and memberships alone never change parcel appearance (R-023).
+Start north up with the full local extract in frame. Use a pale monochrome street map. Keep river edges, street names and neighborhood labels quiet enough to distinguish the parcels. For None use periwinkle `#9492db` at 80% opacity for all lots and `#434472` for boundaries. At overview scale preserve the street grid. Increase boundary contrast as lots become individually legible. The uniform fill conveys no land use. Notes and memberships alone never change parcel appearance (R-023).
 
 Drag or use arrow keys to pan. Use the wheel, double click, plus or minus to zoom. Fit the study area again with one button. Show scale and attribution. Keep the parcel count stable during navigation. Report loading and failures without presenting a false count. The local layer must still work if the context tiles fail.
 

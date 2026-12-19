@@ -57,3 +57,9 @@ Planners can inspect one parcel at a time without changing their shortlist (R-01
 ## D-012 — Share field names between preparation and inspection
 
 Use [config.json](../src/config.json) to specify the optional source fields and their sidebar presentation (R-033). Keep BBL and Address fixed for parcel identity. Preparation verifies the field names against the GeoPackage. Labels and grouping can change without editing JavaScript. In 1.5 consider referencing the same keys for filters. Filter types and behavior remain open.
+
+## D-013 — Combine coloring and attribute menus
+
+Use a single scrolling row for the [attribute dropdowns](specs/visual.md) so coloring and future filtering share the same field context. One outline identifies coloring, leaving the funnel available for independent filter status (R-034). Keep inspection visible through outlines alone.
+
+Configure scales separately from sidebar presentation in [config.json](../src/config.json). Quantiles retain visible differences despite large upper extremes in area and built FAR. Linear scales preserve distances for year and permitted FAR. In this extract 10,844 commercial FAR values are zero, so quantiles would collapse several bins. Use the first zoning district for a single fill per lot (R-014, R-035).

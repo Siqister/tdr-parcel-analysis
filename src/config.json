@@ -1,4 +1,31 @@
 {
+  "coloring": {
+    "default": "LandUse",
+    "missing": "#e5e7eb",
+    "ramp": ["#e0f3f8", "#a6d8e6", "#65acd4", "#4173b3", "#283877"],
+    "attributes": [
+      {"key": "LandUse", "label": "Land use", "scale": "categories", "categories": [
+        {"values": ["01", "02", "03"], "label": "Residential", "color": "#ffe346"},
+        {"values": ["04"], "label": "Mixed use", "color": "#ffb347"},
+        {"values": ["05"], "label": "Commercial", "color": "#ff7847"},
+        {"values": ["06"], "label": "Manufacturing", "color": "#d9d2e9"},
+        {"values": ["07"], "label": "Transportation & utilities", "color": "#b8b8b8"},
+        {"values": ["08"], "label": "Community facilities", "color": "#cde9f9"},
+        {"values": ["09"], "label": "Open space & recreation", "color": "#a8d5a2"},
+        {"values": ["10"], "label": "Parking", "color": "#d6d6d6"},
+        {"values": ["11"], "label": "Vacant land", "color": "#f5f5f5"}
+      ]},
+      {"key": "ZoneDist1", "label": "Zoning district", "scale": "distinct"},
+      {"key": "BuiltFAR", "label": "Built FAR", "scale": "quantile"},
+      {"key": "ResidFAR", "label": "Residential FAR", "scale": "continuous"},
+      {"key": "CommFAR", "label": "Commercial FAR", "scale": "continuous"},
+      {"key": "LotArea", "label": "Lot area", "scale": "quantile", "unit": "ft²"},
+      {"key": "BldgArea", "label": "Building area", "scale": "quantile", "unit": "ft²"},
+      {"key": "YearBuilt", "label": "Year built", "scale": "continuous", "zeroIsMissing": true},
+      {"key": "Landmark", "label": "Landmark", "scale": "presence"},
+      {"key": "HistDist", "label": "Historic district", "scale": "presence"}
+    ]
+  },
   "sections": [
     {
       "title": "Overview",

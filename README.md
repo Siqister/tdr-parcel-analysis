@@ -18,7 +18,7 @@ python3 src/prepare.py
 python3 -m http.server 8000 --bind 127.0.0.1 --directory data/prepared
 ```
 
-Open [the local map](http://127.0.0.1:8000/). Drag to pan, scroll to zoom and use the four corners button to fit the study area. The scenario menu, filter area, detail panel and view selector show the [desktop layout](docs/specs/visual.md). In Chunk 1.2, open the dropdowns to preview their contents. Click a parcel to inspect it. Click another parcel to replace it, or clear inspection with Escape or a click on empty map space. Preparation lists the numbers from local `data/raw/scenario_<number>.csv` filenames. It leaves the annotations out of the app. Stop the server with Ctrl+C.
+Open [the local map](http://127.0.0.1:8000/). Drag to pan, scroll to zoom and use the four corners button to fit the study area. The scenario menu, filter area, detail panel and view selector show the [desktop layout](docs/specs/visual.md). Scroll the attribute row or use its arrows. Open a dropdown to see the legend and toggle Color by. Choose None to restore a uniform fill. Click a parcel to inspect it. Click another parcel to replace it, or clear inspection with Escape or a click on empty map space. Preparation lists the numbers from local `data/raw/scenario_<number>.csv` filenames. It leaves the annotations out of the app. Stop the server with Ctrl+C.
 
 Run `npm ci` on initial setup and after dependency changes. Preparation verifies and replaces the GeoJSON, compiles Tailwind and copies the app, font and map library into the served directory. Repeat preparation after changing the extract or frontend. The [OpenFreeMap](https://openfreemap.org/quick_start/) basemap needs internet access. Street tiles and labels can fail independently of the local parcel layer.
 
@@ -30,8 +30,13 @@ Edit [src/config.json](src/config.json), run `python3 src/prepare.py` and refres
 
 - Reorder sections and fields by moving their entries. Set a section’s `open` to `true` or `false` for the initial state.
 - Each field has a `key` and a `label`. Optional `unit` adds a suffix to numeric values. Use `also` for related fields shown together, such as additional zoning districts.
-- Add `"hidden": true` to keep a field in the extract without displaying it. To exclude it from the browser entirely, remove its entry. BBL and Address are always included. Hiding fields is not access control.
-- The two filter previews are independent of this configuration until filtering is designed in 1.5.
+- Add `"hidden": true` to keep a field in the extract without displaying it. To exclude it from the browser entirely, remove its entry and any matching coloring entry. BBL and Address are always included. Hiding fields is not access control.
+
+## Configure coloring
+
+In [src/config.json](src/config.json), `coloring.attributes` sets dropdown order, labels and scales. Reference an existing field key. For a color-only attribute, keep the corresponding field in a section with `"hidden": true`. Set `coloring.default` to a key or `null` for uniform fill. Run preparation again and refresh after edits.
+
+Use `categories` for explicit groups, `distinct` for one swatch per code, `presence` for recorded status, and `continuous` or `quantile` for numeric properties. The ramp sets the gradient stops or number of quantile classes. Set `zeroIsMissing` only for fields where zero means unknown. See the [visual rules](docs/specs/visual.md). Filtering is scheduled for 1.5.
 
 ## Tests
 

@@ -6,7 +6,7 @@
 <title>TDR Parcel Analysis · Manhattan</title>
 <link rel="stylesheet" href="./maplibre-gl.css">
 <link rel="stylesheet" href="./style.css">
-<body class="grid h-dvh grid-rows-[80px_1fr] overflow-hidden bg-white text-ink antialiased">
+<body class="grid h-dvh grid-cols-1 grid-rows-[80px_1fr] overflow-hidden bg-white text-ink antialiased">
   <header class="relative z-10 flex items-center border-b border-rule">
     <details class="relative h-full w-[clamp(212px,16.667vw,300px)] border-r border-rule px-6 pt-[22px]">
       <summary class="flex h-9 w-full items-center justify-between rounded-md font-semibold">
@@ -31,38 +31,29 @@
       </div>
     </details>
 
-    <section aria-label="Filters" class="flex grow items-center gap-2 px-6">
-      <details class="relative">
-        <summary class="filter-trigger">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>
-          Land use
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-        </summary>
-        <div class="menu w-56">
-          <p class="option bg-surface">All land uses</p>
-          <button disabled class="option"><span class="swatch bg-commercial"></span>Commercial</button>
-          <button disabled class="option"><span class="swatch bg-residential"></span>Residential</button>
-          <button disabled class="option"><span class="swatch bg-community"></span>Community facilities</button>
-          <button disabled class="option"><span class="swatch bg-manufacturing"></span>Manufacturing</button>
-        </div>
-      </details>
-      <details class="relative">
-        <summary class="filter-trigger">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>
-          Zoning district
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-        </summary>
-        <div class="menu w-48">
-          <p class="option bg-surface">All districts</p>
-          <button disabled class="option">C6-4</button>
-          <button disabled class="option">R8</button>
-          <button disabled class="option">R10</button>
-        </div>
-      </details>
-      <span class="ml-auto flex items-center gap-2 text-sm font-medium tabular-nums">
-        <span class="size-2.5 rounded-full bg-parcel"></span>
-        <span id="count" role="status">Loading parcels…</span>
-      </span>
+    <section aria-label="Filters" class="flex min-w-0 flex-1 items-center gap-2 px-4">
+      <button id="previous" class="scroll-control" aria-label="Previous attributes">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>
+      </button>
+      <div id="attributes" class="flex min-w-0 flex-1 gap-2 overflow-x-auto p-1"></div>
+      <button id="next" class="scroll-control" aria-label="Next attributes">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+      <template id="attribute">
+        <details>
+          <summary class="filter-trigger">
+            <svg class="filter-icon" aria-label="Filter active" viewBox="0 0 24 24"><path d="M3 4h18l-7 8v7l-4 2v-9z"/></svg>
+            <span></span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="menu legend">
+            <button class="color-toggle" role="switch"><span></span><i aria-hidden="true"></i></button>
+            <div class="legend-body"></div>
+            <button class="reset-color">None · Uniform fill</button>
+          </div>
+        </details>
+      </template>
+      <span id="count" role="status" class="shrink-0 border-l border-rule pl-4 text-sm font-medium tabular-nums">Loading parcels…</span>
     </section>
   </header>
 

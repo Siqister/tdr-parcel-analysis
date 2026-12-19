@@ -1,3 +1,4 @@
+import { setupColors } from "./coloring.js"
 import { enableInspection } from "./inspection.js"
 
 const count = document.querySelector("#count")
@@ -14,18 +15,19 @@ for (const number of scenarios.dataset.scenarios.split(",").filter(Boolean)) {
   scenarios.append(row)
 }
 
-for (const menu of document.querySelectorAll("header details")) {
-  document.addEventListener("click", event => {
+document.addEventListener("click", event => {
+  for (const menu of document.querySelectorAll("header details[open]")) {
     if (!menu.contains(event.target)) menu.open = false
-  })
-  menu.addEventListener("keydown", event => {
-    if (event.key === "Escape" && menu.open) {
-      event.stopPropagation()
-      menu.open = false
-      menu.querySelector("summary").focus()
-    }
-  })
-}
+  }
+})
+document.querySelector("header").addEventListener("keydown", event => {
+  const menu = event.target.closest("details[open]")
+  if (event.key === "Escape" && menu) {
+    event.stopPropagation()
+    menu.open = false
+    menu.querySelector("summary").focus()
+  }
+})
 
 function showNotice(message) {
   notice.textContent = message
@@ -57,7 +59,7 @@ const inspected = ["boolean", ["feature-state", "inspected"], false]
 const hovered = ["boolean", ["feature-state", "hover"], false]
 const lots = [
   { id: "parcels", type: "fill", source: "lots",
-    paint: { "fill-color": ["case", inspected, "#24af99", hovered, "#6865cd", parcelColor], "fill-opacity": 0.8, "fill-antialias": false } },
+    paint: { "fill-color": parcelColor, "fill-opacity": 0.8, "fill-antialias": false } },
   { id: "boundaries", type: "line", source: "lots",
     paint: { "line-color": "#434472",
       "line-opacity": ["interpolate", ["linear"], ["zoom"], 11, 0.1, 13, 0.28, 16, 1],
@@ -72,6 +74,13 @@ async function start() {
   if (!response.ok) throw new Error("Parcel request failed: " + response.status)
   const data = await response.json()
   if (!data.features?.length) throw new Error("Empty parcel extract")
+  const config = await fetch("./config.json", { cache: "no-store" }).then(r => r.json())
+  let map
+  setupColors(config.coloring, data.features, expression => {
+    const paint = { "fill-color": expression ?? parcelColor, "fill-opacity": expression ? 1 : 0.8 }
+    if (!map) Object.assign(lots[0].paint, paint)
+    else for (const [name, value] of Object.entries(paint)) map.setPaintProperty("parcels", name, value)
+  })
   const bounds = new maplibregl.LngLatBounds()
   for (const { geometry } of data.features) {
     const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates
@@ -80,7 +89,7 @@ async function start() {
     }
   }
 
-  const map = new maplibregl.Map({
+  map = new maplibregl.Map({
     container: "map", bounds, fitBoundsOptions: { padding: 48 },
     canvasContextAttributes: { antialias: true },
     minZoom: 9, maxZoom: 20, dragRotate: false, pitchWithRotate: false,
@@ -101,10 +110,7 @@ async function start() {
       ],
     },
   })
-  enableInspection(map, data.features).catch(error => {
-    console.error(error)
-    showNotice("Could not load parcel details. Check config.json and reload.")
-  })
+  enableInspection(map, data.features, config.sections)
   map.touchZoomRotate.disableRotation()
   map.keyboard.disableRotation()
   map.addControl(new maplibregl.ScaleControl({ unit: "imperial" }), "bottom-left")
@@ -134,5 +140,5 @@ async function start() {
 start().catch(error => {
   console.error(error)
   count.textContent = "Map unavailable"
-  showNotice("Could not open the map. Check the prepared parcel file and WebGL support, then reload.")
+  showNotice("Could not open the map. Check the prepared parcel file, config.json and WebGL support, then reload.")
 })
