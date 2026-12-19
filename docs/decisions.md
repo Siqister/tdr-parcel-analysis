@@ -33,3 +33,19 @@ The developer will use a local server and project-folder data to test the map an
 ## D-007 — Prepare GeoJSON locally and use BBL strings
 
 For R-003, R-006 and R-027, use Python and GDAL to convert the existing GeoPackage to WGS 84 GeoJSON. The initial field subset produces about 9.8 MiB, small enough to try directly in the browser. Revisit performance during OQ-5. Compare against SQLite before replacing the output. Normalize integral numeric BBLs to ten-digit strings so CSV and browser keys agree without rounding fractional IDs. Check annotations separately so a CSV cannot overwrite base attributes.
+
+## D-008 — Use a stable four-region desktop layout
+
+Follow the [layout sketch and visual specification](specs/visual.md) for R-001 and R-029. Scenario commands sit together in the upper left. Private filters occupy the rest of the header. Parcel details stay beside the active visualization. This keeps shared edits separate from private exploration. D-010 describes how the preview represents the manual actions in D-004. Compile Tailwind during local preparation and serve DM Sans locally to keep the controls usable without a network connection.
+
+## D-009 — Render local parcels over a monochrome context map
+
+Use MapLibre GL JS for R-011, R-027 and R-029. The [initial OQ-5 check](roadmap.md) covered all 16,588 BBLs. Keep the prepared GeoJSON local and promote the BBL string as each feature ID for later interaction. WebGL 2 is required. Check it on workshop computers. Other views can choose their own renderer under D-005.
+
+Use [OpenFreeMap](https://openfreemap.org/quick_start/) for grayscale street context with visible attribution. The provider receives tile requests for the viewed area and glyph requests. Parcel features and annotations stay out of those requests. The app can draw the local lots when the service fails. Revisit service availability and access boundaries when planning hosting (OQ-1).
+
+## D-010 — Keep the layout and simplify the controls
+
+The design review confirmed the four regions in D-008 and replaced the earlier visual direction with the [analytics precedent](specs/precedent-1.webp). Use compact white dropdowns, subtle rules and a quiet empty sidebar (R-029, R-030). Preview the four [land use colors](specs/visual.md) in the menu so planners can review them before R-014 assigns colors to parcels.
+
+The local preview uses numbered scenario filenames as stand-ins for available scenarios. Keep the per-row Sync button inactive until the manual Save and Reload workflow is implemented. D-004 still applies.

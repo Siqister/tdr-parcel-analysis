@@ -1,0 +1,48 @@
+@import "tailwindcss" source(none);
+@source "./index.html";
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("./dm-sans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --color-ink: #131518;
+  --color-muted: #686e76;
+  --color-surface: #f3f5f7;
+  --color-rule: #e8ebee;
+  --color-parcel: #9492db;
+  --color-commercial: #ff7847;
+  --color-residential: #ffe346;
+  --color-community: #cde9f9;
+  --color-manufacturing: #d9d2e9;
+}
+
+@layer base {
+  svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round }
+  button:enabled, summary { cursor: pointer }
+  button:disabled { cursor: not-allowed; color: var(--color-muted) }
+  :focus-visible { outline: 2px solid #5356a5; outline-offset: -2px }
+  summary::-webkit-details-marker { display: none }
+  details[open] > summary svg:last-child { transform: rotate(180deg) }
+}
+
+@layer components {
+  .filter-trigger {
+    @apply flex h-9 items-center gap-2 rounded-lg border border-[#dfe2e6] bg-white px-3 text-sm font-medium shadow-xs hover:bg-surface;
+  }
+  .floating { @apply rounded-xl border border-rule bg-white shadow-sm }
+  .view { @apply flex h-8 items-center gap-2 rounded-full px-3 text-sm font-medium }
+  .tool { @apply grid size-10 place-items-center enabled:hover:bg-surface disabled:opacity-50 }
+  .menu { @apply absolute z-20 mt-2 rounded-xl border border-rule bg-white p-1.5 text-sm font-medium shadow-lg shadow-black/10 }
+  .option { @apply flex h-9 w-full items-center gap-2.5 rounded-md px-3 }
+  .swatch { @apply size-3 rounded-[3px] ring-1 ring-black/10 }
+}
+
+#map { font-family: inherit }
+#map .maplibregl-ctrl-scale { margin: 0 0 20px 20px; font: 600 11px/1.5 "DM Sans", sans-serif; text-align: center; background: #ffffff80; border-color: var(--color-ink) }
+#map .maplibregl-ctrl-attrib { background: #ffffffed; font-size: 11px }
+#map canvas:focus-visible { outline: 2px solid #5356a5; outline-offset: -2px }

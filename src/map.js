@@ -1,0 +1,126 @@
+const count = document.querySelector("#count")
+const notice = document.querySelector("[role=alert]")
+const fit = document.querySelector("#fit")
+const plus = document.querySelector("#plus")
+const minus = document.querySelector("#minus")
+
+const scenarios = document.querySelector("[data-scenarios]")
+const rowTemplate = document.querySelector("#scenario-row")
+for (const number of scenarios.dataset.scenarios.split(",").filter(Boolean)) {
+  const row = rowTemplate.content.cloneNode(true)
+  row.querySelector("span").textContent = "Scenario " + number
+  scenarios.append(row)
+}
+
+for (const menu of document.querySelectorAll("header details")) {
+  document.addEventListener("click", event => {
+    if (!menu.contains(event.target)) menu.open = false
+  })
+  menu.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      menu.open = false
+      menu.querySelector("summary").focus()
+    }
+  })
+}
+
+function showNotice(message) {
+  notice.textContent = message
+  notice.hidden = false
+}
+
+// Keep the local layer independent of network requests for street context.
+const context = [
+  { id: "land", type: "background", paint: { "background-color": "#efefef" } },
+  { id: "parks", "source-layer": "park", type: "fill", source: "streets",
+    paint: { "fill-color": "#e1e1e1" } },
+  { id: "water", "source-layer": "water", type: "fill", source: "streets",
+    paint: { "fill-color": "#cdcdcd" } },
+  { id: "roads", "source-layer": "transportation", type: "line", source: "streets",
+    filter: ["match", ["get", "class"], ["rail", "transit", "ferry", "path"], false, true],
+    paint: { "line-color": "#fff", "line-width": ["interpolate", ["exponential", 2], ["zoom"], 10, 0.6, 13, 2, 18, 40] } },
+]
+
+function labels(layer, minzoom, layout) {
+  return {
+    id: layer, "source-layer": layer, type: "symbol", source: "streets", minzoom,
+    layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Regular"], ...layout },
+    paint: { "text-color": "#666666", "text-halo-color": "#ffffff", "text-halo-width": 1.5 },
+  }
+}
+
+const parcelColor = getComputedStyle(document.body).getPropertyValue("--color-parcel").trim()
+const lots = [
+  { id: "parcels", type: "fill", source: "lots",
+    paint: { "fill-color": parcelColor, "fill-opacity": 0.8, "fill-antialias": false } },
+  { id: "boundaries", type: "line", source: "lots",
+    paint: { "line-color": "#434472",
+      "line-opacity": ["interpolate", ["linear"], ["zoom"], 11, 0.1, 13, 0.28, 16, 1],
+      "line-width": ["interpolate", ["linear"], ["zoom"], 11, 0.25, 15, 0.8, 18, 1.4] } },
+]
+
+async function start() {
+  const response = await fetch("./parcels.geojson", { cache: "no-store" })
+  if (!response.ok) throw new Error("Parcel request failed: " + response.status)
+  const data = await response.json()
+  if (!data.features?.length) throw new Error("Empty parcel extract")
+  const bounds = new maplibregl.LngLatBounds()
+  for (const { geometry } of data.features) {
+    const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates
+    for (const polygon of polygons) {
+      for (const point of polygon[0]) bounds.extend(point)
+    }
+  }
+
+  const map = new maplibregl.Map({
+    container: "map", bounds, fitBoundsOptions: { padding: 48 },
+    canvasContextAttributes: { antialias: true },
+    minZoom: 9, maxZoom: 20, dragRotate: false, pitchWithRotate: false,
+    maxPitch: 0, touchPitch: false, attributionControl: false,
+    style: {
+      version: 8,
+      glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+      sources: {
+        streets: { type: "vector", url: "https://tiles.openfreemap.org/planet" },
+        lots: { type: "geojson", data, promoteId: "BBL", tolerance: 0, maxzoom: 17 },
+      },
+      layers: [
+        ...context, ...lots,
+        labels("transportation_name", 14, { "symbol-placement": "line", "text-size": 12 }),
+        labels("waterway", 11, { "symbol-placement": "line", "text-size": 13, "text-letter-spacing": 0.18, "symbol-spacing": 450 }),
+        { ...labels("place", 10, { "text-transform": "uppercase", "text-size": 11, "text-letter-spacing": 0.12 }),
+          filter: ["match", ["get", "class"], ["suburb", "neighbourhood", "borough", "quarter", "city"], true, false], maxzoom: 15 },
+      ],
+    },
+  })
+  map.touchZoomRotate.disableRotation()
+  map.keyboard.disableRotation()
+  map.addControl(new maplibregl.ScaleControl({ unit: "imperial" }), "bottom-left")
+  map.addControl(new maplibregl.AttributionControl({ compact: false }), "bottom-right")
+  plus.onclick = () => map.zoomIn()
+  minus.onclick = () => map.zoomOut()
+  fit.onclick = () => map.fitBounds(bounds, { padding: 48, duration: 400 })
+  map.on("zoom", () => {
+    plus.disabled = map.getZoom() >= map.getMaxZoom()
+    minus.disabled = map.getZoom() <= map.getMinZoom()
+  })
+  map.on("error", event => {
+    if (event.sourceId === "lots") {
+      count.textContent = "Parcels unavailable"
+      showNotice("Could not draw the local parcels.")
+    } else {
+      showNotice("Some basemap details are unavailable.")
+    }
+  })
+  map.on("sourcedata", event => {
+    if (event.sourceId !== "lots" || !event.isSourceLoaded || !fit.disabled) return
+    count.textContent = data.features.length.toLocaleString("en-US") + " parcels"
+    fit.disabled = plus.disabled = minus.disabled = false
+  })
+}
+
+start().catch(error => {
+  console.error(error)
+  count.textContent = "Map unavailable"
+  showNotice("Could not open the map. Check the prepared parcel file and WebGL support, then reload.")
+})

@@ -91,6 +91,35 @@ def check_groups(stream, keys):
     return matched, unmatched
 
 
+def scenario_numbers(directory):
+    """List numbered previews without importing or publishing CSV contents."""
+    numbers = []
+    for path in directory.glob("scenario_*.csv"):
+        match = re.fullmatch(r"scenario_([0-9]+)\.csv", path.name)
+        if match and path.is_file():
+            numbers.append(match[1])
+    return ",".join(sorted(numbers, key=int))
+
+
+def prepare_app():
+    src = Path(__file__).resolve().parent
+    modules = src.parent / "node_modules"
+    font = modules / "@fontsource-variable/dm-sans"
+    library = modules / "maplibre-gl/dist"
+    if not (modules / ".bin/tailwindcss").exists():
+        raise SystemExit("Run npm ci before preparing the desktop app.")
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["npm", "run", "css"], check=True)
+    page = (src / "index.html").read_text(encoding="utf-8")
+    page = page.replace("{{scenario_numbers}}", scenario_numbers(SOURCE.parent))
+    (OUTPUT / "index.html").write_text(page, encoding="utf-8")
+    shutil.copyfile(src / "map.js", OUTPUT / "map.js")
+    for name in ("maplibre-gl.js", "maplibre-gl.css", "LICENSE.txt"):
+        shutil.copyfile(library / name, OUTPUT / name)
+    shutil.copyfile(font / "files/dm-sans-latin-wght-normal.woff2", OUTPUT / "dm-sans.woff2")
+    shutil.copyfile(font / "LICENSE", OUTPUT / "dm-sans-license.txt")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check-csv", type=Path)
@@ -107,7 +136,7 @@ def main():
         with staged.open("w", encoding="utf-8") as file:
             json.dump(collection, file, separators=(",", ":"), allow_nan=False)
         staged.replace(target)
-    shutil.copyfile(Path(__file__).with_name("index.html"), OUTPUT / "index.html")
+    prepare_app()
     print(f"{len(keys):,} parcels verified against source → {target}")
     if args.check_csv:
         with args.check_csv.open(encoding="utf-8-sig", newline="") as stream:

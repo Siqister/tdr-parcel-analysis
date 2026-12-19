@@ -1,8 +1,10 @@
 from copy import deepcopy
 from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
-from src.prepare import FIELDS, bbl, check_groups, validate
+from src.prepare import FIELDS, bbl, check_groups, scenario_numbers, validate
 
 
 class ParcelTests(unittest.TestCase):
@@ -38,6 +40,15 @@ class ParcelTests(unittest.TestCase):
         self.features[0]["properties"]["Address"] = "Changed"
         with self.assertRaisesRegex(ValueError, "Changed attributes"):
             validate(self.features, self.rows)
+
+    def test_scenario_preview_names(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(scenario_numbers(root), "")
+            for name in ("scenario_10.csv", "scenario_2.csv", "scenario_notes.csv", "other.csv"):
+                (root / name).touch()
+            (root / "scenario_4.csv").mkdir()
+            self.assertEqual(scenario_numbers(root), "2,10")
 
     def test_groups_leave_base_intact(self):
         keys = validate(self.features, self.rows)

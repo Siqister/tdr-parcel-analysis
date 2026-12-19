@@ -1,6 +1,6 @@
 # Roadmap
 
-**Next — Chunk 1.2, map and layout.** Define the desktop layout and evaluate OQ-5 with the full 16,588 parcels. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Current — Chunk 1.3, parcel inspection.** Confirm the inspection gesture, how to clear focus and which fields to show first before implementation. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -33,11 +33,27 @@ Use the [parcel data specification](specs/parcel-data.md) and [R-003, R-006 and 
 
 Scenario import stays in Milestone 4. Field choices for the map still need planner feedback.
 
+### Chunk 1.2 — Map and layout
+
+**Status** Revised and verified locally on 2026-12-19. Visual review approved by the project owner. **Branch** `codex/1-2-map-layout`.
+
+See the [visual specification](specs/visual.md), [renderer decision](decisions.md) and [verification commands](../README.md). Tested with the full extract in headless Chrome 159 on this Mac.
+
+- [x] R-001, R-029 — At 1440 × 1024 the 80 px header splits at 240 px and the map starts at x = 360. At 1024 × 700 the map measures 744 × 620. Confirmed the scenario dropdown, unfiltered count, empty detail panel, map controls and disabled future actions.
+- [x] R-011 — Reviewed the grayscale basemap and purple lots at full extent and at zoom 16 near West 75th Street. Verified drag, wheel, zoom button, fit and resize. MapLibre returned 16,588 distinct BBL IDs from the rendered parcel layer initially, after fit and after fitting the smaller viewport.
+- [x] R-027 — Verified preparation with and without the CSV. All four Python checks and both browser tests passed. Simulated HTTP 503 from the basemap provider left local navigation working. Missing GeoJSON showed an error and disabled navigation.
+- [x] OQ-5, initial map check — One 1440 × 1024 run reached MapLibre's loaded state in about 0.61 s from navigation. The median interval between render events was 16.7 ms across 45 samples during a 220 px drag and its settling motion. These local observations support using MapLibre for 1.3. Repeat with filters, colors and selection in 1.7 and on workshop hardware before deployment. Tree and cluster decisions remain open.
+
+**Visual revision, 2026-12-19**
+
+- [x] R-029, R-030 — Reviewed the minimalist shell at 1440 × 1024 and 1024 × 700. The header and sidebar kept their positions. Confirmed the removal of the logo, help control, illustration and area footer.
+- [x] R-030 — Verified one Scenario 1 row with Sync, the Create new scenario action, both filter previews, the four approved swatches and dismissal with Escape or outside click. All 16,588 parcels remain in the count. Five Python and three Chrome tests passed, including zero and multiple numbered filenames in fixtures.
+- [x] Project owner approved the revised preview and the transition to 1.3. Land use code mapping stays in 1.4, filtering in 1.5 and shared scenario actions in Milestone 4.
+
 ### Remaining local chunks
 
 | Chunk | Observable result | Requirements |
 | --- | --- | --- |
-| 1.2 Map and layout | Define the desktop layout and visual rules, then display and navigate the study area. | R-001, R-011 |
 | 1.3 Inspection | Inspect a parcel's base attributes in the sidebar. Add notes and memberships in Milestone 4. | R-017 |
 | 1.4 Thematic coloring | Choose an attribute and verify the fills against the legend. | R-014 |
 | 1.5 Filtering | Match a known subset and dim remaining parcels. | R-015 |

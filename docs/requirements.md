@@ -52,6 +52,8 @@ An optional warning may alert a planner before overwriting a newer saved copy if
 - R-017 — The parcel detail sidebar shows the parcel's base attributes, note and all named groups it belongs to in the planner's local copy of the active scenario (F).
 - R-022 — A planner can filter by membership in a named group from the active scenario. Members are matches under R-015. Applying the filter leaves the working selection unchanged.
 - R-023 — A saved note or group membership adds no visual marker or styling of its own. Planners inspect annotations in parcel details or explicitly filter by group.
+- R-029 — The [desktop workspace](specs/visual.md) places a scenario dropdown and filters across the top, parcel details on the left and the active visualization on the right. The map uses a light monochrome basemap to keep parcels legible.
+- R-030 — In the [desktop preview](specs/visual.md), the scenario dropdown lists each available scenario with a Sync button and offers Create new scenario. Two placeholder filter menus open without applying filters. Scenario actions stay disabled until Milestone 4.
 
 ## Open questions
 
