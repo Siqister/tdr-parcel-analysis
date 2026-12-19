@@ -75,3 +75,11 @@ Use every zoning district for matching. The extract includes 1,680 parcels with 
 A single set of BBLs keeps the outlines, count and detail panel consistent. This replaces the independent inspection state in D-011 and retains its field and annotation rules (R-038, R-040).
 
 Use each full parcel’s area-weighted centroid so touching a corner of a large parcel does not select it. Restrict new area hits to filter matches to support shortlisting. A direct click can still inspect a dimmed parcel. Shift adds area hits without dropping earlier selections. Reserve Shift for selection by disabling the map’s box zoom. The tree and clusters will supply their own display positions to the same containment and BBL rules (R-016, R-039, R-041).
+
+## D-016 — Retain MapLibre GL JS for the MVP map (OQ-5)
+
+The [full-extract benchmark](roadmap.md) met R-042 on the development Mac. Keep local GeoJSON and BBL identity. MapLibre needs WebGL 2, and external tiles affect load time. Repeat the check on workshop computers before deployment. The tree and cluster renderers remain open.
+
+This supersedes the per-parcel dimming implementation in D-014. Updating thousands of feature states made the Commercial filter take a median 477 ms. Pass the smaller of the matching and excluded BBL sets to one opacity expression shared by fills and boundaries. Each change recalculates tile styles, so even a narrow filter adjustment can take longer than updating a handful of states. Only BBL and color fields go into the base tiles. Full records remain available to the sidebar and filters (R-014, R-015, R-017, R-037).
+
+Draw the selected geometries in a separate source to keep outlines independent of changes to the base layer (R-016, R-038, R-039). Rebuilding that source costs more for large selections but keeps filter changes fast even with all parcels selected. Retain feature state for transient hover. Use a 16 px tile buffer for both sources to cover line widths while reducing duplicate geometry.

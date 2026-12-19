@@ -55,4 +55,6 @@ Edit `filters` in [src/config.json](src/config.json), rerun preparation and refr
 
 Run `python3 -m unittest discover -s tests -v` for the fixture checks. With Google Chrome installed and the map server running on port 8000, run `npm test` in a second terminal for the desktop checks against the 16,588-parcel extract. The tests simulate a basemap outage and a missing local file.
 
+Run `node tests/benchmark.mjs` separately with the same server, Chrome and internet access for the street tiles. Close other intensive workloads first. It prints the renderer, latencies in milliseconds and pan/zoom FPS for three browser contexts. Compare each run with the [Chunk 1.7 targets and results](docs/roadmap.md). The script checks the workflow and reports timings without failing on timing variance.
+
 See the [field inventory](docs/specs/parcel-data.md), [roadmap](docs/roadmap.md), [requirements](docs/requirements.md), [decisions](docs/decisions.md) and [working instructions](AGENTS.md).

@@ -65,6 +65,7 @@ An optional warning may alert a planner before overwriting a newer saved copy if
 - R-039 — **Select by area** lets a planner click polygon corners and double-click to finish. Select matching parcels whose centroids lie inside or on the boundary. Shift adds them to the existing selection. Escape or toggling the tool off cancels without changing selection. Finishing or cancelling restores navigation.
 - R-040 — With no selection show “No parcel selected”. With one parcel show its details (R-017). With multiple parcels show “X parcels selected” and a Clear selection button.
 - R-041 — Provide area selection in the zoning tree and clusters using parcel positions in the active view. Share the private selection by unique BBL across all three views (R-016, R-039).
+- R-042 — For the local 16,588-parcel map, target a load under 3 seconds, at least 30 FPS during pan and zoom, filter and color updates under 200 ms, single selection under 100 ms and polygon selection under 500 ms. These targets are provisional. See the [benchmark method and results](roadmap.md).
 
 ## Open questions
 
@@ -72,4 +73,4 @@ An optional warning may alert a planner before overwriting a newer saved copy if
 - OQ-2 — How should the team import annotation CSVs and store whole scenarios for manual Save and Reload? Should CSV or Google Sheets support ongoing external edits?
 - OQ-3 — Which zoning rules define the tree, and where does a parcel that fits multiple branches appear?
 - OQ-4 — What makes parcels similar? Which attributes matter, and should filtering recompute clusters?
-- OQ-5 — Which rendering tools meet the interaction needs at the estimated parcel count? Evaluate the map, tree and clusters separately in Milestones 1, 2 and 5.
+- OQ-5 — Which rendering tools meet the interaction needs at the estimated parcel count? The local map uses MapLibre GL JS ([D-016](decisions.md)). Verify workshop hardware before deployment. Evaluate the tree and clusters separately in Milestones 2 and 5.

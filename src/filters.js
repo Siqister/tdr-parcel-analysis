@@ -1,5 +1,17 @@
 const format = n => n.toLocaleString("en-US")
 
+// Send the smaller side of the filter to MapLibre. Empty match lists are invalid.
+export function filterOpacity(matches, features) {
+  if (!matches || matches.size === features.length) return 1
+  if (!matches.size) return 0.15
+  if (matches.size <= features.length / 2) return ["match", ["get", "BBL"], [...matches], 1, 0.15]
+  const excluded = []
+  for (const { properties } of features) {
+    if (!matches.has(properties.BBL)) excluded.push(properties.BBL)
+  }
+  return ["match", ["get", "BBL"], excluded, 0.15, 1]
+}
+
 // A parcel failing only one condition still contributes to that menu's counts.
 export function evaluate(filters, parcels) {
   const active = filters.filter(filter => filter.active)

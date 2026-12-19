@@ -1,3 +1,4 @@
+import { filterOpacity } from "./filters.js"
 import { setupAttributes } from "./coloring.js"
 import { enableSelection } from "./selection.js"
 
@@ -55,23 +56,24 @@ function labels(layer, minzoom, layout) {
 }
 
 const parcelColor = getComputedStyle(document.body).getPropertyValue("--color-parcel").trim()
-const selected = ["boolean", ["feature-state", "selected"], false]
 const hovered = ["boolean", ["feature-state", "hover"], false]
-const dimmed = ["boolean", ["feature-state", "dimmed"], false]
-const opacity = ["case", dimmed, 0.15, 1]
+function boundaryOpacity(opacity) {
+  return ["interpolate", ["linear"], ["zoom"], 11, ["*", opacity, 0.1], 13, ["*", opacity, 0.28], 16, opacity]
+}
 const lots = [
   { id: "parcels", type: "fill", source: "lots",
-    paint: { "fill-color": parcelColor, "fill-opacity": opacity, "fill-antialias": false } },
+    paint: { "fill-color": parcelColor, "fill-opacity": 1, "fill-antialias": false } },
   { id: "boundaries", type: "line", source: "lots",
     paint: { "line-color": "#434472",
-      "line-opacity": ["interpolate", ["linear"], ["zoom"], 11, ["*", opacity, 0.1], 13, ["*", opacity, 0.28], 16, opacity],
+      "line-opacity": boundaryOpacity(1),
       "line-width": ["interpolate", ["linear"], ["zoom"], 11, 0.25, 15, 0.8, 18, 1.4] } },
-  { id: "selection-halo", type: "line", source: "lots",
-    paint: { "line-color": "#fff", "line-width": ["interpolate", ["linear"], ["zoom"], 12, ["case", selected, 2, 0], 15, ["case", selected, 5, 0]] } },
-  { id: "selection", type: "line", source: "lots",
-    paint: { "line-color": ["case", selected, "#005347", "#302c94"],
-      "line-width": ["interpolate", ["linear"], ["zoom"],
-        12, ["case", selected, 1.2, hovered, 1, 0], 15, ["case", selected, 3, hovered, 2, 0]] } },
+  { id: "hover", type: "line", source: "lots",
+    paint: { "line-color": "#302c94", "line-width": ["interpolate", ["linear"], ["zoom"],
+      12, ["case", hovered, 1, 0], 15, ["case", hovered, 2, 0]] } },
+  { id: "selection-halo", type: "line", source: "selection",
+    paint: { "line-color": "#fff", "line-width": ["interpolate", ["linear"], ["zoom"], 12, 2, 15, 5] } },
+  { id: "selection", type: "line", source: "selection",
+    paint: { "line-color": "#005347", "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1.2, 15, 3] } },
 ]
 
 async function start() {
@@ -83,6 +85,7 @@ async function start() {
   let map
   let matches = null
   let uniform = false
+  let opacity = 1
   function updateOpacity() {
     const value = uniform && !matches ? 0.8 : opacity
     if (map) map.setPaintProperty("parcels", "fill-opacity", value)
@@ -96,16 +99,13 @@ async function start() {
     updateOpacity()
   }, next => {
     if (!map) return
-    for (const { properties: { BBL: id } } of data.features) {
-      const dimmed = next !== null && !next.has(id)
-      if (dimmed !== (matches !== null && !matches.has(id))) {
-        map.setFeatureState({ source: "lots", id }, { dimmed })
-      }
-    }
+    // One membership expression avoids thousands of individual feature-state updates.
     matches = next
+    opacity = filterOpacity(matches, data.features)
+    map.setPaintProperty("boundaries", "line-opacity", boundaryOpacity(opacity))
+    updateOpacity()
     count.textContent = (next ? next.size.toLocaleString("en-US") + " of " : "")
       + data.features.length.toLocaleString("en-US") + " parcels"
-    if (uniform) updateOpacity()
   })
   const bounds = new maplibregl.LngLatBounds()
   for (const { geometry } of data.features) {
@@ -115,6 +115,11 @@ async function start() {
     }
   }
 
+  // Keep full records for details and filters. Tiles only need identity and color fields.
+  const keys = ["BBL", ...(config.coloring?.attributes ?? []).map(a => a.key)]
+  const features = data.features.map(({ geometry, properties }) => ({
+    type: "Feature", geometry, properties: Object.fromEntries(keys.map(key => [key, properties[key]])),
+  }))
   map = new maplibregl.Map({
     container: "map", bounds, fitBoundsOptions: { padding: 48 },
     canvasContextAttributes: { antialias: true },
@@ -122,10 +127,15 @@ async function start() {
     maxPitch: 0, touchPitch: false, attributionControl: false,
     style: {
       version: 8,
+      transition: { duration: 0 },
       glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
       sources: {
         streets: { type: "vector", url: "https://tiles.openfreemap.org/planet" },
-        lots: { type: "geojson", data, promoteId: "BBL", tolerance: 0, maxzoom: 17 },
+        // Allow room for the 5 px selection halo without duplicating whole blocks at tile edges.
+        selection: { type: "geojson", data: { type: "FeatureCollection", features: [] },
+          buffer: 16, tolerance: 0, maxzoom: 17 },
+        lots: { type: "geojson", data: { type: "FeatureCollection", features },
+          promoteId: "BBL", buffer: 16, tolerance: 0, maxzoom: 17 },
       },
       layers: [
         ...context, ...lots,

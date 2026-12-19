@@ -51,6 +51,9 @@ export function areaSelection(points, vertices, matches, previous, add) {
 
 export function enableSelection(map, features, sections, getMatches) {
   const parcels = new Map(features.map(({ properties }) => [properties.BBL, properties]))
+  // A separate lightweight source keeps selection independent of parcel paint changes.
+  const outlines = new Map(features.map(({ properties, geometry }) =>
+    [properties.BBL, { type: "Feature", properties: { BBL: properties.BBL }, geometry }]))
   const show = buildPanel(sections, parcels)
   let selected = new Set()
   let hovered = null
@@ -63,12 +66,10 @@ export function enableSelection(map, features, sections, getMatches) {
   }
   function select(next) {
     hover(null)
-    for (const id of selected) {
-      if (!next.has(id)) map.removeFeatureState({ source: "lots", id }, "selected")
-    }
-    for (const id of next) {
-      if (!selected.has(id)) map.setFeatureState({ source: "lots", id }, { selected: true })
-    }
+    if (!next.size && !selected.size) return
+    map.getSource("selection").setData({
+      type: "FeatureCollection", features: Array.from(next, id => outlines.get(id)),
+    })
     selected = next
     show(selected)
   }

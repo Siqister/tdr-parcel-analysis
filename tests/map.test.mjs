@@ -1,3 +1,4 @@
+import { observeMap } from "./map-probe.mjs"
 import assert from "node:assert/strict"
 import { before, after, test } from "node:test"
 import { chromium } from "playwright-core"
@@ -347,4 +348,50 @@ test("drawing cancels safely, replaces or adds only matches, and returns to navi
   assert.equal(await count(), "16,588 parcels selected")
   await page.mouse.click(430, 515)
   assert.ok(await page.locator("#empty").isVisible())
+})
+
+test("recolor, filter to zero and reset with a dimmed parcel in the selection", async t => {
+  const page = await openPage(t)
+  await observeMap(page)
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto(url)
+  await page.getByText("16,588 parcels").waitFor()
+  const park = "1011110001"
+  async function outlines() {
+    await page.waitForFunction(() => mapProbe.isSourceLoaded("selection") && mapProbe.isSourceLoaded("lots"))
+    return page.evaluate(() => [...new Set(mapProbe.queryRenderedFeatures({ layers: ["selection"] })
+      .map(f => f.properties.BBL))].sort())
+  }
+  await page.mouse.click(800, 440)
+  await page.locator('[data-key="LandUse"] summary').click()
+  await page.getByRole("checkbox", { name: "Commercial", exact: true }).check()
+  const far = page.locator('[data-key="BuiltFAR"]')
+  await far.locator("summary").click()
+  const max = far.getByLabel("Max", { exact: true })
+  await max.fill("4")
+  await far.getByRole("switch").click()
+  await page.keyboard.press("Escape")
+  assert.equal(await page.locator("#count").innerText(), "719 of 16,588 parcels")
+  assert.deepEqual(await outlines(), [park])
+  const opacity = await page.evaluate(() => mapProbe.getPaintProperty("parcels", "fill-opacity"))
+  assert.equal(opacity[2].length, 719)
+  assert.ok(!opacity[2].includes(park))
+  assert.equal(opacity.at(-1), 0.15)
+
+  await page.keyboard.down("Shift")
+  await page.mouse.click(795, 422)
+  await page.keyboard.up("Shift")
+  const pair = [park, "1011300001"]
+  assert.deepEqual(await outlines(), pair)
+  await far.locator("summary").click()
+  await max.fill("-1")
+  assert.equal(await page.locator("#count").innerText(), "0 of 16,588 parcels")
+  assert.equal(await page.evaluate(() => mapProbe.getPaintProperty("parcels", "fill-opacity")), 0.15)
+  assert.deepEqual(await outlines(), pair)
+  await page.locator("#clear-all").click()
+  assert.equal(await page.locator("#count").innerText(), "16,588 parcels")
+  assert.equal(await page.locator(".color-active summary").innerText(), "Built FAR")
+  assert.deepEqual(await outlines(), pair)
+  await page.keyboard.press("Escape")
+  assert.deepEqual(await outlines(), [])
 })

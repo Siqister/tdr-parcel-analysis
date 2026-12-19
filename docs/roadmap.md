@@ -1,12 +1,12 @@
 # Roadmap
 
-**Current — Chunk 1.7, integration and performance verification.** Map selection is approved. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Current — Chunk 1.7, integration and performance verification.** Chunk 1.7 is approved. Independent review of Milestone 1 is pending. Next is 2.1, zoning paths and branch rules (OQ-3). The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
 | Milestone | Outcome | Open questions |
 | --- | --- | --- |
-| 1. Local parcel exploration | Inspect, color, filter and select parcels on a desktop map. | OQ-5 for the map |
+| 1. Local parcel exploration | Inspect, color, filter and select parcels on a desktop map. | OQ-5 verified locally, workshop check pending |
 | 2. Zoning tree | Explore the same parcels by zoning while retaining analytical state. | OQ-3 and OQ-5 for the tree |
 | 3. Hosting and storage | Open the app remotely and verify a shared scenario can be written and read. | OQ-1, OQ-2 |
 | 4. Collaborative scenarios | Shortlist parcels together with named groups, notes and manual Save and Reload. | |
@@ -85,11 +85,33 @@ See the [visual specification](specs/visual.md), [renderer decision](decisions.m
 - [x] R-016, R-037, R-039 — Checked selection outlines on the map. With Commercial active, an enclosing polygon selected 2,412 parcels. Shift kept the previously selected park for 2,413. Clearing filters preserved the selected count.
 - [ ] R-016, R-041 — Verify shared selection and area drawing in the tree and clusters in Milestones 2 and 5.
 
-### Remaining local chunks
+### Chunk 1.7 — Integration and performance
 
-| Chunk | Observable result | Requirements |
-| --- | --- | --- |
-| 1.7 Integration | Exercise the full extract, including selected parcels outside the filter. Record interaction performance and renderer tradeoffs. | R-011, R-014 through R-017 |
+**Status** Verified locally on `codex/1-7-integration` and approved by the project owner. Seven Python checks, nine JavaScript unit tests and twelve Chrome tests passed. See the [verification commands](../README.md) and [renderer decision D-016](decisions.md).
+
+- [x] R-011, R-014 through R-017 — At 1440 × 1024, selecting Central Park, filtering to Commercial and coloring by Built FAR kept the dimmed park outlined and its details visible. Checked the outline at zoom 16. After resize and fit at 1024 × 700, the rendered map again contained 16,588 distinct BBLs and one selected BBL.
+- [x] R-036 through R-040 — Commercial with Built FAR ≤ 4 matched 719 parcels. An enclosing polygon selected 719. With two parcels selected, a zero-match filter retained both rendered outlines. Clearing filters retained their BBLs and coloring. With all 16,588 selected, filtering to zero preserved the count and a new click restored single-parcel details.
+- [x] R-042, OQ-5 — All three local runs met the provisional targets. Retain MapLibre for the map. The tree and cluster evaluations belong to Milestones 2 and 5.
+- [ ] Before deployment, repeat on workshop computers with WebGL 2 and the workshop network.
+
+Three fresh browser contexts in headless Chrome 159.0.8154.112 on Apple M4 with Metal, 1280 × 800, live street tiles, local GeoJSON and MapLibre GL JS 5.24.2. Load measures navigation to a loaded map with selection enabled. Other latencies run from the input event to the first loaded MapLibre render, including the final double-click for polygons. FPS counts render events during separate one-second pan and zoom animations with 719 selected parcels. These are local renderer measurements. They exclude physical screen presentation.
+
+| Interaction | Target | Median | Observed range |
+| --- | ---: | ---: | ---: |
+| Initial load | < 3,000 ms | 580 ms | 547–616 ms |
+| Pan / zoom | ≥ 30 FPS | 59 / 59 FPS | 59 each |
+| Select Central Park | < 100 ms | 48 ms | 47–48 ms |
+| Filter Commercial | < 200 ms | 116 ms | 116 ms |
+| Add Built FAR ≤ 4 | < 200 ms | 94 ms | 94–95 ms |
+| Color by Built FAR | < 200 ms | 100 ms | 100 ms |
+| Polygon, 719 matches | < 500 ms | 29 ms | 28–29 ms |
+| Clear filters | < 200 ms | 111 ms | 95–129 ms |
+| Polygon, all parcels | < 500 ms | 227 ms | 180–229 ms |
+| Built FAR ≤ 20 with all selected | < 200 ms | 96 ms | 95–96 ms |
+| Zero matches with all selected | < 200 ms | 80 ms | 80 ms |
+| Replace all with one parcel | < 100 ms | 30 ms | 29–30 ms |
+
+Before optimization, median times were 477 ms for Commercial, 617 ms for recoloring and 526 ms for clearing filters. Adding the narrower FAR criterion took 59 ms before and 94 ms after. The change keeps both broad and narrow updates within target.
 
 ## Milestone 2 — Zoning tree
 
