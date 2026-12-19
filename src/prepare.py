@@ -39,6 +39,19 @@ def configured_fields(config):
             keys.add(key)
         if coloring["default"] is not None and coloring["default"] not in keys:
             raise ValueError("Unknown default coloring attribute")
+    seen = set()
+    colors = {a["key"]: a for a in (coloring or {}).get("attributes", [])}
+    for spec in config.get("filters", []):
+        key = spec["key"]
+        if key in seen or not {key, *spec.get("also", [])}.issubset(fields):
+            raise ValueError(f"Unknown or repeated filter field: {key}")
+        seen.add(key)
+        if key not in colors and not spec.get("label"):
+            raise ValueError(f"Filter-only attribute needs a label: {key}")
+        if spec["type"] not in ("range", "choices") or spec.get("step", 1) <= 0:
+            raise ValueError(f"Invalid filter type or step: {key}")
+        if key in colors and (spec["type"] == "range") != (colors[key]["scale"] in ("continuous", "quantile")):
+            raise ValueError(f"Filter type conflicts with color scale: {key}")
     return tuple(fields)
 
 
@@ -137,7 +150,7 @@ def prepare_app():
     page = (src / "index.html").read_text(encoding="utf-8")
     page = page.replace("{{scenario_numbers}}", scenario_numbers(SOURCE.parent))
     (OUTPUT / "index.html").write_text(page, encoding="utf-8")
-    for name in ("map.js", "inspection.js", "coloring.js", "config.json"):
+    for name in ("map.js", "inspection.js", "coloring.js", "filters.js", "config.json"):
         shutil.copyfile(src / name, OUTPUT / name)
     for name in ("maplibre-gl.js", "maplibre-gl.css", "LICENSE.txt"):
         shutil.copyfile(library / name, OUTPUT / name)

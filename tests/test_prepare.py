@@ -50,6 +50,17 @@ class ParcelTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 configured_fields(config)
 
+    def test_filter_config(self):
+        spec = {"key": "LotArea", "type": "range", "label": "Area"}
+        config = {"sections": [{"title": "Site", "open": False, "fields": [
+            {"key": "LotArea", "label": "Area", "hidden": True}
+        ]}], "filters": [spec]}
+        self.assertIn("LotArea", configured_fields(config))
+        for invalid in [{"key": "Unknown"}, {"also": ["Unknown"]}, {"type": "invalid"}, {"step": 0}]:
+            config["filters"] = [spec | invalid]
+            with self.assertRaises(ValueError):
+                configured_fields(config)
+
     def test_scenario_preview_names(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

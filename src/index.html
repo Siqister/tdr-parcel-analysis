@@ -49,13 +49,33 @@
           <div class="menu legend">
             <button class="color-toggle" role="switch"><span></span><i aria-hidden="true"></i></button>
             <div class="legend-body"></div>
-            <button class="reset-color">None · Uniform fill</button>
+            <div class="filter-actions">
+              <button class="reset-color">None · Uniform fill</button>
+              <button class="clear-filter" disabled>Clear filter</button>
+            </div>
           </div>
         </details>
       </template>
+      <button hidden id="clear-all" class="shrink-0 rounded-md px-2 py-1.5 text-xs font-semibold text-muted hover:bg-surface">Clear all filters</button>
       <span id="count" role="status" class="shrink-0 border-l border-rule pl-4 text-sm font-medium tabular-nums">Loading parcels…</span>
     </section>
   </header>
+
+  <template id="range-filter">
+    <div class="range-panel">
+      <div class="histogram" aria-hidden="true"></div>
+      <div class="slider">
+        <input type="range" min="0" max="10000" value="0" aria-label="Lower bound">
+        <input type="range" min="0" max="10000" value="10000" aria-label="Upper bound">
+      </div>
+      <div class="bounds">
+        <label>Min<input type="number" step="any"></label>
+        <label>Max<input type="number" step="any"></label>
+      </div>
+      <p class="range-error" hidden role="status">Minimum must not exceed maximum.</p>
+      <label class="include"><input type="checkbox"> Include missing values</label>
+    </div>
+  </template>
 
   <main class="grid min-h-0 grid-cols-[clamp(280px,25vw,420px)_1fr]">
     <aside aria-labelledby="details" class="overflow-auto border-r border-rule p-6">

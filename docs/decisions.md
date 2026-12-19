@@ -63,3 +63,9 @@ Use [config.json](../src/config.json) to specify the optional source fields and 
 Use a single scrolling row for the [attribute dropdowns](specs/visual.md) so coloring and future filtering share the same field context. One outline identifies coloring, leaving the funnel available for independent filter status (R-034). Keep inspection visible through outlines alone.
 
 Configure scales separately from sidebar presentation in [config.json](../src/config.json). Quantiles retain visible differences despite large upper extremes in area and built FAR. Linear scales preserve distances for year and permitted FAR. In this extract 10,844 commercial FAR values are zero, so quantiles would collapse several bins. Use the first zoning district for a single fill per lot (R-014, R-035).
+
+## D-014 — Count each option against the other active filters
+
+A planner choosing another land use should see how many parcels would qualify under the current FAR and site constraints. Apply OR within an attribute, AND across attributes and omit only the current attribute when computing its option counts. Keep the color breaks stable so a color means the same thing as filters change (R-014, R-036, R-037).
+
+Use every zoning district for matching. The extract includes 1,680 parcels with multiple districts, including three parcels with C6-1 only as a secondary district. Keep one primary color per parcel. Maintain private matches by BBL and dim nonmatches through map feature state so inspection still works for nonmatches (R-008, R-015, R-031).

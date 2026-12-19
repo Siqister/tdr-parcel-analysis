@@ -71,3 +71,38 @@
 .legend-caption span, .legend-row span:last-child { @apply ml-auto text-muted }
 .gradient { @apply my-1 h-3 rounded-sm }
 .reset-color { @apply justify-center text-[13px] text-muted }
+
+.filter-actions { @apply flex shrink-0 items-center justify-between px-1 }
+.filter-actions button { @apply w-auto rounded-md px-2 py-2 text-[13px] enabled:hover:bg-surface disabled:opacity-50 }
+.clear-filter { @apply ml-auto font-semibold }
+.legend { width: 326px }
+.legend input[type=checkbox] { @apply size-3.5 shrink-0 cursor-pointer accent-ink }
+.legend label.legend-row { @apply cursor-pointer rounded-md py-2 hover:bg-surface }
+.legend-row .swatch { flex-shrink: 0 }
+.legend-row[hidden], .legend button[hidden], .include[hidden] { display: none }
+.filter-search, .bounds input { @apply min-w-0 rounded-md border border-rule bg-white px-2.5 py-2 text-sm text-ink }
+.filter-search { @apply mx-2 my-1 shrink-0 }
+.district-note { @apply mb-1 text-xs leading-5 text-muted }
+.range-panel { @apply mb-2 border-b border-rule pb-3 pt-2 }
+.histogram { @apply flex h-12 items-end gap-0.5 px-2 }
+.histogram i { @apply flex-1 rounded-t-sm bg-slate-300 }
+.slider { @apply relative mb-2 h-5 }
+.slider::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  background: linear-gradient(to right, #ddd 0 var(--from), #434472 var(--from) var(--to), #ddd var(--to));
+}
+.slider input { position:absolute; inset:0; width:100%; appearance:none; background:transparent; pointer-events:none }
+.slider input::-webkit-slider-thumb {
+  appearance: none; pointer-events:auto; cursor:ew-resize;
+  width:16px; height:16px; border-radius:50%; background:white; border:2px solid #434472;
+}
+.slider input::-moz-range-thumb {
+  pointer-events:auto; cursor:ew-resize;
+  width:12px; height:12px; border-radius:50%; background:white; border:2px solid #434472;
+}
+.bounds { @apply grid grid-cols-2 gap-3 text-xs text-muted }
+.bounds input { @apply mt-1 block w-full }
+.include { @apply mt-3 flex cursor-pointer items-center gap-2 text-[13px] }
+.range-panel .range-error { @apply mt-1 text-xs text-red-700 }

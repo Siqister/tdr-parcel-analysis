@@ -26,6 +26,22 @@
       {"key": "HistDist", "label": "Historic district", "scale": "presence"}
     ]
   },
+  "filters": [
+    {"key": "LandUse", "type": "choices"},
+    {"key": "ZoneDist1", "type": "choices", "search": true, "also": ["ZoneDist2", "ZoneDist3", "ZoneDist4"]},
+    {"key": "BuiltFAR", "type": "range", "step": 0.01, "log": true},
+    {"key": "ResidFAR", "type": "range", "step": 0.01},
+    {"key": "CommFAR", "type": "range", "step": 0.01},
+    {"key": "LotArea", "type": "range", "step": 1, "log": true},
+    {"key": "BldgArea", "type": "range", "step": 1, "log": true},
+    {"key": "YearBuilt", "type": "range", "step": 1},
+    {"key": "Landmark", "type": "choices"},
+    {"key": "HistDist", "type": "choices"},
+    {"key": "OwnerType", "label": "Owner type", "type": "choices",
+      "labels": {"C": "City", "M": "City and private", "O": "Other public", "P": "Private", "X": "Fully tax-exempt"}},
+    {"key": "SPDist1", "label": "Special district", "type": "choices", "search": true, "also": ["SPDist2", "SPDist3"]},
+    {"key": "SplitZone", "label": "Split zoning", "type": "choices", "labels": {"Y": "Yes", "N": "No"}}
+  ],
   "sections": [
     {
       "title": "Overview",

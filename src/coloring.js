@@ -1,3 +1,5 @@
+import { bindFilters } from "./filters.js"
+
 const format = value => value.toLocaleString("en-US", { maximumFractionDigits: 6 })
 
 // Derive the legend and the MapLibre expression together from the full extract.
@@ -48,7 +50,7 @@ export function scaleFor(attr, values, { ramp, missing }) {
   }
   if (low === high) {
     paint = ramp[0]
-    rows.push({ color: paint, label: format(low), count: n })
+    rows.push({ color: paint, label: format(low), count: n, end: high })
   } else if (attr.scale === "continuous") {
     paint = ["interpolate", ["linear"], numeric]
     ramp.forEach((color, i) => paint.push(low + (high - low) * i / (ramp.length - 1), color))
@@ -66,7 +68,7 @@ export function scaleFor(attr, values, { ramp, missing }) {
       while (index < n && (i + 1 === starts.length || sorted[index] < starts[i + 1])) index++
       const end = sorted[index - 1]
       const label = format(start) + (start === end ? "" : " – " + format(end))
-      rows.push({ label, color, count: index - first })
+      rows.push({ label, color, count: index - first, end })
     }
     if (starts.length === 1) paint = ramp[0]
     result.caption = "Quantiles"
@@ -120,7 +122,11 @@ function renderLegend(body, attr, scale) {
   }
 }
 
-export function setupColors(config, features, apply) {
+export function setupAttributes({ coloring: config, filters = [] }, features, apply, applyFilters) {
+  const attributes = new Map(config?.attributes.map(attr => [attr.key, attr]) ?? [])
+  const specs = filters.map(filter => ({ ...attributes.get(filter.key), ...filter }))
+  const filterKeys = new Set(specs.map(spec => spec.key))
+  for (const spec of specs) if (!attributes.has(spec.key)) attributes.set(spec.key, spec)
   const strip = document.querySelector("#attributes")
   const previous = document.querySelector("#previous")
   const next = document.querySelector("#next")
@@ -128,15 +134,40 @@ export function setupColors(config, features, apply) {
   const scales = new Map()
   let active = config?.default ?? null
 
+  function updateLabels() {
+    for (const menu of menus.values()) {
+      const summary = menu.querySelector("summary")
+      const labels = [menu.dataset.label]
+      if (menu.classList.contains("color-active")) labels.push("coloring active")
+      if (menu.classList.contains("filter-active")) labels.push("filter active")
+      summary.setAttribute("aria-label", labels.join(", "))
+    }
+  }
+
   function update() {
     for (const [key, menu] of menus) {
       const selected = key === active
       menu.classList.toggle("color-active", selected)
       menu.querySelector(".color-toggle").setAttribute("aria-checked", String(selected))
-      menu.querySelector("summary").setAttribute("aria-label", menu.dataset.label + (selected ? ", coloring active" : ""))
     }
+    updateLabels()
     apply(scales.get(active)?.expression)
   }
+
+  // Changing the count can resize the strip. Keep the slider under the pointer.
+  let dragging = false
+  strip.addEventListener("pointerdown", event => {
+    if (!event.target.matches("input[type=range]")) return
+    dragging = true
+    const finish = () => {
+      dragging = false
+      document.removeEventListener("pointerup", finish)
+      document.removeEventListener("pointercancel", finish)
+      revealOpenMenu()
+    }
+    document.addEventListener("pointerup", finish)
+    document.addEventListener("pointercancel", finish)
+  })
 
   function position() {
     const menu = strip.querySelector("details[open]")
@@ -147,11 +178,17 @@ export function setupColors(config, features, apply) {
     popup.style.top = box.bottom + "px"
   }
 
-  for (const attr of config?.attributes ?? []) {
-    const scale = scaleFor(attr, features.map(f => f.properties[attr.key]), config)
-    scales.set(attr.key, scale)
+  for (const attr of attributes.values()) {
+    const scale = attr.scale && scaleFor(attr, features.map(f => f.properties[attr.key]), config)
+    if (scale) scales.set(attr.key, scale)
     const menu = document.querySelector("#attribute").content.firstElementChild.cloneNode(true)
+    menu.dataset.key = attr.key
     menu.dataset.label = attr.label
+    if (!filterKeys.has(attr.key)) menu.querySelector(".clear-filter").remove()
+    if (!scale) {
+      menu.querySelector(".color-toggle").hidden = true
+      menu.querySelector(".reset-color").hidden = true
+    }
     menu.querySelector("summary span").textContent = attr.label
     menu.querySelector(".color-toggle span").textContent = "Color by " + attr.label[0].toLowerCase() + attr.label.slice(1)
     menu.querySelector(".color-toggle").onclick = () => {
@@ -162,7 +199,9 @@ export function setupColors(config, features, apply) {
       active = null
       update()
     }
-    renderLegend(menu.querySelector(".legend-body"), attr, scale)
+    if (scale && (["quantile", "continuous"].includes(attr.scale) || !filterKeys.has(attr.key))) {
+      renderLegend(menu.querySelector(".legend-body"), attr, scale)
+    }
     menu.addEventListener("toggle", () => {
       if (!menu.open) return
       menu.querySelector("summary").scrollIntoView({ block: "nearest", inline: "nearest" })
@@ -171,7 +210,18 @@ export function setupColors(config, features, apply) {
     strip.append(menu)
     menus.set(attr.key, menu)
   }
+  function revealOpenMenu() {
+    if (dragging) return
+    strip.querySelector("details[open] summary")?.scrollIntoView({ block: "nearest", inline: "nearest" })
+    syncScroll()
+  }
+  bindFilters(specs, menus, scales, features, matches => {
+    updateLabels()
+    applyFilters(matches)
+    requestAnimationFrame(revealOpenMenu)
+  })
   function syncScroll() {
+    if (dragging) return
     previous.disabled = strip.scrollLeft <= 1
     next.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 1
     const open = strip.querySelector("details[open]")

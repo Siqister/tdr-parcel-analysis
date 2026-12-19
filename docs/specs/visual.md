@@ -40,9 +40,9 @@ In Milestone 4, show the active scenario’s group names as pill-shaped tags and
 
 ## Attribute dropdowns (R-008, R-014, R-034, R-035)
 
-Use a single horizontally scrolling header row with arrow buttons. Keep the scenario menu and parcel count stationary. The two original placeholder dropdowns are superseded. Each attribute has a Color by switch, a legend and a None action. Opening a menu previews the legend without changing the map. Show a 2 px dark outline on the active coloring attribute. In 1.5 show a funnel only for active filters. Leave the outline and icon independent.
+Use a single horizontally scrolling header row with arrow buttons. Keep the scenario menu and parcel count stationary. The two original placeholder dropdowns are superseded. Each colorable attribute has a Color by switch, a legend and a None action. Opening a menu previews the legend without changing the map. Show a 2 px dark outline on the active coloring attribute. Show a funnel only for active filters. Leave the outline and icon independent.
 
-Land use is the default. Activate one attribute at a time. Switch it off or choose None to restore uniform fill. Preserve inspection and map extent. Counts and scales use the full extract. A planner’s choice is private and should persist across views when they are added.
+Land use is the default. Activate one attribute at a time. Switch it off or choose None to restore uniform fill. Preserve inspection and map extent. Scales use the full extract. Counts follow R-037. A planner’s choice is private and should persist across views when they are added.
 
 | LandUse | Category | Fill |
 | --- | --- | --- |
@@ -69,3 +69,14 @@ Start north up with the full local extract in frame. Use a pale monochrome stree
 Drag or use arrow keys to pan. Use the wheel, double click, plus or minus to zoom. Fit the study area again with one button. Show scale and attribution. Keep the parcel count stable during navigation. Report loading and failures without presenting a false count. The local layer must still work if the context tiles fail.
 
 Verify at the sketch size and on a smaller laptop with the actual dataset. Check full extent, legible lot boundaries at high zoom, pan, zoom, fit, resize, and behavior with no basemap or missing local data. Record the map part of OQ-5 in the [roadmap](../roadmap.md).
+
+
+## Attribute filters (R-008, R-015, R-031, R-034, R-036, R-037)
+
+In the same scrolling row, place checkboxes beside categorical swatches. Use the configured land use groups. Landmark and Historic district match the presence of a recorded value. Owner type, Special district and Split zoning are filter-only. Keep the funnel icon and coloring outline independent.
+
+- Search narrows the list without changing the filter. Match any checked option. No checked options means no constraint. Zoning checks ZoneDist1–4 and special districts check SPDist1–3. Count each BBL once per option, including secondary-only districts without a primary color. Counts can overlap.
+- Each numeric menu has a histogram, two slider handles, inclusive Min and Max inputs and a missing-value checkbox when applicable. Blank limits are unbounded. With no limits the filter is inactive. Otherwise missing values are excluded unless requested. Keep the last valid range when Min exceeds Max and show an error. Treat year 0 as missing. Preserve zero FAR and area.
+- Use a linear value axis for permitted FAR and year. Use log(1 + value) for built FAR and areas to make small values easier to target. The 32 histogram bars use square-root heights to keep sparse bins visible. These axes are independent of color classes.
+- Combine active filters with AND. The header reports matching BBLs out of the entire extract. Each menu shows counts and distributions after applying all other filters, ignoring its own criteria and the map viewport. Show zero-count options. Retain the original color breaks.
+- Keep full opacity for matches and 15% for nonmatches. Hover and inspection outlines stay visible. Clear filter affects only the current menu. Clear all filters resets all predicates. Both preserve the coloring choice, inspection and camera. Group filtering follows in Milestone 4.

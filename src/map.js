@@ -1,4 +1,4 @@
-import { setupColors } from "./coloring.js"
+import { setupAttributes } from "./coloring.js"
 import { enableInspection } from "./inspection.js"
 
 const count = document.querySelector("#count")
@@ -57,12 +57,14 @@ function labels(layer, minzoom, layout) {
 const parcelColor = getComputedStyle(document.body).getPropertyValue("--color-parcel").trim()
 const inspected = ["boolean", ["feature-state", "inspected"], false]
 const hovered = ["boolean", ["feature-state", "hover"], false]
+const dimmed = ["boolean", ["feature-state", "dimmed"], false]
+const opacity = ["case", dimmed, 0.15, 1]
 const lots = [
   { id: "parcels", type: "fill", source: "lots",
-    paint: { "fill-color": parcelColor, "fill-opacity": 0.8, "fill-antialias": false } },
+    paint: { "fill-color": parcelColor, "fill-opacity": opacity, "fill-antialias": false } },
   { id: "boundaries", type: "line", source: "lots",
     paint: { "line-color": "#434472",
-      "line-opacity": ["interpolate", ["linear"], ["zoom"], 11, 0.1, 13, 0.28, 16, 1],
+      "line-opacity": ["interpolate", ["linear"], ["zoom"], 11, ["*", opacity, 0.1], 13, ["*", opacity, 0.28], 16, opacity],
       "line-width": ["interpolate", ["linear"], ["zoom"], 11, 0.25, 15, 0.8, 18, 1.4] } },
   { id: "inspection", type: "line", source: "lots",
     paint: { "line-color": ["case", inspected, "#005347", "#302c94"],
@@ -76,10 +78,31 @@ async function start() {
   if (!data.features?.length) throw new Error("Empty parcel extract")
   const config = await fetch("./config.json", { cache: "no-store" }).then(r => r.json())
   let map
-  setupColors(config.coloring, data.features, expression => {
-    const paint = { "fill-color": expression ?? parcelColor, "fill-opacity": expression ? 1 : 0.8 }
-    if (!map) Object.assign(lots[0].paint, paint)
-    else for (const [name, value] of Object.entries(paint)) map.setPaintProperty("parcels", name, value)
+  let matches = null
+  let uniform = false
+  function updateOpacity() {
+    const value = uniform && !matches ? 0.8 : opacity
+    if (map) map.setPaintProperty("parcels", "fill-opacity", value)
+    else lots[0].paint["fill-opacity"] = value
+  }
+  setupAttributes(config, data.features, expression => {
+    uniform = !expression
+    const color = expression ?? parcelColor
+    if (map) map.setPaintProperty("parcels", "fill-color", color)
+    else lots[0].paint["fill-color"] = color
+    updateOpacity()
+  }, next => {
+    if (!map) return
+    for (const { properties: { BBL: id } } of data.features) {
+      const dimmed = next !== null && !next.has(id)
+      if (dimmed !== (matches !== null && !matches.has(id))) {
+        map.setFeatureState({ source: "lots", id }, { dimmed })
+      }
+    }
+    matches = next
+    count.textContent = (next ? next.size.toLocaleString("en-US") + " of " : "")
+      + data.features.length.toLocaleString("en-US") + " parcels"
+    if (uniform) updateOpacity()
   })
   const bounds = new maplibregl.LngLatBounds()
   for (const { geometry } of data.features) {
@@ -132,7 +155,7 @@ async function start() {
   })
   map.on("sourcedata", event => {
     if (event.sourceId !== "lots" || !event.isSourceLoaded || !fit.disabled) return
-    count.textContent = data.features.length.toLocaleString("en-US") + " parcels"
+    if (!matches) count.textContent = data.features.length.toLocaleString("en-US") + " parcels"
     fit.disabled = plus.disabled = minus.disabled = false
   })
 }

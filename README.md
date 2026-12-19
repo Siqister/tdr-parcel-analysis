@@ -30,13 +30,22 @@ Edit [src/config.json](src/config.json), run `python3 src/prepare.py` and refres
 
 - Reorder sections and fields by moving their entries. Set a section’s `open` to `true` or `false` for the initial state.
 - Each field has a `key` and a `label`. Optional `unit` adds a suffix to numeric values. Use `also` for related fields shown together, such as additional zoning districts.
-- Add `"hidden": true` to keep a field in the extract without displaying it. To exclude it from the browser entirely, remove its entry and any matching coloring entry. BBL and Address are always included. Hiding fields is not access control.
+- Add `"hidden": true` to keep a field in the extract without displaying it. To exclude it from the browser entirely, remove its entry and any matching coloring or filter entry. BBL and Address are always included. Hiding fields is not access control.
 
 ## Configure coloring
 
 In [src/config.json](src/config.json), `coloring.attributes` sets dropdown order, labels and scales. Reference an existing field key. For a color-only attribute, keep the corresponding field in a section with `"hidden": true`. Set `coloring.default` to a key or `null` for uniform fill. Run preparation again and refresh after edits.
 
-Use `categories` for explicit groups, `distinct` for one swatch per code, `presence` for recorded status, and `continuous` or `quantile` for numeric properties. The ramp sets the gradient stops or number of quantile classes. Set `zeroIsMissing` only for fields where zero means unknown. See the [visual rules](docs/specs/visual.md). Filtering is scheduled for 1.5.
+Use `categories` for explicit groups, `distinct` for one swatch per code, `presence` for recorded status, and `continuous` or `quantile` for numeric properties. The ramp sets the gradient stops or number of quantile classes. Set `zeroIsMissing` only for fields where zero means unknown. See the [visual rules](docs/specs/visual.md).
+
+## Filter parcels
+
+Check categories or set a minimum or maximum in the attribute menus. Use the arrows to reach the filter-only menus at the end of the row. Each menu shows counts after all other filters. The header shows the combined result. Use Clear filter for one menu or Clear all filters for the whole map.
+
+Edit `filters` in [src/config.json](src/config.json), rerun preparation and refresh. A filter refers to a prepared field by `key`. A shared key inherits the coloring label, units, grouping and missing-value rule. Removing a filter leaves its coloring available. To add a filter-only field, include its `label`. Such menus follow the colorable attributes in filter order.
+
+- `"type": "choices"` supports `search`, optional `labels` by raw code and `also` for additional fields to match. Presence color scales use Yes and No.
+- `"type": "range"` supports a slider `step`, `log` for skewed nonnegative values and `zeroIsMissing` for unknown year values. Typed limits are inclusive.
 
 ## Tests
 

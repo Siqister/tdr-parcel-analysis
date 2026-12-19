@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current — Chunk 1.5, filtering.** Confirm filter controls, matching rules and reset behavior before implementation. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Current — Chunk 1.6, multi-selection.** Confirm area selection and deselection rules before implementation. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -64,13 +64,21 @@ See the [visual specification](specs/visual.md), [renderer decision](decisions.m
 
 - [x] R-014, R-035 — Exercised ten attributes in Chrome. Evaluated MapLibre expressions on all 16,588 records. Land use counts include 8,207 residential, 4,264 mixed and 36 missing. Zoning shows 68 primary codes. Verified five quantile classes for each area field and built FAR, and 573 missing years including zeros.
 - [x] R-034, R-035 — Tested scrolling, menu placement at 1024 px, switching attributes and restoring uniform fill while retaining inspection. Six Python, three scale and six browser tests passed.
-- [ ] Connect the funnel to active filters in 1.5 and verify both indicators together. Verify coloring across views as each new view is implemented.
+- [x] Verified both indicators together in 1.5. Verify coloring across views as each new view is implemented.
+
+### Chunk 1.5 — Filtering
+
+**Status** Verified locally on `codex/1-5-filtering` and approved by the project owner. See [controls](specs/visual.md), [configuration](../README.md) and [counting rules](decisions.md).
+
+- [x] R-015, R-034 — In Chrome, mixed use or commercial matched 6,676 parcels. Adding built FAR ≤ 4 produced 2,856, matching the full-extract calculation. Both indicators appeared on Land use. Dimmed Central Park remained inspectable.
+- [x] R-036 — Verified secondary districts (C6-1 matched 3, R8 matched 1,832), special district TA (264), missing ownership, split zoning, preservation flags, typed bounds and missing values. Exercised all six sliders by mouse at 1024 × 700.
+- [x] R-037 — With the same FAR limit the land use menu showed 2,137 mixed use, 719 commercial and 5,763 residential. Clearing Land use left 9,901 matches. Including unknown FAR added seven. Global reset kept the inspected parcel and coloring. Seven Python tests, five JavaScript unit tests and nine Chrome tests passed.
+- [ ] Check working selection independence in 1.6 and filter persistence when additional views arrive. Named groups remain in Milestone 4.
 
 ### Remaining local chunks
 
 | Chunk | Observable result | Requirements |
 | --- | --- | --- |
-| 1.5 Filtering | Match a known subset and dim remaining parcels. | R-015 |
 | 1.6 Selection | Select and deselect multiple BBLs independently of filters. | R-016 |
 | 1.7 Integration | Exercise the full extract, including selected parcels outside the filter. Record interaction performance and renderer tradeoffs. | R-011, R-014 through R-017 |
 
