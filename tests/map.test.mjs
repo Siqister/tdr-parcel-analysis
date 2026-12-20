@@ -3,12 +3,25 @@ import assert from "node:assert/strict"
 import { before, after, test } from "node:test"
 import { chromium } from "playwright-core"
 
-const url = "http://127.0.0.1:8000/"
+const url = process.env.WORKER_PREVIEW ? "http://127.0.0.1:8787/" : "http://127.0.0.1:8000/"
 let browser
 before(async () => {
   browser = await chromium.launch({ channel: "chrome", args: ["--enable-unsafe-swiftshader"] })
 })
 after(async () => browser?.close())
+
+if (process.env.WORKER_PREVIEW) {
+  test("Cloudflare excludes local files and discourages indexing", async () => {
+    for (const resource of ["", "parcels.geojson", "config.json"]) {
+      const response = await fetch(url + resource, { method: "HEAD" })
+      assert.equal(response.status, 200, resource)
+      assert.match(response.headers.get("x-robots-tag"), /\bnoindex\b/, resource)
+    }
+    for (const resource of ["parcel_v1.gpkg", "scenario_1.csv", ".env", "wrangler.json", "_headers"]) {
+      assert.equal((await fetch(url + resource, { method: "HEAD" })).status, 404, resource)
+    }
+  })
+}
 
 async function openPage(t) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1024 } })

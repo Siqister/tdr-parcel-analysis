@@ -12,7 +12,7 @@ The first workshop is targeted for mid-January 2027.
 
 ## Local desktop map
 
-Use Python 3.10+, Node.js 22+ with npm, GDAL 3 with GeoPackage support and a desktop browser with WebGL 2. Install GDAL with `brew install gdal` on macOS if needed. The script also detects the bundled ogr2ogr and PROJ data in /Applications/QGIS.app. No Python packages are required.
+Use Python 3.10+, Node.js 22.19+ with npm, GDAL 3 with GeoPackage support and a desktop browser with WebGL 2. Install GDAL with `brew install gdal` on macOS if needed. The script also detects the bundled ogr2ogr and PROJ data in /Applications/QGIS.app. No Python packages are required.
 
 Place the project extract at `data/raw/parcel_v1.gpkg`. From the repository root run
 
@@ -31,6 +31,18 @@ Preparation lists the numbers from local `data/raw/scenario_<number>.csv` filena
 Run `npm ci` on initial setup and after dependency changes. Preparation verifies and replaces the GeoJSON, compiles Tailwind and copies the app, font and map library into the served directory. Repeat preparation after changing the extract or frontend. The [OpenFreeMap](https://openfreemap.org/quick_start/) basemap needs internet access. Street tiles and labels can fail independently of the local parcel layer.
 
 Optionally run `python3 src/prepare.py --check-csv data/raw/scenario_1.csv` to check group references. Serve only the prepared base parcels and app assets. Keep all data and credentials out of Git.
+
+## Cloudflare hosting
+
+Chunk 3.1 serves the existing map and tree. Scenario controls remain a preview. The raw GeoPackage and CSV files stay on the owner's computer. Anyone with the URL can download the prepared data.
+
+After local preparation, run `npm run host:check` for a Wrangler dry run. Run `npm run host:preview` and open [the local Worker](http://127.0.0.1:8787/). In another terminal run `WORKER_PREVIEW=1 npm test` to exercise the app, indexing headers and private file exclusions. Restart the preview after preparing new assets.
+
+The [hosting script](src/host.py) copies only the listed public files into a fresh temporary directory. It writes an indexing directive using [Cloudflare static headers](https://developers.cloudflare.com/workers/static-assets/headers/). It generates the random Worker name once in Git-ignored `worker-name.local`. Keep that file for repeat deployments. On a fresh checkout, restore the existing Worker name from the dashboard before deploying to keep the URL.
+
+1. Sign in to the [Cloudflare dashboard](https://dash.cloudflare.com/) and select the intended account under Workers & Pages. Keep the free plan. If prompted, choose an available [workers.dev subdomain](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/). Leave an existing subdomain unchanged.
+2. From the project root run `npx wrangler login --scopes account:read user:read workers_scripts:write`. Review the [browser authorization](https://developers.cloudflare.com/workers/wrangler/commands/general/) and confirm the account locally with `npx wrangler whoami`. Keep credentials out of the project and chat.
+3. Once the workshop benchmarks pass and the intended account is confirmed, `npm run host:deploy` publishes the prepared files. Use the printed HTTPS URL on two computers. Confirm both views, the parcel count, the indexing header and the same missing private paths as in the preview. Record evidence in the [roadmap](docs/roadmap.md).
 
 ## Configure parcel details
 

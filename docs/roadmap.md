@@ -1,6 +1,6 @@
 # Roadmap
 
-**Milestone 3 · Planned.** Milestones 1 and 2 are closed locally. Next is chunk 3.1, hosting the map and tree on Cloudflare. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 3 · In progress.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Next is 3.2, refreshing the parcel extract. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -193,14 +193,16 @@ Chunk 2.5 is committed in `251962a`. Review regressions cover classic scrollbars
 
 ## Milestone 3 — Hosting and storage
 
-**Planned.** The owner approved Cloudflare and one CSV per scenario (OQ-1, OQ-2). See [D-026 through D-028](decisions.md), the [hosted scenario rules](specs/hosted-scenarios.md) and [requirements](requirements.md). Record evidence here as each chunk is verified.
+**In progress.** The owner approved Cloudflare and one CSV per scenario (OQ-1, OQ-2). See [D-026 through D-028](decisions.md), the [hosted scenario rules](specs/hosted-scenarios.md) and [requirements](requirements.md). Record evidence here as each chunk is verified.
 
 ### Chunk 3.1 — Host the map and tree
 
-Next. Requires Cloudflare account access and workshop hardware for the pre-deployment check.
+**Closed** on `codex/3-1-cloudflare-hosting`. [Cloudflare setup and verification](../README.md#cloudflare-hosting). Deployed Cloudflare version `9a9de369-6e23-4d63-b1d5-862d5511b2c6`.
 
-- [ ] R-002, R-028, R-042, OQ-5 — Before deployment, repeat the [map and tree benchmarks](../README.md#tests) on workshop computers with WebGL 2 and the workshop network. Record timings and any gaps.
-- [ ] R-011, R-012, R-051, R-058 — Open the random URL on separate computers without login. Verify both views show the prepared dataset, check indexing directives and confirm the raw GeoPackage and credentials are absent.
+- [x] R-042, OQ-5 — Ran the [map and tree benchmarks](../README.md#tests) on the owner-confirmed workshop Mac with Chrome 159, WebGL 2 and Apple M4 Metal. Three localhost map runs with network tiles met targets. Median load 603 ms, pan and zoom 59 FPS, click 63 ms, full-area selection 180 ms. Filter and color changes took at most 130 ms. Tree runs blocked street tiles. Across three runs per width, median open was 170 ms at 1024 px and 169 ms at 1440 px, scrolling 57 and 51 FPS respectively. Single selection took 29–34 ms and polygon completion 36–55 ms. Hosted network performance remains for 3.6.
+- [x] R-051, R-058 — Preparation verified 16,588 parcels and all four sample BBLs. Wrangler 4.176.0 passed a dry run. Ten Python tests and 49 JS/Chrome tests passed with the browser suite on the local Worker. A separate preview test confirmed noindex for the page, GeoJSON and config, and 404 for the source GeoPackage, sample CSV, `.env`, Wrangler config and headers file.
+- [x] R-011, R-012, R-051, R-058 — Two fresh Chrome sessions on the workshop Mac opened the public URL without login at 1440 and 1024 px. Both displayed 16,588 parcels, showed 16,588 distinct BBLs in the tree and returned to the map. Live responses included `noindex, nofollow` for the page, GeoJSON and config. All five private paths from the preview check returned 404.
+- [x] R-002, R-028 — The owner confirmed that the hosted app showed 16,588 parcels and both Map and Zoning tree worked on a second computer. Shared scenario exchange remains for 3.6.
 
 ### Chunk 3.2 — Refresh the parcel extract
 

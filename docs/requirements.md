@@ -2,7 +2,7 @@
 
 **MVP scope.** [Milestones 1–5](roadmap.md) include the interactive map, zoning tree, cluster view, hosting and shared scenarios. Scenario CSV upload and download are included. Other exports, additional refinements and login are outside the current MVP. The letters A–G refer to the original brief.
 
-**Delivery status.** Milestones 1 and 2 are complete locally. They deliver the local map and zoning tree with shared coloring, filters and selection. The local scenario menu previews available files. Milestone 3 is planned. The zoning tree covers [residential](specs/residential-zoning.md), [commercial](specs/commercial-zoning.md), [manufacturing, paired districts and PARK](specs/manufacturing-parks.md). Clustering, hosting and shared annotations remain open.
+**Delivery status.** Milestones 1 and 2 are complete locally. They deliver the local map and zoning tree with shared coloring, filters and selection. The local scenario menu previews available files. Milestone 3 is in progress. The zoning tree covers [residential](specs/residential-zoning.md), [commercial](specs/commercial-zoning.md), [manufacturing, paired districts and PARK](specs/manufacturing-parks.md). The hosted map and tree are verified on two computers. Clustering and shared annotations remain open.
 
 ## Users and constraints
 

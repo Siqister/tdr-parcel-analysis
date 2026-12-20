@@ -4,14 +4,18 @@
   "type": "module",
   "scripts": {
     "css": "tailwindcss -i src/style.css -o data/prepared/style.css --minify",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "host:check": "python3 src/host.py check",
+    "host:preview": "python3 src/host.py preview",
+    "host:deploy": "python3 src/host.py deploy"
   },
   "devDependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@maplibre/maplibre-gl-style-spec": "^24.10.0",
     "@tailwindcss/cli": "^4.3.0",
     "playwright-core": "^1.66.1",
-    "tailwindcss": "^4.3.0"
+    "tailwindcss": "^4.3.0",
+    "wrangler": "^4.176.0"
   },
   "dependencies": {
     "maplibre-gl": "^5.24.2"

@@ -40,3 +40,7 @@ node_modules/
 # Local review notes
 /.review/
 /.reviews/
+
+# Cloudflare local development
+.wrangler/
+.dev.vars*
