@@ -121,3 +121,9 @@ The [full-tree benchmark](roadmap.md#chunk-22-full-tree-layout-and-responsivenes
 Tree vertices describe screen positions. Exclude centers scrolled behind the toolbar and reserve the scrollbar gutter so activating the tool preserves rectangle positions. If the detail panel resizes after a corner is placed, cancel the unfinished tree polygon and retain the existing BBL selection. The map can reproject geographic vertices on resize (D-015, R-039, R-041, R-046, R-047).
 
 The [Part B table](specs/zoning-tree.md#part-b-configuration-r-043-r-044-r-046) assigns district display order to the configuration. Use its root key order for the tree, Jump to and overview. Append unreviewed codes in natural code order. This leaves branch priority and within-group BBL order unchanged (D-017, R-043, R-045, R-048).
+
+## D-025 — Close the zoning tree review (R-038, R-043, R-044, R-048, R-050)
+
+The project owner approved deferring subgroups and short subheading annotations until a district needs them. This supersedes the subheading portion of D-017. None of the 68 current codes requires a subdivision within a row. Keep the existing residual labels, branches and sourced summaries. Revisit the schema and rendering together when a specific distinction warrants a subgroup.
+
+Planners can read and copy tree text while keeping the selected parcels in the sidebar. Empty space still clears the selection. When Jump to is closed, keyboard focus alone does not suppress Escape. Open menus and active drawings retain their existing Escape behavior.

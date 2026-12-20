@@ -2,7 +2,7 @@
 
 **MVP scope.** [Milestones 1–5](roadmap.md) include the interactive map, zoning tree, cluster view, hosting and shared scenarios. Exports, additional refinements and login are outside the current MVP. The letters A–G refer to the original brief.
 
-**Delivery status.** Milestones 1 and 2 deliver the local map and zoning tree with shared coloring, filters and selection. The scenario menu previews available files. The zoning tree covers [residential](specs/residential-zoning.md), [commercial](specs/commercial-zoning.md), [manufacturing, paired districts and PARK](specs/manufacturing-parks.md). Clustering, hosting and shared annotations remain open.
+**Delivery status.** Milestones 1 and 2 are complete locally. They deliver the local map and zoning tree with shared coloring, filters and selection. The scenario menu previews available files. The zoning tree covers [residential](specs/residential-zoning.md), [commercial](specs/commercial-zoning.md), [manufacturing, paired districts and PARK](specs/manufacturing-parks.md). Clustering, hosting and shared annotations remain open.
 
 ## Users and constraints
 
@@ -46,7 +46,7 @@ An optional warning may alert a planner before overwriting a newer saved copy if
 ## Parcel views (A–F)
 
 - R-011 — A planner can explore parcel geography on an interactive map (A-1).
-- R-012 — A planner can explore parcels in a hierarchy based on zoning rules (A-2, OQ-3). See the [zoning tree specification](specs/zoning-tree.md) for R-043 through R-047.
+- R-012 — A planner can explore parcels in a hierarchy based on zoning rules (A-2, OQ-3). See the [zoning tree specification](specs/zoning-tree.md) for R-043 through R-050.
 - R-013 — A planner can explore parcels grouped by similarity (A-3, OQ-4).
 - R-014 — A planner can use fill color to represent a parcel attribute. The thematic coloring persists across views within a scenario (B).
 - R-015 — A planner can filter by attribute. Matches appear at full opacity and nonmatches remain visible but dimmed. The filter persists across views within a scenario (C).
@@ -63,18 +63,19 @@ An optional warning may alert a planner before overwriting a newer saved copy if
 - R-035 — Start with Land use. Choosing another attribute replaces the current coloring. Turning it off or choosing None restores uniform fill. Hover and inspection preserve thematic fills. Use the [configured scales and missing-value rules](specs/visual.md).
 - R-036 — In the [configured dropdowns](../src/config.json), match any checked value within one attribute and require all active attributes. Search the options for zoning and special districts. A match in any corresponding district field qualifies the parcel. Use inclusive numeric limits with editable inputs, a two-handle slider, a histogram and an option to include missing values where applicable.
 - R-037 — Update the map and matching count immediately. For each attribute, count parcels satisfying every other filter. Keep color scales fixed. Allow clearing one filter or all filters without changing coloring, map extent or the working selection. Dim nonmatches to 15% opacity and keep them inspectable.
-- R-038 — Hover temporarily highlights a parcel. A click selects just that parcel, including a dimmed parcel. Shift-click toggles its membership. Clicking empty map space or pressing Escape outside a menu or drawing clears the selection.
+- R-038 — Hover temporarily highlights a parcel. A click selects just that parcel, including a dimmed parcel. Shift-click toggles its membership. Clicking empty map or tree space clears the selection. Escape clears it outside an open menu or active drawing, including when the closed Jump to picker has focus.
 - R-039 — **Select by area** lets a planner click polygon corners and double-click to finish. Select matching parcels whose centroids lie inside or on the boundary. Holding Shift at activation, the first corner or completion adds them to the existing selection. Escape or toggling the tool off cancels without changing selection. Finishing or cancelling restores navigation.
 - R-040 — With no selection show “No parcel selected”. With one parcel show its details (R-017). With multiple parcels show “X parcels selected” and a Clear selection button.
 - R-041 — Provide area selection in the zoning tree and clusters using parcel positions in the active view. Share the private selection by unique BBL across all three views (R-016, R-039).
 - R-042 — For the local 16,588-parcel map, target a load under 3 seconds, at least 30 FPS during pan and zoom, filter and color updates under 200 ms, single selection under 100 ms and polygon selection under 500 ms. These targets are provisional. See the [benchmark method and results](roadmap.md).
-- R-043 — Organize the study area by primary district, then district-specific branches and optional subheadings. Show each BBL once, retaining parcels that enter no child on their parent row. Show the complete hierarchy without collapse controls in the initial prototype.
-- R-044 — Explain FAR, permitted uses and building form with one sentence per district and branch. Describe changes from the parent, including overrides. Support section links and short subheading annotations.
+- R-043 — Organize the study area by primary district, then district-specific branches. Show each BBL once, retaining parcels that enter no child on their parent row. Show the complete hierarchy without collapse controls.
+- R-044 — Explain FAR, permitted uses and building form with one sentence per district and branch. Describe changes from the parent, including overrides. Support links to zoning sections. Subgroups within a row and short subheading annotations are deferred until a district needs them ([D-025](decisions.md)).
 - R-045 — Within each group, arrange constant-height rectangles by ascending BBL. Scale width with the square root of lot area. Keep a visible split marker independent of fill, hover and selection.
 - R-046 — Keep parcels in place while filtering, coloring and selecting. Show each branch’s inclusive total and, when filtered, the matching count. District filters still match secondary districts.
 - R-047 — Carry map interactions and private exploration state into the tree. Use rectangle centers for area selection and preserve coloring, filters and selected BBLs when switching views.
-- R-048 — In the pilot, a planner can jump directly to any primary district or configured branch without changing filters, coloring or selection.
+- R-048 — A planner can jump directly to any primary district or configured branch without changing filters, coloring or selection.
 - R-049 — See filter matches and selections across the entire tree in a linked overview. Click or drag to move the detail window. Zoom the detail rectangles without changing the working set.
+- R-050 — Clicking or selecting text in tree headings, row labels, counts and regulatory summaries preserves parcel selection and sidebar contents. Following a source link also preserves selection.
 
 ## Open questions
 

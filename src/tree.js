@@ -117,7 +117,11 @@ export function renderTree(panel, roots, click) {
     if (e.button === 0 && e.shiftKey && e.target.dataset.bbl) e.preventDefault()
   }
   panel.onclick = e => {
-    if (!e.target.closest("a")) click(e.target.dataset.bbl, e.shiftKey)
+    if (e.target.closest(".tree-info, .row-label")) return
+    // A drag across separate text blocks can dispatch the click to their common ancestor.
+    const range = window.getSelection()
+    if (!e.target.dataset.bbl && range && !range.isCollapsed && panel.contains(range.anchorNode)) return
+    click(e.target.dataset.bbl, e.shiftKey)
   }
   let selected = new Set()
   return {

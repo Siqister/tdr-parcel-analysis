@@ -1,6 +1,6 @@
 # Roadmap
 
-**Milestone 2 · Local verification and review.** Next is Milestone 3, hosting and shared scenario storage (OQ-1, OQ-2). The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 2 · Closed locally.** Next is Milestone 3, hosting and shared scenario storage (OQ-1, OQ-2). The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -116,7 +116,7 @@ Before optimization, median times were 477 ms for Commercial, 617 ms for recolor
 
 ## Milestone 2 — Zoning tree
 
-**Implemented for the current extract.** Chunks 2.1–2.5 deliver the full zoning tree and shared exploration state. Preparation verified all 16,588 parcels and matched four sample CSV records. Before independent review, all 51 tests passed (7 Python, 20 JavaScript unit and 24 Chrome). Workshop verification remains in Milestone 3.
+**Closed.** Chunks 2.1–2.5 deliver the full zoning tree and shared exploration state. Preparation verified all 16,588 parcels and matched four sample CSV records. All 56 tests passed after review (7 Python, 21 JavaScript unit and 28 Chrome). Workshop verification remains in Milestone 3.
 
 **Chunk 2.1 · OQ-3** — Branch `codex/2-1-zoning-tree`. [Part A](specs/zoning-tree.md) defines the behavior. [D-017](decisions.md) records why. Part B is complete for the current extract.
 
@@ -186,7 +186,10 @@ A regression test reproduced an unintended selection behind the toolbar after sc
 
 ### Milestone 2 review
 
-Chunk 2.5 is committed in `251962a`. Review regressions cover classic scrollbars, Shift-click text highlighting, district display order and cancellation on tree resize ([D-024](decisions.md)). The configured districts use no subgroups. Confirm whether the optional subgroup and annotation capability in R-043 and R-044 must ship for the MVP. D-018 resolves only the R8 example.
+Chunk 2.5 is committed in `251962a`. Review regressions cover classic scrollbars, Shift-click text highlighting, district display order and cancellation on tree resize ([D-024](decisions.md)). All review questions are resolved ([D-025](decisions.md)).
+
+- [x] R-043, R-044 — The owner deferred subgroups and short annotations until a district needs them. None of the 68 primary codes requires a subgroup within a row.
+- [x] R-038, R-048, R-050 — Chrome verified that clicking headings and labels or selecting summary text preserves the parcel and sidebar. Escape clears selection with Jump to focused and closed.
 
 ## Milestone 3 — Hosting and storage
 
