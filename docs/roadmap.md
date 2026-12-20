@@ -1,6 +1,6 @@
 # Roadmap
 
-**Milestone 2 · Chunk 2.4 complete.** Next is Chunk 2.5, tree polygon selection and final integration. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 2 · Complete locally.** Next is Milestone 3, hosting and shared scenario storage (OQ-1, OQ-2). The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -14,7 +14,7 @@
 | 6. Data interchange and refinement | Consider exports and workflow improvements after the MVP. | |
 | 7. Future scope | Keep login and future requests uncommitted. | |
 
-**Schedule risk.** Workshop performance and similarity criteria remain open. Before Milestone 5, identify a few parcels planners expect to be similar or different. Use those examples to test the rules before building each full view. If the tree stalls, Milestones 3 and 4 can follow the map. Reordering work keeps all three views in scope. Reserve time before the workshop to rehearse on separate computers.
+**Schedule risk.** Workshop performance and similarity criteria remain open. Before Milestone 5, identify a few parcels planners expect to be similar or different. Use those examples to test the rules before building each full view. Reserve time before the workshop to rehearse on separate computers.
 
 ## Milestone 1 — Local parcel exploration
 
@@ -116,6 +116,8 @@ Before optimization, median times were 477 ms for Commercial, 617 ms for recolor
 
 ## Milestone 2 — Zoning tree
 
+**Closed locally.** Chunks 2.1–2.5 deliver the full zoning tree and shared exploration state. Preparation verified all 16,588 parcels and matched four sample CSV records. All 51 tests passed (7 Python, 20 JavaScript unit and 24 Chrome). Workshop verification remains in Milestone 3.
+
 **Chunk 2.1 · OQ-3** — Branch `codex/2-1-zoning-tree`. [Part A](specs/zoning-tree.md) defines the behavior. [D-017](decisions.md) records why. Part B is complete for the current extract.
 
 - [x] Specify district paths, residual rows, nesting and the fully expanded initial tree (R-043, R-044). The R8 example places 1010410002 only in the nested overlay row. Verified the four populations in the prepared extract as 698 + 103 + 579 + 348 = 1,728.
@@ -176,9 +178,11 @@ Before optimization, median times were 477 ms for Commercial, 617 ms for recolor
 
 **Verified locally** on `codex/2-4-tree-state` ([D-005](decisions.md), R-014–R-017, R-038, R-040, R-047). With R8 active, Chrome verified hover and inspection of dimmed 1010127501, including all three zoning codes. Shift-click combined dimmed Central Park with 1010770001 at 666 11 Avenue. Both outlines, 1,832 matches, the sidebar count and Built FAR coloring survived map → tree → map. Clearing filters preserved both BBLs. Toggling back to one restored the address. Clear selection, Escape outside a menu and empty space restored the empty panel.
 
-### Remaining Milestone 2 work
+### Chunk 2.5 Tree polygon selection and final integration
 
-**2.5** Verify tree polygon boundaries, filters, cancellation, Shift and round trips (R-039, R-041, R-047).
+**Verified locally** on `codex/2-5-tree-polygons` (R-012, R-014–R-017, R-039, R-041, R-047). At R8 with Built FAR ≤ 6, Chrome selected two interior centers and one boundary center, excluding the dimmed and outside centers. Shift at activation, first corner or completion preserved an existing dimmed parcel for four selections. Escape, toggling off and switching views cancelled the unfinished polygon without changing those BBLs. Navigation resumed after cancellation.
+
+A regression test reproduced an unintended selection behind the toolbar after scrolling. Tree polygons now test only visible centers. With the R8 filter, a polygon around 1010770001 under R8A retained the same map outline, 1,832 matches, Built FAR coloring and parcel details on return.
 
 ## Milestone 3 — Hosting and storage
 

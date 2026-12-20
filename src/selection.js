@@ -163,10 +163,15 @@ export function enableSelection(map, features, sections, getMatches, onSelection
       points = centers
     } else {
       const origin = drawing.getBoundingClientRect()
-      points = Array.from(tree.querySelectorAll("[data-bbl]"), cell => {
+      // The drawing surface also covers the toolbar above the scrollable detail.
+      const viewport = tree.getBoundingClientRect()
+      points = []
+      for (const cell of tree.querySelectorAll("[data-bbl]")) {
         const box = cell.getBoundingClientRect()
-        return [cell.dataset.bbl, { x: box.left + box.width/2 - origin.left, y: box.top + box.height/2 - origin.top }]
-      })
+        const x = box.left + box.width / 2, y = box.top + box.height / 2
+        if (x < viewport.left || x >= viewport.right || y < viewport.top || y >= viewport.bottom) continue
+        points.push([cell.dataset.bbl, { x: x - origin.left, y: y - origin.top }])
+      }
     }
     select(areaSelection(points, polygon, getMatches(), selected, additive || event.shiftKey))
     mode(false)

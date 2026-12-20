@@ -4,6 +4,8 @@ TDR Parcel Analysis helps 20 urban planners shortlist parcels in Uptown and Midt
 
 **Zoning tree.** Choose Zoning tree beside Map. Use Jump to for R8 › Clinton › Commercial overlay. Both views share coloring, filters and selection across 16,588 parcels. All 68 primary codes have sourced summaries across [residential](docs/specs/residential-zoning.md), [commercial](docs/specs/commercial-zoning.md), [manufacturing, paired districts and PARK](docs/specs/manufacturing-parks.md).
 
+In the tree, **Select by area** includes visible matching parcel centers inside or on the polygon. Click corners and double-click to finish. Hold Shift to add to your selection or press Escape to cancel. You can still click a dimmed parcel to inspect it.
+
 The planned workflow uses manual **Save scenario** and **Reload scenario**. Each save replaces the entire set of shared notes and groups. Planners should coordinate who saves, then reload before taking over. Reload discards local edits and resets the view.
 
 The first workshop is targeted for mid-January 2027.
