@@ -2,7 +2,7 @@
 
 **MVP scope.** [Milestones 1–5](roadmap.md) include the interactive map, zoning tree, cluster view, hosting and shared scenarios. Exports, additional refinements and login are outside the current MVP. The letters A–G refer to the original brief.
 
-**Delivery status.** Milestone 1 covers local map exploration. The scenario menu previews available files. The [R8 tree pilot](specs/r8-pilot.md) is available for review before the remaining district research, clustering, hosting and shared annotations.
+**Delivery status.** Milestone 1 covers local map exploration. The scenario menu previews available files. The [residential tree](specs/residential-zoning.md) is available before the remaining district research, clustering, hosting and shared annotations.
 
 ## Users and constraints
 

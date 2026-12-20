@@ -99,3 +99,7 @@ Combine C1 and C2 because the retail distinctions are outside this comparison. K
 ## D-019 — Draw the linked overview on one canvas (R-049, OQ-5)
 
 The [pilot](specs/r8-pilot.md) retains individual detail rectangles for hover and selection. Reuse their measured positions in one canvas to avoid a second set of 16,588 elements. Cache coordinates until layout changes. Move only the viewport outline during scrolling. Distinguish selections from matches independently of the detail color scale.
+
+## D-020 — Give overlapping special districts an explicit path (OQ-3)
+
+Several [residential parcels](specs/residential-zoning.md) have the same two designations in opposite field orders. Match both codes in either order and prefer that joint branch over a single-code branch. Check limited height independently of overlays. Preserve one placement per BBL and reject ties at the winning priority so rearranging rows cannot silently change ownership (R-043, R-046). Placement describes recorded attributes. Conditional summaries preserve uncertainty about the affected portions of a lot (R-044).

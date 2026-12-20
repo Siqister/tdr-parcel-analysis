@@ -5,15 +5,24 @@ function group(rule, lots) {
   const children = rule.branches ?? []
   if (!children.length) return { rule, lots, own: lots, children: [] }
   const buckets = children.map(() => [])
+  const rules = children.map(({ special, overlay, limitedHeight, otherwise }, index) => ({
+    index, overlay, limitedHeight, special: [special].flat().filter(Boolean),
+    // A named intersection wins over its components, then use the fallback.
+    priority: otherwise ? 0 : Array.isArray(special) ? 2 : 1,
+  }))
   const own = []
   for (const p of lots) {
-    const hits = children.filter(child =>
-      (!child.special || [p.SPDist1, p.SPDist2, p.SPDist3].includes(child.special)) &&
-      (!child.overlay || child.overlay.some(code => code === p.Overlay1 || code === p.Overlay2)))
-    const specific = hits.filter(child => !child.otherwise)
-    const choices = specific.length ? specific : hits
+    const districts = [p.SPDist1, p.SPDist2, p.SPDist3]
+    let choices = []
+    for (const rule of rules) {
+      if (rule.limitedHeight && rule.limitedHeight !== p.LtdHeight) continue
+      if (!rule.special.every(code => districts.includes(code))) continue
+      if (rule.overlay && !rule.overlay.some(code => code === p.Overlay1 || code === p.Overlay2)) continue
+      if (!choices.length || rule.priority > choices[0].priority) choices = [rule]
+      else if (rule.priority === choices[0].priority) choices.push(rule)
+    }
     if (choices.length > 1) throw Error("Ambiguous zoning path for " + p.BBL)
-    if (choices.length) buckets[children.indexOf(choices[0])].push(p)
+    if (choices.length) buckets[choices[0].index].push(p)
     else own.push(p)
   }
   return { rule, lots, own, children: children.map((child, i) => group(child, buckets[i]))

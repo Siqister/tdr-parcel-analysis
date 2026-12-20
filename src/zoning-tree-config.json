@@ -1,4 +1,256 @@
 {
+  "R7-2": {
+    "title": "Medium-density residential",
+    "summary": "Standard residential FAR generally rises from 3.44 to 4.00 within 100 feet of a wide street, with up to 5.01 for qualifying affordable or senior housing.",
+    "sources": {
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22"
+    },
+    "row": "No overlay recorded",
+    "branches": [
+      {
+        "title": "Commercial overlay",
+        "overlay": [
+          "C1-4",
+          "C1-5",
+          "C2-4",
+          "C2-5"
+        ],
+        "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+        },
+        "otherwise": true
+      },
+      {
+        "title": "East Harlem Corridors",
+        "special": "EHC",
+        "summary": "Street walls generally require a 60 ft minimum base height, reduced to 40 ft along Park Avenue and on narrow streets within 100 ft of it, or the building height if lower.",
+        "sources": {
+          "§138-22": "https://zr.planning.nyc.gov/article-xiii/chapter-8/138-22"
+        },
+        "row": "No overlay recorded",
+        "branches": [
+          {
+            "title": "Commercial overlay",
+            "overlay": [
+              "C1-4",
+              "C1-5",
+              "C2-4",
+              "C2-5"
+            ],
+            "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+            "sources": {
+              "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+              "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Park Improvement",
+        "special": "PI",
+        "summary": "Park Improvement sets street-wall requirements on specified frontages and limits floor area bonuses to qualifying transit improvements.",
+        "sources": {
+          "§92-21": "https://zr.planning.nyc.gov/article-ix/chapter-2/92-21",
+          "§92-22": "https://zr.planning.nyc.gov/article-ix/chapter-2/92-22"
+        },
+        "row": "No overlay recorded",
+        "branches": [
+          {
+            "title": "Commercial overlay",
+            "overlay": [
+              "C1-5"
+            ],
+            "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+            "sources": {
+              "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+              "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Transit Land Use",
+        "special": "TA",
+        "summary": "Where a transit easement is required inside a building, the space it occupies is excluded from zoning floor area.",
+        "sources": {
+          "§95-05": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-05"
+        },
+        "row": "No overlay recorded",
+        "branches": [
+          {
+            "title": "Commercial overlay",
+            "overlay": [
+              "C1-5",
+              "C2-5"
+            ],
+            "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+            "sources": {
+              "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+              "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "R7A": {
+    "title": "Medium-density residential",
+    "summary": "The general residential FAR limit is 4.00 for standard residences and 5.01 for qualifying affordable or senior housing.",
+    "sources": {
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22"
+    },
+    "row": "No overlay recorded",
+    "branches": [
+      {
+        "title": "Commercial overlay",
+        "overlay": [
+          "C1-4",
+          "C1-5",
+          "C2-5"
+        ],
+        "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+        },
+        "otherwise": true
+      },
+      {
+        "title": "East Harlem Corridors",
+        "special": "EHC",
+        "summary": "Street walls generally require a 60 ft minimum base height, reduced to 40 ft along Park Avenue and on narrow streets within 100 ft of it, or the building height if lower.",
+        "sources": {
+          "§138-22": "https://zr.planning.nyc.gov/article-xiii/chapter-8/138-22"
+        },
+        "row": "No overlay recorded",
+        "branches": [
+          {
+            "title": "Commercial overlay",
+            "overlay": [
+              "C1-5",
+              "C2-5"
+            ],
+            "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+            "sources": {
+              "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+              "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+            }
+          }
+        ]
+      },
+      {
+        "title": "East Harlem Corridors + Transit Land Use",
+        "special": [
+          "EHC",
+          "TA"
+        ],
+        "row": "No overlay recorded",
+        "summary": "East Harlem street-wall rules apply, but transit rules govern conflicts and exclude required indoor transit easements from floor area.",
+        "sources": {
+          "§138-22": "https://zr.planning.nyc.gov/article-xiii/chapter-8/138-22",
+          "§138-041": "https://zr.planning.nyc.gov/article-xiii/chapter-8/138-041",
+          "§95-05": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-05"
+        },
+        "branches": [
+          {
+            "title": "Commercial overlay",
+            "overlay": [
+              "C2-5"
+            ],
+            "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+            "sources": {
+              "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+              "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "R7B": {
+    "title": "Medium-density residential",
+    "summary": "The general residential FAR limit is 3.00 for standard residences and 3.90 for qualifying affordable or senior housing.",
+    "sources": {
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22"
+    },
+    "row": "No overlay recorded",
+    "branches": [
+      {
+        "title": "Commercial overlay",
+        "overlay": [
+          "C1-4",
+          "C1-5",
+          "C2-4",
+          "C2-5"
+        ],
+        "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+        },
+        "otherwise": true
+      },
+      {
+        "title": "East Harlem Corridors",
+        "special": "EHC",
+        "summary": "Street walls generally require a 60 ft minimum base height, reduced to 40 ft along Park Avenue and on narrow streets within 100 ft of it, or the building height if lower.",
+        "sources": {
+          "§138-22": "https://zr.planning.nyc.gov/article-xiii/chapter-8/138-22"
+        },
+        "row": "No overlay recorded",
+        "branches": [
+          {
+            "title": "Commercial overlay",
+            "overlay": [
+              "C1-5",
+              "C2-5"
+            ],
+            "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+            "sources": {
+              "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+              "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "R7D": {
+    "title": "Medium-density residential",
+    "summary": "The general residential FAR limit is 4.66 for standard residences and 5.60 for qualifying affordable or senior housing.",
+    "sources": {
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22"
+    },
+    "branches": [
+      {
+        "title": "East Harlem Corridors + commercial overlay",
+        "special": "EHC",
+        "overlay": [
+          "C1-5",
+          "C2-5"
+        ],
+        "summary": "Special street-wall rules apply alongside a general 2.0 commercial FAR cap, with up to 6.5 community facility FAR in qualifying C2 areas within 100 feet of Park Avenue.",
+        "sources": {
+          "§138-22": "https://zr.planning.nyc.gov/article-xiii/chapter-8/138-22",
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§138-211": "https://zr.planning.nyc.gov/article-xiii/chapter-8/138-211"
+        },
+        "row": "No Transit Land Use district recorded",
+        "branches": [
+          {
+            "title": "Transit Land Use",
+            "special": "TA",
+            "summary": "Where a transit easement is required inside a building, the space it occupies is excluded from zoning floor area.",
+            "sources": {
+              "§95-05": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-05"
+            }
+          }
+        ]
+      }
+    ]
+  },
   "R8": {
     "title": "High-density residential",
     "row": "No overlay recorded",
@@ -83,5 +335,721 @@
     "sources": {
       "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22"
     }
+  },
+  "R8A": {
+    "title": "High-density contextual residential",
+    "row": "No overlay recorded",
+    "summary": "Standard residences generally allow 6.02 FAR and a maximum height of 125 feet, with higher limits for qualifying affordable or senior housing.",
+    "sources": {
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§23-432": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-432"
+    },
+    "branches": [
+      {
+        "title": "Commercial overlay",
+        "overlay": [
+          "C1-4",
+          "C1-5",
+          "C2-5"
+        ],
+        "otherwise": true,
+        "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+        }
+      },
+      {
+        "title": "Hudson Yards + C2-5",
+        "special": "HY",
+        "overlay": [
+          "C2-5"
+        ],
+        "summary": "The overlay allows commercial uses, but residential uses existing on December 21, 2005 on floors within five feet of curb level cannot convert to commercial use.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§93-124": "https://zr.planning.nyc.gov/article-ix/chapter-3/93-124"
+        }
+      },
+      {
+        "title": "Clinton",
+        "special": "CL",
+        "row": "No overlay recorded",
+        "summary": "In Western Subarea C2, R8A is excluded from the rule extending Preservation Area floor area limits to other R8 districts.",
+        "sources": {
+          "§96-31": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-31"
+        },
+        "branches": [
+          {
+            "title": "Commercial overlay",
+            "overlay": [
+              "C2-5"
+            ],
+            "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+            "sources": {
+              "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+              "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+            }
+          }
+        ]
+      },
+      {
+        "title": "East Harlem Corridors + C2-5",
+        "special": "EHC",
+        "overlay": [
+          "C2-5"
+        ],
+        "summary": "The overlay allows commercial uses, with street-wall rules based on proximity to Park Avenue and special FAR limits in areas shown on Map 2.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§138-211": "https://zr.planning.nyc.gov/article-xiii/chapter-8/138-211",
+          "§138-22": "https://zr.planning.nyc.gov/article-xiii/chapter-8/138-22"
+        }
+      }
+    ]
+  },
+  "R8B": {
+    "title": "High-density contextual residential",
+    "row": "No overlay recorded",
+    "summary": "Standard residences generally allow 4.00 FAR and a maximum height of 75 feet, with higher limits for qualifying affordable or senior housing.",
+    "sources": {
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§23-432": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-432"
+    },
+    "branches": [
+      {
+        "title": "Commercial overlay",
+        "overlay": [
+          "C1-5",
+          "C2-5"
+        ],
+        "otherwise": true,
+        "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+        }
+      },
+      {
+        "title": "Limited height · LH-1A",
+        "limitedHeight": "LH-1A",
+        "summary": "Where LH-1A applies, height is generally capped at 60 feet on zoning lots without qualifying affordable or senior housing.",
+        "sources": {
+          "§23-443": "https://zr.planning.nyc.gov/article-ii/chapter-3",
+          "§33-491": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-491"
+        },
+        "otherwise": true
+      },
+      {
+        "title": "Madison Avenue Preservation",
+        "special": "MP",
+        "row": "No overlay or limited height recorded",
+        "summary": "Modified C5-1A height and setback rules apply in the mapped area, with special street-wall requirements on all frontages.",
+        "sources": {
+          "§99-22": "https://zr.planning.nyc.gov/article-ix/chapter-9/99-22"
+        },
+        "branches": [
+          {
+            "title": "Limited height · LH-1A",
+            "limitedHeight": "LH-1A",
+            "summary": "Where LH-1A applies, height is generally capped at 60 feet on zoning lots without qualifying affordable or senior housing.",
+            "sources": {
+              "§23-443": "https://zr.planning.nyc.gov/article-ii/chapter-3",
+              "§33-491": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-491"
+            },
+            "otherwise": true
+          },
+          {
+            "title": "Commercial overlay",
+            "overlay": [
+              "C1-5"
+            ],
+            "otherwise": true,
+            "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+            "sources": {
+              "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+              "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+            }
+          },
+          {
+            "title": "Limited height + C1-5",
+            "limitedHeight": "LH-1A",
+            "overlay": [
+              "C1-5"
+            ],
+            "summary": "C1-5 permits commercial uses, while LH-1A generally limits standard residential buildings to 60 feet where mapped.",
+            "sources": {
+              "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+              "§23-443": "https://zr.planning.nyc.gov/article-ii/chapter-3",
+              "§33-491": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-491"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Park Improvement",
+        "special": "PI",
+        "summary": "Park Improvement sets street-wall requirements on specified frontages and limits floor area bonuses to qualifying transit improvements.",
+        "sources": {
+          "§92-21": "https://zr.planning.nyc.gov/article-ix/chapter-2/92-21",
+          "§92-22": "https://zr.planning.nyc.gov/article-ix/chapter-2/92-22"
+        },
+        "row": "No limited height recorded",
+        "branches": [
+          {
+            "title": "Limited height · LH-1A",
+            "limitedHeight": "LH-1A",
+            "summary": "Where LH-1A applies, height is generally capped at 60 feet on zoning lots without qualifying affordable or senior housing.",
+            "sources": {
+              "§23-443": "https://zr.planning.nyc.gov/article-ii/chapter-3",
+              "§33-491": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-491"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Madison Avenue Preservation + Park Improvement",
+        "special": [
+          "MP",
+          "PI"
+        ],
+        "row": "No overlay recorded",
+        "summary": "Madison Avenue Preservation modifies C5-1A height and setback rules, while Park Improvement generally caps height at 215 feet in its mapped area.",
+        "sources": {
+          "§99-22": "https://zr.planning.nyc.gov/article-ix/chapter-9/99-22",
+          "§92-23": "https://zr.planning.nyc.gov/article-ix/chapter-2/92-23"
+        },
+        "branches": [
+          {
+            "title": "Commercial overlay",
+            "overlay": [
+              "C1-5",
+              "C2-5"
+            ],
+            "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+            "sources": {
+              "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+              "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Transit Land Use",
+        "special": "TA",
+        "summary": "Where a transit easement is required inside a building, the space it occupies is excluded from zoning floor area.",
+        "sources": {
+          "§95-041": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-041",
+          "§95-05": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-05"
+        },
+        "row": "No overlay recorded",
+        "branches": [
+          {
+            "title": "Commercial overlay",
+            "overlay": [
+              "C1-5",
+              "C2-5"
+            ],
+            "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+            "sources": {
+              "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+              "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Midtown",
+        "special": "MiD",
+        "summary": "Midtown generally replaces underlying height and setback rules with alternative daylight controls, subject to the Preservation Subdistrict exception.",
+        "sources": {
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25"
+        }
+      },
+      {
+        "title": "Midtown + Transit Land Use + C2-5",
+        "special": [
+          "MiD",
+          "TA"
+        ],
+        "overlay": [
+          "C2-5"
+        ],
+        "summary": "The overlay permits commercial uses, Midtown generally modifies height and setbacks, and required indoor transit easements are excluded from floor area.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25",
+          "§95-05": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-05"
+        }
+      }
+    ]
+  },
+  "R9": {
+    "title": "High-density residential",
+    "row": "No overlay recorded",
+    "summary": "Maximum residential FAR is generally 7.52 for standard residences and 9.02 for qualifying affordable or senior housing.",
+    "sources": {
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22"
+    },
+    "branches": [
+      {
+        "title": "Commercial overlay",
+        "overlay": [
+          "C1-5",
+          "C2-4",
+          "C2-5"
+        ],
+        "otherwise": true,
+        "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+        }
+      },
+      {
+        "title": "Clinton",
+        "special": "CL",
+        "row": "No overlay recorded",
+        "summary": "In Western Subarea C2, standard residential FAR falls to 6.66, qualifying affordable or senior FAR to 8.0, and R9A height and setback rules apply.",
+        "sources": {
+          "§96-32": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-32"
+        },
+        "branches": [
+          {
+            "title": "Commercial overlay",
+            "overlay": [
+              "C2-5"
+            ],
+            "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+            "sources": {
+              "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+              "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+            }
+          }
+        ]
+      },
+      {
+        "title": "East Harlem Corridors + commercial overlay",
+        "special": "EHC",
+        "overlay": [
+          "C1-5",
+          "C2-5"
+        ],
+        "summary": "The overlay permits commercial uses, while Map 2 sets special residential and combined FAR limits for covered lots containing housing.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§138-211": "https://zr.planning.nyc.gov/article-xiii/chapter-8/138-211"
+        }
+      },
+      {
+        "title": "Park Improvement",
+        "special": "PI",
+        "row": "No overlay recorded",
+        "summary": "Special street-wall requirements apply along specified Fifth Avenue, Park Avenue and nearby frontages.",
+        "sources": {
+          "§92-22": "https://zr.planning.nyc.gov/article-ix/chapter-2/92-22"
+        },
+        "branches": [
+          {
+            "title": "Commercial overlay",
+            "overlay": [
+              "C1-5"
+            ],
+            "summary": "C1-5 introduces commercial uses subject to local limits, including office-only restrictions on a designated block near Duke Ellington Circle.",
+            "sources": {
+              "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+              "§92-10": "https://zr.planning.nyc.gov/article-ix/chapter-2/92-10"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Transit Land Use + C2-5",
+        "special": "TA",
+        "overlay": [
+          "C2-5"
+        ],
+        "summary": "C2-5 permits commercial uses up to 2.0 FAR, and required indoor transit easement space is excluded from zoning floor area.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§95-05": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-05"
+        }
+      }
+    ]
+  },
+  "R9-1": {
+    "title": "High-density residential",
+    "row": "No overlay recorded",
+    "summary": "Maximum residential FAR is generally 9.0 for standard residences and 10.8 for qualifying affordable or senior housing.",
+    "sources": {
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22"
+    },
+    "branches": [
+      {
+        "title": "Commercial overlay",
+        "overlay": [
+          "C2-4"
+        ],
+        "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+        }
+      }
+    ]
+  },
+  "R9A": {
+    "title": "High-density residential",
+    "summary": "Maximum residential FAR is generally 7.52 for standard residences and 9.02 for qualifying affordable or senior housing.",
+    "sources": {
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22"
+    },
+    "branches": [
+      {
+        "title": "Commercial overlay",
+        "overlay": [
+          "C1-5"
+        ],
+        "otherwise": true,
+        "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+        }
+      },
+      {
+        "title": "East Harlem Corridors + commercial overlay",
+        "special": "EHC",
+        "overlay": [
+          "C2-5"
+        ],
+        "row": "No TA designation recorded",
+        "summary": "The overlay permits commercial uses, while Map 2 sets special residential and combined FAR limits for covered lots containing housing.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§138-211": "https://zr.planning.nyc.gov/article-xiii/chapter-8/138-211"
+        },
+        "branches": [
+          {
+            "title": "Transit Land Use",
+            "special": "TA",
+            "summary": "Where a transit easement is required inside a building, its space is excluded from zoning floor area.",
+            "sources": {
+              "§95-05": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-05",
+              "§138-041": "https://zr.planning.nyc.gov/article-xiii/chapter-8/138-041"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "R9X": {
+    "title": "High-density residential",
+    "row": "No overlay recorded",
+    "summary": "Maximum residential FAR is generally 9.0 for standard residences and 10.8 for qualifying affordable or senior housing.",
+    "sources": {
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22"
+    },
+    "branches": [
+      {
+        "title": "Commercial overlay",
+        "overlay": [
+          "C1-5"
+        ],
+        "row": "No limited height recorded",
+        "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+        },
+        "branches": [
+          {
+            "title": "Limited height · LH-1A",
+            "limitedHeight": "LH-1A",
+            "summary": "The LH-1A height limit is generally 60 feet on zoning lots without qualifying affordable or senior housing.",
+            "sources": {
+              "§23-739": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-739",
+              "§33-491": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-491",
+              "§23-443": "https://zr.planning.nyc.gov/article-ii/chapter-3"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "R10": {
+    "title": "High-density residential",
+    "row": "No overlay recorded",
+    "summary": "Residential FAR generally tops out at 10.0 for standard residences and 12.0 for qualifying affordable or senior housing.",
+    "sources": {
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22"
+    },
+    "branches": [
+      {
+        "title": "Commercial overlay",
+        "overlay": [
+          "C1-5",
+          "C2-5"
+        ],
+        "otherwise": true,
+        "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+        }
+      },
+      {
+        "title": "Park Improvement",
+        "special": "PI",
+        "summary": "Specified Fifth and Park Avenue frontages have special street-wall rules, and a 215-foot height limit generally applies with exceptions for qualifying housing.",
+        "sources": {
+          "§92-22": "https://zr.planning.nyc.gov/article-ix/chapter-2/92-22",
+          "§92-23": "https://zr.planning.nyc.gov/article-ix/chapter-2/92-23"
+        },
+        "branches": [
+          {
+            "title": "Limited height · LH-1A",
+            "limitedHeight": "LH-1A",
+            "summary": "LH-1A generally caps height at 60 feet where mapped, with a residential exception for qualifying affordable or senior housing.",
+            "sources": {
+              "§23-739": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-739",
+              "§33-491": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-491",
+              "§23-443": "https://zr.planning.nyc.gov/article-ii/chapter-3"
+            }
+          },
+          {
+            "title": "Commercial overlay",
+            "overlay": [
+              "C1-5",
+              "C2-5"
+            ],
+            "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+            "sources": {
+              "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+              "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Madison Avenue Preservation + C1-5",
+        "special": "MP",
+        "overlay": [
+          "C1-5"
+        ],
+        "summary": "The overlay allows commercial uses, while Madison Avenue Preservation applies modified C5-1A height and setback rules and limits bonuses to qualifying transit improvements.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§99-21": "https://zr.planning.nyc.gov/article-ix/chapter-9/99-21",
+          "§99-22": "https://zr.planning.nyc.gov/article-ix/chapter-9/99-22"
+        },
+        "branches": [
+          {
+            "title": "Limited height · LH-1A",
+            "limitedHeight": "LH-1A",
+            "summary": "LH-1A generally caps height at 60 feet where mapped, with a residential exception for qualifying affordable or senior housing.",
+            "sources": {
+              "§23-739": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-739",
+              "§33-491": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-491",
+              "§23-443": "https://zr.planning.nyc.gov/article-ii/chapter-3"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Madison Avenue Preservation + Park Improvement",
+        "special": [
+          "MP",
+          "PI"
+        ],
+        "row": "No overlay recorded",
+        "summary": "Madison Avenue Preservation modifies C5-1A height and setback rules, while Park Improvement generally caps height at 215 feet in its mapped area.",
+        "sources": {
+          "§99-22": "https://zr.planning.nyc.gov/article-ix/chapter-9/99-22",
+          "§92-23": "https://zr.planning.nyc.gov/article-ix/chapter-2/92-23"
+        },
+        "branches": [
+          {
+            "title": "Commercial overlay",
+            "overlay": [
+              "C1-5",
+              "C2-5"
+            ],
+            "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+            "sources": {
+              "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+              "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Transit Land Use",
+        "special": "TA",
+        "summary": "Where a transit easement is required inside a building, the space it occupies is excluded from zoning floor area.",
+        "sources": {
+          "§95-041": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-041",
+          "§95-05": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-05"
+        },
+        "row": "No overlay recorded",
+        "branches": [
+          {
+            "title": "Commercial overlay",
+            "overlay": [
+              "C1-5",
+              "C2-5"
+            ],
+            "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+            "sources": {
+              "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+              "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Midtown + C1-5",
+        "special": "MiD",
+        "overlay": [
+          "C1-5"
+        ],
+        "summary": "The overlay allows commercial uses, while Midtown generally replaces underlying height and setback rules with daylight controls.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25"
+        }
+      },
+      {
+        "title": "Clinton + C2-5",
+        "special": "CL",
+        "overlay": [
+          "C2-5"
+        ],
+        "summary": "The overlay allows commercial uses subject to Clinton’s subarea rules, including a 2.0 commercial FAR limit in the Preservation Area.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§96-101": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-101"
+        }
+      },
+      {
+        "title": "East Harlem Corridors + C2-5",
+        "special": "EHC",
+        "overlay": [
+          "C2-5"
+        ],
+        "summary": "The overlay allows commercial uses, but the district excludes public plaza and arcade bonuses here and modifies residential FAR in areas identified on Map 2.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§138-211": "https://zr.planning.nyc.gov/article-xiii/chapter-8/138-211"
+        }
+      }
+    ]
+  },
+  "R10A": {
+    "title": "High-density contextual residential",
+    "row": "No overlay recorded",
+    "summary": "Standard residences generally allow 10.0 FAR with a minimum base height of 125 feet within 100 feet of a wide street, while qualifying affordable or senior housing can reach 12.0 FAR.",
+    "sources": {
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§23-432": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-432"
+    },
+    "branches": [
+      {
+        "title": "Commercial overlay",
+        "overlay": [
+          "C1-5",
+          "C2-5"
+        ],
+        "otherwise": true,
+        "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+        }
+      },
+      {
+        "title": "Limited height + C1-5",
+        "limitedHeight": "LH-1A",
+        "summary": "The overlay permits commercial uses, while LH-1A generally caps height at 60 feet where mapped, subject to housing exceptions.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§23-739": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-739",
+          "§33-491": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-491",
+          "§23-443": "https://zr.planning.nyc.gov/article-ii/chapter-3"
+        },
+        "overlay": [
+          "C1-5"
+        ]
+      },
+      {
+        "title": "Lincoln Square",
+        "special": "L",
+        "summary": "Special street-wall, tower and setback rules apply, and floor area bonuses are limited to qualifying transit improvements.",
+        "sources": {
+          "§§82-31 and 82-32": "https://zr.planning.nyc.gov/article-viii/chapter-2"
+        }
+      },
+      {
+        "title": "Transit Land Use",
+        "special": "TA",
+        "summary": "Where a transit easement is required inside a building, the space it occupies is excluded from zoning floor area.",
+        "sources": {
+          "§95-041": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-041",
+          "§95-05": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-05"
+        },
+        "row": "No overlay recorded",
+        "branches": [
+          {
+            "title": "Commercial overlay",
+            "overlay": [
+              "C1-5",
+              "C2-5"
+            ],
+            "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+            "sources": {
+              "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+              "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Park Improvement",
+        "special": "PI",
+        "summary": "Specified Fifth and Park Avenue frontages have special street-wall rules, and a 215-foot height limit generally applies with exceptions for qualifying housing.",
+        "sources": {
+          "§92-22": "https://zr.planning.nyc.gov/article-ix/chapter-2/92-22",
+          "§92-23": "https://zr.planning.nyc.gov/article-ix/chapter-2/92-23"
+        }
+      }
+    ]
+  },
+  "R10H": {
+    "title": "High-density residential with hotel provisions",
+    "summary": "R10 limits generally apply, including 10.0 FAR for standard residences and 12.0 for qualifying affordable or senior housing, and transient hotels require a City Planning Commission special permit.",
+    "sources": {
+      "§21-14": "https://zr.planning.nyc.gov/article-ii/chapter-1/21-14",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§22-15": "https://zr.planning.nyc.gov/article-ii/chapter-2/22-15"
+    },
+    "branches": [
+      {
+        "title": "Midtown",
+        "special": "MiD",
+        "summary": "Midtown generally replaces underlying height and setback rules with alternative daylight controls, subject to the Preservation Subdistrict exception.",
+        "sources": {
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25"
+        }
+      },
+      {
+        "title": "Park Improvement",
+        "special": "PI",
+        "summary": "Specified Fifth and Park Avenue frontages have special street-wall rules, and a 215-foot height limit generally applies with exceptions for qualifying housing.",
+        "sources": {
+          "§92-22": "https://zr.planning.nyc.gov/article-ix/chapter-2/92-22",
+          "§92-23": "https://zr.planning.nyc.gov/article-ix/chapter-2/92-23"
+        }
+      }
+    ]
   }
 }

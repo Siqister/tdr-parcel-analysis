@@ -26,3 +26,27 @@ test("rectangle width scales by square root and stays bounded", () => {
   assert.equal(width(null), 6)
   assert.equal(width(36590000), 66)
 })
+
+test("combined special districts win in either field order, even with a competing overlay", () => {
+  for (const [SPDist1, SPDist2] of [["MP", "PI"], ["PI", "MP"]]) {
+    const [root] = districts(rules, [lot("1", {ZoneDist1:"R10", SPDist1, SPDist2, Overlay1:"C1-5"})])
+    assert.deepEqual(root.children[0].rule.special.slice().sort(), ["MP", "PI"])
+    assert.equal(root.children[0].children[0].own[0].BBL, "1")
+  }
+})
+
+test("R8B height-only, overlay-only and combined lots occupy separate rows within MP", () => {
+  const mp = {ZoneDist1:"R8B", SPDist1:"MP"}
+  const [root] = districts(rules, [
+    lot("1", {...mp, LtdHeight:"LH-1A"}),
+    lot("2", {...mp, Overlay1:"C1-5"}),
+    lot("3", {...mp, LtdHeight:"LH-1A", Overlay1:"C1-5"}),
+  ])
+  assert.deepEqual(root.children[0].children.map(n => n.own.map(p => p.BBL)), [["1"],["2"],["3"]])
+})
+
+test("East Harlem and transit designations keep a joint path in R7A", () => {
+  const [root] = districts(rules, [lot("1", {ZoneDist1:"R7A", SPDist1:"EHC", SPDist2:"TA", Overlay1:"C2-5"})])
+  assert.deepEqual(root.children[0].rule.special.slice().sort(), ["EHC", "TA"])
+  assert.equal(root.children[0].children[0].own.length, 1)
+})

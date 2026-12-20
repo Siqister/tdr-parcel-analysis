@@ -1,6 +1,6 @@
 # Roadmap
 
-**Milestone 2 · Chunk 2.1.** [Part A](specs/zoning-tree.md) defines tree behavior. [Part B](#part-b-tracker) continues after R8 pilot review (OQ-3, OQ-5). The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 2 · Chunk 2.1.** [Part A](specs/zoning-tree.md) defines tree behavior. [Part B](#part-b-tracker) has completed the residential batch (OQ-3, OQ-5). The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -125,21 +125,23 @@ Before optimization, median times were 477 ms for Commercial, 617 ms for recolor
 - [x] Pilot feedback (R-045, R-049) — Reduced widths to 80% and height to 10 px, removed rounding and added the [linked overview](specs/r8-pilot.md). Chrome measured 17,206 elements within the tree, including 16,588 parcel spans. Three local 1440 × 1024 headless runs with street requests blocked gave medians of 157 ms to open the tree from a loaded map, 33 ms for a single selection and 71 ms to filter to 8,207 residential parcels. Measured programmatic clicks through the next frame after overview setup or two animation frames for updates. These are pilot timings, not workshop benchmarks.
 - [x] **Pilot usability review.** The project owner accepted the workflow and requested a 200 px overview with 10% gray nonmatches, 50% gray matches and black selections. Chrome verified the canvas colors and width. Both 1024 × 700 and 1440 × 1024 fit without horizontal overflow. Seven Python and 30 JavaScript and browser tests passed.
 
+- [x] Residential batch (R-043–R-048, [D-020](decisions.md)). Verified 91 sourced nodes and 10,793 unique residential BBLs with no ambiguous paths. All 41 tests passed (7 Python, 18 JavaScript unit and 16 Chrome). Preparation matched four sample CSV rows. See [per-district counts and examples](specs/residential-zoning.md).
+
 ### Part B tracker
 
-**1 of 68 primary codes configured.** Only R8 has detailed content in [the JSON](../src/zoning-tree-config.json). The other 67 appear as primary district rows. Batches organize research only.
+**14 of 68 primary codes configured.** The [residential batch](specs/residential-zoning.md) covers 10,793 parcels in [the JSON](../src/zoning-tree-config.json). The other 54 codes appear as primary district rows. Batches organize research only.
 
 | Batch | Primary codes | Progress |
 | --- | --- | --- |
-| R8 pilot | R8 | [Pilot implemented](specs/r8-pilot.md), usability review pending |
-| Other residential | R7-2, R7A, R7B, R7D, R8A, R8B, R9, R9-1, R9A, R9X, R10, R10A, R10H | Pending |
+| R8 pilot | R8 | [Pilot reviewed](specs/r8-pilot.md) |
+| Other residential | R7-2, R7A, R7B, R7D, R8A, R8B, R9, R9-1, R9A, R9X, R10, R10A, R10H | [Configured and verified](specs/residential-zoning.md) · 9,065 additional BBLs |
 | C1 and C2 | C1-7, C1-7A, C1-8, C1-8A, C1-8X, C1-9, C1-9A, C2-6, C2-7, C2-7A, C2-8, C2-8A | Pending |
 | C4 and C5 | C4-2F, C4-5, C4-5A, C4-5X, C4-6, C4-6A, C4-7, C5-1, C5-1A, C5-2, C5-2.5, C5-3, C5-P | Pending |
 | C6 and C8 | C6-2, C6-2A, C6-3, C6-3A, C6-3X, C6-4, C6-4.5, C6-4A, C6-4M, C6-4X, C6-5, C6-5.5, C6-6, C6-6.5, C6-7, C6-7T, C8-4 | Pending |
 | Manufacturing and paired | M1-4, M1-5, M1-6, M1-6/R10, M1-8A/R11, M1-8A/R12, M1-9A, M1-9A/R12, M2-3, M2-4, M3-2 | Pending |
 | Other | PARK | Pending |
 
-**Resume here.** R8 pilot review is complete. Inventory R8A next and review its hierarchy and summaries before configuration. Revisit MIH when wide-street data arrives. Clinton subareas and designated frontages remain conditional.
+**Resume here.** Next batch is C1 and C2 primary codes. Inventory those 12 codes separately from commercial overlays within residential districts. Check for split and paired designations before assigning branches. Revisit MIH when wide-street data arrives. Clinton subareas and designated frontages remain conditional.
 
 **At each handoff**, update the reviewed count and list exact codes drafted, reviewed or blocked in the progress column. Replace “Resume here” with the next code, unresolved questions and missing data. For each reviewed code record the source sections, example BBLs and validation results. Check coverage, ambiguous paths, unique placement and counts against the current extract before marking reviewed.
 

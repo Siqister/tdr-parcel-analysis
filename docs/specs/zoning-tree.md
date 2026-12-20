@@ -72,7 +72,7 @@ The extract lacks Clinton subareas and wide-street coverage. Keep these conditio
 
 ## Part B configuration (R-043, R-044, R-046)
 
-Use the separate, human-readable [zoning tree configuration](../../src/zoning-tree-config.json). Keep district content and classification choices there. Leave drawing, interaction and computed counts in code. The following describes what the file must express. See the [pilot](r8-pilot.md) for matching syntax.
+Use the separate, human-readable [zoning tree configuration](../../src/zoning-tree-config.json). Keep district content and classification choices there. Leave drawing, interaction and computed counts in code. The following describes what the file must express. See the [pilot](r8-pilot.md) for basic matching syntax and [residential coverage](residential-zoning.md) for combined special districts and limited height.
 
 | Content | Information to capture |
 | --- | --- |

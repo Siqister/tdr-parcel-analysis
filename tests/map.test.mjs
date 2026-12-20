@@ -526,3 +526,25 @@ test("overview follows scroll, filters, selection, drag and tree zoom", async t 
   await page.click("#map-view")
   assert.ok(await page.locator("#overview").isHidden())
 })
+
+test("residential batch assigns every BBL exactly once and exposes all sourced branches", async t => {
+  const page = await openPage(t)
+  await page.goto(url)
+  await page.click("#tree-view")
+  await page.locator("#tree").waitFor()
+  const stats = await page.locator("#tree").evaluate(panel => {
+    const roots = [...panel.children].filter(el => el.dataset.district.startsWith("R"))
+    const rows = roots.flatMap(el => [...el.querySelectorAll(".tree-row")])
+    const ids = rows.flatMap(row => [...row.querySelectorAll("[data-bbl]")].map(el => el.dataset.bbl))
+    return {
+      roots: roots.length, rows: rows.length, total: ids.length, unique: new Set(ids).size,
+      sourced: rows.every(row => row.querySelector(".tree-info p") && row.querySelector("a[href^='https://zr.planning.nyc.gov/']")),
+    }
+  })
+  assert.deepEqual(stats, {roots:14, rows:91, total:10793, unique:10793, sourced:true})
+  await page.setViewportSize({ width: 1024, height: 700 })
+  await page.selectOption("#district", "R8B › Midtown + Transit Land Use + C2-5")
+  await page.locator('[data-bbl="1013277501"]').click()
+  assert.equal(await page.locator("#bbl").innerText(), "1013277501")
+  assert.ok(await page.locator("#tree").evaluate(el => el.scrollWidth === el.clientWidth))
+})
