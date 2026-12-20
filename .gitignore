@@ -36,3 +36,7 @@ __pycache__/
 *.py[cod]
 .DS_Store
 node_modules/
+
+# Local review notes
+/.review/
+/.reviews/

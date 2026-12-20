@@ -1,3 +1,4 @@
+import { createExpression } from "@maplibre/maplibre-gl-style-spec"
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { readFileSync } from "node:fs"
@@ -24,4 +25,38 @@ test("continuous scales distinguish unknown year and valid zero FAR", () => {
   assert.equal(years.gradient.low, 1900)
   assert.equal(years.rows[0].count, 2)
   assert.equal(scale("CommFAR", [0, 5]).gradient.low, 0)
+})
+
+// Evaluate the generated expression with MapLibre, independently of the legend.
+function colorsFor(key, expression, values) {
+  const compiled = createExpression(expression)
+  assert.equal(compiled.result, "success")
+  return values.map(value => compiled.value.evaluate({ zoom: 0 }, { properties: { [key]: value } }))
+}
+
+test("presence colors and counts agree for recorded, empty and missing values", () => {
+  const values = [null, "LP-123", "", "LP-456"]
+  const { rows, expression } = scale("Landmark", values)
+  assert.deepEqual(rows.map(r => [r.label, r.count]), [["Recorded", 2], ["Not recorded", 2]])
+  const [yes, no] = rows.map(r => r.color)
+  assert.notEqual(yes, no)
+  assert.deepEqual(colorsFor("Landmark", expression, values), [no, yes, no, yes])
+})
+
+test("distinct zoning colors follow the primary code legend, including missing", () => {
+  const values = ["R8", "C6-1", null, "R8"]
+  const { rows, expression } = scale("ZoneDist1", values)
+  assert.deepEqual(rows.map(r => [r.label, r.count]), [["C6-1", 1], ["R8", 2], ["Missing", 1]])
+  const [commercial, residential] = rows.map(r => r.color)
+  assert.notEqual(commercial, residential)
+  assert.deepEqual(colorsFor("ZoneDist1", expression, values),
+    [residential, commercial, coloring.missing, residential])
+})
+
+test("quantile steps agree with inclusive legend ends and keep ties together", () => {
+  const values = [0, 1, 1, 3, 4, 5, 8, 8, 10, 12, null]
+  const { rows, expression } = scale("BuiltFAR", values)
+  assert.deepEqual(rows.slice(0, -1).map(r => r.end), [0, 3, 5, 8, 12])
+  const expected = values.map(v => v === null ? coloring.missing : rows.find(r => v <= r.end).color)
+  assert.deepEqual(colorsFor("BuiltFAR", expression, values), expected)
 })

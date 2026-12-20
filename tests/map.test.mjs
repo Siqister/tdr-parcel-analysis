@@ -16,7 +16,20 @@ async function openPage(t) {
   page.setDefaultTimeout(10000)
   // Exercise the real local renderer without depending on the tile service.
   await page.route(/^https:/, route => route.fulfill({ status: 503 }))
+  await observeMap(page)
   return page
+}
+
+// Known interior points in geographic coordinates stay valid across viewport and fit changes.
+const park = [-73.965544, 40.782494] // 1011110001
+const museum = [-73.974058, 40.781355] // 1011300001
+
+async function parcelPoint(page, coordinates) {
+  return page.evaluate(lngLat => {
+    const { x, y } = mapProbe.project(lngLat)
+    const { left, top } = mapProbe.getCanvas().getBoundingClientRect()
+    return [left + x, top + y]
+  }, coordinates)
 }
 
 test("desktop layout, full extract and navigation without street tiles", async t => {
@@ -117,11 +130,11 @@ test("inspection persists across hover and clears on Escape or empty map", async
   const value = key => page.locator('[data-field="' + key + '"]').innerText()
   const canvas = page.locator("canvas")
   const beforeHover = await canvas.screenshot()
-  await page.mouse.move(800, 440)
+  await page.mouse.move(...await parcelPoint(page, park))
   await page.waitForFunction(() => document.querySelector("canvas").style.cursor === "pointer")
   assert.notDeepEqual(await canvas.screenshot(), beforeHover)
   assert.ok(await page.locator("#inspection").isHidden())
-  await page.mouse.click(800, 440)
+  await page.mouse.click(...await parcelPoint(page, park))
   await page.getByText("1000 5 AVENUE").waitFor()
   const bbl = page.locator("#bbl")
   assert.equal(await bbl.innerText(), "1011110001")
@@ -132,9 +145,9 @@ test("inspection persists across hover and clears on Escape or empty map", async
   assert.equal(await page.locator("#sections details:not([open])").count(), 5)
   await page.getByText("Buildings & units").click()
   assert.equal(await value("NumFloors"), "—")
-  await page.mouse.move(795, 422)
+  await page.mouse.move(...await parcelPoint(page, museum))
   assert.equal(await bbl.innerText(), "1011110001")
-  await page.mouse.click(795, 422)
+  await page.mouse.click(...await parcelPoint(page, museum))
   assert.equal(await bbl.innerText(), "1011300001")
   assert.equal(await value("NumFloors"), "7")
   assert.equal(await value("BuiltFAR"), "1.84")
@@ -143,7 +156,7 @@ test("inspection persists across hover and clears on Escape or empty map", async
   assert.ok(await page.locator("#inspection").isVisible())
   await page.keyboard.press("Escape")
   assert.ok(await page.locator("#inspection").isHidden())
-  await page.mouse.click(800, 440)
+  await page.mouse.click(...await parcelPoint(page, park))
   assert.ok(await page.locator("#inspection").isVisible())
   await page.mouse.click(430, 515)
   assert.ok(await page.locator("#inspection").isHidden())
@@ -159,7 +172,7 @@ test("config controls disclosure, labels and hidden fields", async t => {
   ] } }))
   await page.goto(url)
   await page.getByText("16,588 parcels").waitFor()
-  await page.mouse.click(900, 552)
+  await page.mouse.click(...await parcelPoint(page, park))
   await page.getByText("Custom", { exact: true }).waitFor()
   assert.ok(await page.getByText("Custom area").isHidden())
   await page.getByText("Custom", { exact: true }).click()
@@ -176,7 +189,7 @@ test("scroll for attributes, change color, then restore uniform fill without los
   const menu = page.locator("#attributes details[open]")
   assert.equal(await active.innerText(), "Land use")
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 1024)
-  await page.mouse.click(652, 390)
+  await page.mouse.click(...await parcelPoint(page, park))
   await page.getByText("1000 5 AVENUE").waitFor()
   await page.getByRole("button", {name:"Next attributes"}).click()
   assert.ok(await page.locator("#attributes").evaluate(el => el.scrollLeft > 0))
@@ -189,6 +202,10 @@ test("scroll for attributes, change color, then restore uniform fill without los
   assert.equal(await active.innerText(), "Historic district")
   await menu.locator(".reset-color").click()
   assert.equal(await active.count(), 0)
+  assert.deepEqual(await page.evaluate(() => [
+    mapProbe.getPaintProperty("parcels", "fill-color"),
+    mapProbe.getPaintProperty("parcels", "fill-opacity"),
+  ]), ["#9492db", 0.8])
   assert.equal(await page.locator("#bbl").innerText(), "1011110001")
   assert.equal(await page.locator(".filter-icon:visible").count(), 0)
   await page.locator("#attributes summary", { hasText: "Built FAR" }).click()
@@ -227,7 +244,7 @@ test("live filters combine choices and ranges, update counts and preserve inspec
   assert.equal(await count(), "9,908 of 16,588 parcels")
   await menu.getByLabel("Min", { exact: true }).fill("2")
   await page.keyboard.press("Escape")
-  await page.mouse.click(800, 440)
+  await page.mouse.click(...await parcelPoint(page, park))
   await page.getByText("1000 5 AVENUE").waitFor()
   await page.locator("#clear-all").click()
   assert.equal(await count(), "16,588 parcels")
@@ -263,8 +280,13 @@ test("search secondary districts, filter-only attributes and adjust a range", as
   assert.equal(await menu.getByLabel("Min", { exact: true }).inputValue(), "1801")
   await menu.getByRole("slider", { name: "Upper bound" }).press("ArrowLeft")
   assert.equal(await menu.getByLabel("Max", { exact: true }).inputValue(), "2025")
+  const opacity = () => page.evaluate(() => mapProbe.getPaintProperty("parcels", "fill-opacity"))
+  const valid = await opacity()
+  assert.equal(await page.locator("#count").innerText(), "16,009 of 16,588 parcels")
   await menu.getByLabel("Min", { exact: true }).fill("2026")
   assert.ok(await menu.locator(".range-error").isVisible())
+  assert.equal(await page.locator("#count").innerText(), "16,009 of 16,588 parcels")
+  assert.deepEqual(await opacity(), valid)
   await menu.locator(".clear-filter").click()
   assert.equal(await page.locator("#count").innerText(), "16,588 parcels")
 })
@@ -293,15 +315,15 @@ test("Shift-click toggles a parcel and the panel follows the selection size", as
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto(url)
   await page.getByText("16,588 parcels").waitFor()
-  await page.mouse.click(800, 440)
+  await page.mouse.click(...await parcelPoint(page, park))
   await page.keyboard.down("Shift")
-  await page.mouse.click(795, 422)
+  await page.mouse.click(...await parcelPoint(page, museum))
   assert.equal(await page.locator("#selected-count").innerText(), "2 parcels selected")
   assert.ok(await page.locator("#inspection").isHidden())
-  await page.mouse.click(800, 440)
+  await page.mouse.click(...await parcelPoint(page, park))
   assert.ok(await page.locator("#inspection").isVisible())
   assert.equal(await page.locator("#bbl").innerText(), "1011300001")
-  await page.mouse.click(800, 440)
+  await page.mouse.click(...await parcelPoint(page, park))
   await page.keyboard.up("Shift")
   await page.locator("#clear-selection").click()
   assert.ok(await page.locator("#empty").isVisible())
@@ -314,37 +336,50 @@ test("drawing cancels safely, replaces or adds only matches, and returns to navi
   await page.getByText("16,588 parcels").waitFor()
   const area = page.locator("#select-area")
   const count = () => page.locator("#selected-count").innerText()
-  await page.mouse.click(800, 440)
+  await page.mouse.click(...await parcelPoint(page, park))
   await area.click()
   await area.click()
   assert.ok(await page.locator("#drawing").isHidden())
-  await area.click()
-  await page.mouse.click(600, 300)
-  await page.mouse.dblclick(610, 400)
-  assert.ok(await page.locator("#drawing").isVisible())
-  await page.keyboard.press("Escape")
-  assert.ok(await page.getByText("1000 5 AVENUE").isVisible())
+  for (const corners of [2, 3]) {
+    await area.click()
+    await page.mouse.click(600, 300)
+    if (corners === 3) await page.mouse.click(700, 300)
+    await page.mouse.dblclick(800, 300)
+    assert.ok(await page.locator("#drawing").isVisible())
+    assert.equal(await page.locator("#drawing circle").count(), corners)
+    assert.match(await page.locator("#drawing p").innerText(), /at least three corners/i)
+    assert.ok(await page.getByText("1000 5 AVENUE").isVisible())
+    await page.keyboard.press("Escape")
+    assert.ok(await page.locator("#drawing").isHidden())
+    assert.ok(await page.getByText("1000 5 AVENUE").isVisible())
+  }
 
   await page.locator('[data-key="LandUse"] summary').click()
   await page.getByRole("checkbox", { name: "Commercial", exact: true }).check()
   await page.keyboard.press("Escape")
-  async function encloseAll(add) {
-    await area.click()
+  async function encloseAll(shiftAt) {
+    await area.click({ modifiers: shiftAt === "activation" ? ["Shift"] : [] })
+    if (shiftAt === "start") await page.keyboard.down("Shift")
     await page.mouse.click(360, 160)
+    if (shiftAt === "start") await page.keyboard.up("Shift")
     await page.mouse.click(1230, 160)
     await page.mouse.click(1090, 755)
-    if (add) await page.keyboard.down("Shift")
+    if (shiftAt === "finish") await page.keyboard.down("Shift")
     await page.mouse.dblclick(370, 755)
-    if (add) await page.keyboard.up("Shift")
+    if (shiftAt === "finish") await page.keyboard.up("Shift")
     assert.equal(await area.getAttribute("aria-pressed"), "false")
   }
-  await encloseAll(true)
-  assert.equal(await count(), "2,413 parcels selected")
-  await encloseAll(false)
+  for (const phase of ["activation", "start", "finish"]) {
+    await page.mouse.click(...await parcelPoint(page, park))
+    assert.ok(await page.getByText("1000 5 AVENUE").isVisible())
+    await encloseAll(phase)
+    assert.equal(await count(), "2,413 parcels selected", phase)
+  }
+  await encloseAll()
   assert.equal(await count(), "2,412 parcels selected")
   await page.locator("#clear-all").click()
   assert.equal(await count(), "2,412 parcels selected")
-  await encloseAll(false)
+  await encloseAll()
   assert.equal(await count(), "16,588 parcels selected")
   await page.mouse.click(430, 515)
   assert.ok(await page.locator("#empty").isVisible())
@@ -352,17 +387,16 @@ test("drawing cancels safely, replaces or adds only matches, and returns to navi
 
 test("recolor, filter to zero and reset with a dimmed parcel in the selection", async t => {
   const page = await openPage(t)
-  await observeMap(page)
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto(url)
   await page.getByText("16,588 parcels").waitFor()
-  const park = "1011110001"
+  const parkBBL = "1011110001"
   async function outlines() {
     await page.waitForFunction(() => mapProbe.isSourceLoaded("selection") && mapProbe.isSourceLoaded("lots"))
     return page.evaluate(() => [...new Set(mapProbe.queryRenderedFeatures({ layers: ["selection"] })
       .map(f => f.properties.BBL))].sort())
   }
-  await page.mouse.click(800, 440)
+  await page.mouse.click(...await parcelPoint(page, park))
   await page.locator('[data-key="LandUse"] summary').click()
   await page.getByRole("checkbox", { name: "Commercial", exact: true }).check()
   const far = page.locator('[data-key="BuiltFAR"]')
@@ -372,16 +406,16 @@ test("recolor, filter to zero and reset with a dimmed parcel in the selection", 
   await far.getByRole("switch").click()
   await page.keyboard.press("Escape")
   assert.equal(await page.locator("#count").innerText(), "719 of 16,588 parcels")
-  assert.deepEqual(await outlines(), [park])
+  assert.deepEqual(await outlines(), [parkBBL])
   const opacity = await page.evaluate(() => mapProbe.getPaintProperty("parcels", "fill-opacity"))
   assert.equal(opacity[2].length, 719)
-  assert.ok(!opacity[2].includes(park))
+  assert.ok(!opacity[2].includes(parkBBL))
   assert.equal(opacity.at(-1), 0.15)
 
   await page.keyboard.down("Shift")
-  await page.mouse.click(795, 422)
+  await page.mouse.click(...await parcelPoint(page, museum))
   await page.keyboard.up("Shift")
-  const pair = [park, "1011300001"]
+  const pair = [parkBBL, "1011300001"]
   assert.deepEqual(await outlines(), pair)
   await far.locator("summary").click()
   await max.fill("-1")
