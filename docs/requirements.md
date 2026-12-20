@@ -46,7 +46,7 @@ An optional warning may alert a planner before overwriting a newer saved copy if
 ## Parcel views (A–F)
 
 - R-011 — A planner can explore parcel geography on an interactive map (A-1).
-- R-012 — A planner can explore parcels in a hierarchy based on zoning rules (A-2, OQ-3).
+- R-012 — A planner can explore parcels in a hierarchy based on zoning rules (A-2, OQ-3). See the [zoning tree specification](specs/zoning-tree.md) for R-043 through R-047.
 - R-013 — A planner can explore parcels grouped by similarity (A-3, OQ-4).
 - R-014 — A planner can use fill color to represent a parcel attribute. The thematic coloring persists across views within a scenario (B).
 - R-015 — A planner can filter by attribute. Matches appear at full opacity and nonmatches remain visible but dimmed. The filter persists across views within a scenario (C).
@@ -68,11 +68,16 @@ An optional warning may alert a planner before overwriting a newer saved copy if
 - R-040 — With no selection show “No parcel selected”. With one parcel show its details (R-017). With multiple parcels show “X parcels selected” and a Clear selection button.
 - R-041 — Provide area selection in the zoning tree and clusters using parcel positions in the active view. Share the private selection by unique BBL across all three views (R-016, R-039).
 - R-042 — For the local 16,588-parcel map, target a load under 3 seconds, at least 30 FPS during pan and zoom, filter and color updates under 200 ms, single selection under 100 ms and polygon selection under 500 ms. These targets are provisional. See the [benchmark method and results](roadmap.md).
+- R-043 — Organize the study area by primary district, then district-specific branches and optional subheadings. Show each BBL once, retaining parcels that enter no child on their parent row. Show the complete hierarchy without collapse controls in the initial prototype.
+- R-044 — Explain FAR, permitted uses and building form with one sentence per district and branch. Describe changes from the parent, including overrides. Support section links and short subheading annotations.
+- R-045 — Within each group, arrange constant-height rectangles by ascending BBL. Scale width with the square root of lot area. Keep a visible split marker independent of fill, hover and selection.
+- R-046 — Keep parcels in place while filtering, coloring and selecting. Show each branch’s inclusive total and, when filtered, the matching count. District filters still match secondary districts.
+- R-047 — Carry map interactions and private exploration state into the tree. Use rectangle centers for area selection and preserve coloring, filters and selected BBLs when switching views.
 
 ## Open questions
 
 - OQ-1 — Where should the team host the app, base parcels and shared scenarios? Who outside the team, if anyone, should have read or write access?
 - OQ-2 — How should the team import annotation CSVs and store whole scenarios for manual Save and Reload? Should CSV or Google Sheets support ongoing external edits?
-- OQ-3 — Which zoning rules define the tree, and where does a parcel that fits multiple branches appear?
+- OQ-3 — Which zoning rules define the tree, and where does a parcel that fits multiple branches appear? [Part A](specs/zoning-tree.md) settles organization and placement (R-043 through R-047). District-specific rules remain open in the [Part B tracker](roadmap.md#part-b-tracker).
 - OQ-4 — What makes parcels similar? Which attributes matter, and should filtering recompute clusters?
 - OQ-5 — Which rendering tools meet the interaction needs at the estimated parcel count? The local map uses MapLibre GL JS ([D-016](decisions.md)). Verify workshop hardware before deployment. Evaluate the tree and clusters separately in Milestones 2 and 5.

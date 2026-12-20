@@ -1,6 +1,6 @@
 # Roadmap
 
-**Milestone 1 is complete. Next — Chunk 2.1, zoning paths and branch rules (OQ-3).** The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 2 · Chunk 2.1.** [Part A](specs/zoning-tree.md) defines tree behavior. Next, start [Part B](#part-b-tracker) with R8 (OQ-3). The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -14,7 +14,7 @@
 | 6. Data interchange and refinement | Consider exports and workflow improvements after the MVP. | |
 | 7. Future scope | Keep login and future requests uncommitted. | |
 
-**Schedule risk.** The zoning rules and similarity criteria are still undefined. Start Chunk 2.1 with one example zoning path. Before Milestone 5, identify a few parcels planners expect to be similar or different. Use those examples to test the rules before building each full view. If the tree stalls, Milestones 3 and 4 can follow the map. Reordering work keeps all three views in scope. Reserve time before the workshop to rehearse on separate computers.
+**Schedule risk.** District research and similarity criteria remain open. Prototype with R8 and the full set of parcels while the remaining district content is developed in batches. Before Milestone 5, identify a few parcels planners expect to be similar or different. Use those examples to test the rules before building each full view. If the tree stalls, Milestones 3 and 4 can follow the map. Reordering work keeps all three views in scope. Reserve time before the workshop to rehearse on separate computers.
 
 ## Milestone 1 — Local parcel exploration
 
@@ -116,10 +116,35 @@ Before optimization, median times were 477 ms for Commercial, 617 ms for recolor
 
 ## Milestone 2 — Zoning tree
 
-1. **2.1** Define zoning paths, multiple-branch cases and collapsed branch behavior using example parcels.
-2. **2.2** Prototype the layout at the actual parcel count and assess readability and responsiveness.
-3. **2.3–2.4** Implement the interactive tree and connect it to the common exploration state and sidebar ([D-005](decisions.md)). At the start of 2.3, make the active color key, filter criteria, matching BBLs and selected BBLs available to both views (R-014 through R-016, R-041).
-4. **2.5** Draw a selection polygon in the tree (R-041). Switch from map to tree and back. Check the same thematic attribute, matching BBLs and selected BBLs, including a parcel represented in multiple branches if applicable (R-012, R-014 through R-017).
+**Chunk 2.1 · OQ-3** — Branch `codex/2-1-zoning-tree`. [Part A](specs/zoning-tree.md) defines the behavior. [D-017](decisions.md) records why. Part B remains open.
+
+- [x] Specify district paths, residual rows, nesting and the fully expanded initial tree (R-043, R-044). The R8 example places 1010410002 only in the nested overlay row. Verified the four populations in the prepared extract as 698 + 103 + 579 + 348 = 1,728.
+- [x] Specify unique placement, split marking, stable counts and cross-view behavior (R-045–R-047). Verified 1,762 split flags, including 82 without a second base district. R8 matches 1,832 BBLs, including 1010770001 under R8A. These are data and specification checks. UI checks follow in 2.2–2.5.
+- [ ] Start Part B with a reviewed R8 configuration and validate assignment against the example. Continue district coverage in batches. Remaining research need not block 2.2.
+
+### Part B tracker
+
+**0 of 68 primary codes reviewed for configuration.** The [worked example](specs/zoning-tree.md) is a draft. No configuration file yet. Batches below organize research only. Keep each code distinct in the tree.
+
+| Batch | Primary codes | Progress |
+| --- | --- | --- |
+| R8 pilot | R8 | Example drafted, review next |
+| Other residential | R7-2, R7A, R7B, R7D, R8A, R8B, R9, R9-1, R9A, R9X, R10, R10A, R10H | Pending |
+| C1 and C2 | C1-7, C1-7A, C1-8, C1-8A, C1-8X, C1-9, C1-9A, C2-6, C2-7, C2-7A, C2-8, C2-8A | Pending |
+| C4 and C5 | C4-2F, C4-5, C4-5A, C4-5X, C4-6, C4-6A, C4-7, C5-1, C5-1A, C5-2, C5-2.5, C5-3, C5-P | Pending |
+| C6 and C8 | C6-2, C6-2A, C6-3, C6-3A, C6-3X, C6-4, C6-4.5, C6-4A, C6-4M, C6-4X, C6-5, C6-5.5, C6-6, C6-6.5, C6-7, C6-7T, C8-4 | Pending |
+| Manufacturing and paired | M1-4, M1-5, M1-6, M1-6/R10, M1-8A/R11, M1-8A/R12, M1-9A, M1-9A/R12, M2-3, M2-4, M3-2 | Pending |
+| Other | PARK | Pending |
+
+**Resume here.** Inventory R8 combinations in `data/prepared/parcels.geojson`. Check the 53 parcels with special districts other than Clinton, then decide which distinctions change FAR, use or form. Verify summaries against the NYC Zoning Resolution and draft the first entry in `src/zoning-tree-config.json`. Keep wide-street coverage and Clinton subareas conditional until those fields exist.
+
+**At each handoff**, update the reviewed count and list exact codes drafted, reviewed or blocked in the progress column. Replace “Resume here” with the next code, unresolved questions and missing data. For each reviewed code record the source sections, example BBLs and validation results. Check coverage, ambiguous paths, unique placement and counts against the current extract before marking reviewed.
+
+### Implementation after the R8 pilot
+
+1. **2.2** Prototype the layout at the actual parcel count and assess readability and responsiveness.
+2. **2.3–2.4** Implement the interactive tree and connect it to the common exploration state and sidebar ([D-005](decisions.md)). At the start of 2.3, make the active color key, filter criteria, matching BBLs and selected BBLs available to both views (R-014 through R-016, R-041).
+3. **2.5** Draw a selection polygon in the tree (R-041). Switch from map to tree and back. Check the same thematic attribute, matching BBLs and selected BBLs, including a secondary R8 match placed under R8A (R-012, R-014 through R-017).
 
 ## Milestone 3 — Hosting and storage
 
