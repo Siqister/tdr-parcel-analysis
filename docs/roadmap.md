@@ -1,6 +1,6 @@
 # Roadmap
 
-**Milestone 2 · Complete locally.** Next is Milestone 3, hosting and shared scenario storage (OQ-1, OQ-2). The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 2 · Local verification and review.** Next is Milestone 3, hosting and shared scenario storage (OQ-1, OQ-2). The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -116,7 +116,7 @@ Before optimization, median times were 477 ms for Commercial, 617 ms for recolor
 
 ## Milestone 2 — Zoning tree
 
-**Closed locally.** Chunks 2.1–2.5 deliver the full zoning tree and shared exploration state. Preparation verified all 16,588 parcels and matched four sample CSV records. All 51 tests passed (7 Python, 20 JavaScript unit and 24 Chrome). Workshop verification remains in Milestone 3.
+**Implemented for the current extract.** Chunks 2.1–2.5 deliver the full zoning tree and shared exploration state. Preparation verified all 16,588 parcels and matched four sample CSV records. Before independent review, all 51 tests passed (7 Python, 20 JavaScript unit and 24 Chrome). Workshop verification remains in Milestone 3.
 
 **Chunk 2.1 · OQ-3** — Branch `codex/2-1-zoning-tree`. [Part A](specs/zoning-tree.md) defines the behavior. [D-017](decisions.md) records why. Part B is complete for the current extract.
 
@@ -183,6 +183,10 @@ Before optimization, median times were 477 ms for Commercial, 617 ms for recolor
 **Verified locally** on `codex/2-5-tree-polygons` (R-012, R-014–R-017, R-039, R-041, R-047). At R8 with Built FAR ≤ 6, Chrome selected two interior centers and one boundary center, excluding the dimmed and outside centers. Shift at activation, first corner or completion preserved an existing dimmed parcel for four selections. Escape, toggling off and switching views cancelled the unfinished polygon without changing those BBLs. Navigation resumed after cancellation.
 
 A regression test reproduced an unintended selection behind the toolbar after scrolling. Tree polygons now test only visible centers. With the R8 filter, a polygon around 1010770001 under R8A retained the same map outline, 1,832 matches, Built FAR coloring and parcel details on return.
+
+### Milestone 2 review
+
+Chunk 2.5 is committed in `251962a`. Review regressions cover classic scrollbars, Shift-click text highlighting, district display order and cancellation on tree resize ([D-024](decisions.md)). The configured districts use no subgroups. Confirm whether the optional subgroup and annotation capability in R-043 and R-044 must ship for the MVP. D-018 resolves only the R8 example.
 
 ## Milestone 3 — Hosting and storage
 

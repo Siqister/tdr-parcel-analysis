@@ -30,14 +30,15 @@ function group(rule, lots) {
 }
 
 export function districts(config, features) {
-  const roots = new Map(Object.keys(config).map(code => [code, []]))
+  const configured = Object.keys(config)
+  const roots = new Map(configured.map(code => [code, []]))
   for (const { properties: p } of features) {
     if (!roots.has(p.ZoneDist1)) roots.set(p.ZoneDist1, [])
     roots.get(p.ZoneDist1).push(p)
   }
   const sort = new Intl.Collator("en", { numeric: true })
-  return [...roots.keys()].filter(code => roots.get(code).length)
-    .sort((a, b) => Number(!!config[b]) - Number(!!config[a]) || sort.compare(a, b))
+  const unknown = [...roots.keys()].filter(code => !Object.hasOwn(config, code))
+  return [...configured, ...unknown.sort(sort.compare)].filter(code => roots.get(code).length)
     .map(code => ({ code, ...group(config[code] ?? {},
       roots.get(code).sort((a, b) => a.BBL.localeCompare(b.BBL))) }))
 }
@@ -110,6 +111,10 @@ export function renderTree(panel, roots, click) {
       current = label
     }
     picker.value = current ?? roots[0].code
+  }
+  panel.onmousedown = e => {
+    // Keep Shift-click for parcel toggles without extending a browser text range.
+    if (e.button === 0 && e.shiftKey && e.target.dataset.bbl) e.preventDefault()
   }
   panel.onclick = e => {
     if (!e.target.closest("a")) click(e.target.dataset.bbl, e.shiftKey)

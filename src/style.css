@@ -120,7 +120,7 @@
   filter: drop-shadow(1px 1px white)
 }
 section[aria-label="Visualization"] { --rail: 200px }
-#tree { top: 82px; right: var(--rail); overflow: auto; padding: 0 18px; container-type: inline-size }
+#tree { top: 82px; right: var(--rail); overflow: auto; scrollbar-gutter: stable; padding: 0 18px; container-type: inline-size }
 #tree:not([hidden]) ~ [aria-label="Map navigation"], section:has(> #tree:not([hidden])) [aria-label="North is up"] { display: none }
 #drawing { z-index: 2 }
 #map[inert] { visibility: hidden }

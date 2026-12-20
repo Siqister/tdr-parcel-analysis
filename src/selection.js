@@ -120,6 +120,11 @@ export function enableSelection(map, features, sections, getMatches, onSelection
     hint.textContent = "Click corners · Double-click to finish · Shift to add · Esc to cancel"
     draw()
   }
+  // Pixel vertices no longer describe the same parcels after the rows rewrap.
+  // Map vertices are geographic and can still be projected after a resize.
+  new ResizeObserver(() => {
+    if (!tree.hidden && vertices.length) mode(false)
+  }).observe(tree)
   button.onclick = event => {
     map.stop()
     mode(drawing.hidden)

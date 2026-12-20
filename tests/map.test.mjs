@@ -856,3 +856,56 @@ test("tree polygon cannot pick centers scrolled behind the toolbar", async t => 
   assert.ok(!(await treeSelection(page)).includes("1007230015"))
   assert.ok((await treeSelection(page)).length > 0)
 })
+
+test("classic scrollbar gutter stays fixed when drawing starts and stops", async t => {
+  const chrome = await chromium.launch({
+    channel:"chrome", args:["--enable-unsafe-swiftshader"], ignoreDefaultArgs:["--hide-scrollbars"],
+  })
+  t.after(() => chrome.close())
+  const page = await chrome.newPage({viewport:{width:1440, height:1024}})
+  await page.route(/^https:/, route => route.fulfill({status:503}))
+  await page.goto(url)
+  await page.addStyleTag({content:"#tree::-webkit-scrollbar { width: 15px }"})
+  await page.click("#tree-view")
+  await page.selectOption("#district", "R8")
+  const layout = () => page.locator("#tree").evaluate(panel => {
+    const box = panel.querySelector('[data-bbl="1007240010"]').getBoundingClientRect()
+    return {gutter:panel.offsetWidth - panel.clientWidth, scroll:panel.scrollTop, x:box.x, y:box.y}
+  })
+  const before = await layout()
+  assert.equal(before.gutter, 15)
+  await page.click("#select-area")
+  assert.deepEqual(await layout(), before)
+  await page.keyboard.press("Escape")
+  assert.deepEqual(await layout(), before)
+})
+
+test("tree Shift-click across districts toggles parcels without highlighting prose", async t => {
+  const page = await openPage(t)
+  await page.goto(url)
+  await page.click("#tree-view")
+  await page.selectOption("#district", "R8")
+  await page.locator('[data-bbl="1007230015"]').click()
+  await page.locator('[data-bbl="1010770001"]').click({modifiers:["Shift"]})
+  assert.deepEqual(await treeSelection(page), ["1007230015","1010770001"])
+  assert.equal(await page.evaluate(() => getSelection().toString().length), 0)
+})
+
+test("tree resize cancels unfinished geometry and preserves selection", async t => {
+  const page = await openPage(t)
+  await page.goto(url)
+  await page.click("#tree-view")
+  await page.selectOption("#district", "R8")
+  const lot = page.locator('[data-bbl="1007230015"]')
+  await lot.click()
+  const {x,y,width} = await lot.boundingBox()
+  await page.click("#select-area")
+  await page.mouse.click(x,y)
+  await page.mouse.click(x+width,y)
+  assert.equal(await page.locator("#drawing circle").count(), 2)
+  await page.setViewportSize({width:1024,height:700})
+  await page.locator("#drawing").waitFor({state:"hidden", timeout:2000})
+  assert.equal(await page.locator("#drawing circle").count(), 0)
+  assert.equal(await page.locator("#select-area").getAttribute("aria-pressed"), "false")
+  assert.deepEqual(await treeSelection(page), ["1007230015"])
+})

@@ -115,3 +115,9 @@ A paired M/R designation carries related use and bulk limits. Splitting it into 
 ## D-023 — Retain HTML parcel rectangles and the canvas overview (OQ-5)
 
 The [full-tree benchmark](roadmap.md#chunk-22-full-tree-layout-and-responsiveness) met the local interaction goals at both desktop sizes across 16,588 parcels. Keep the existing width limits and rendering approach. The six unknown areas remain selectable at 6 px and Central Park stays within a line at 66 px at default zoom. Keeping one element per parcel also preserves native hit testing and stable positions across filters (R-045–R-047, R-049). Repeat measurements on workshop hardware before deployment.
+
+## D-024 — Keep tree polygon coordinates tied to the visible layout
+
+Tree vertices describe screen positions. Exclude centers scrolled behind the toolbar and reserve the scrollbar gutter so activating the tool preserves rectangle positions. If the detail panel resizes after a corner is placed, cancel the unfinished tree polygon and retain the existing BBL selection. The map can reproject geographic vertices on resize (D-015, R-039, R-041, R-046, R-047).
+
+The [Part B table](specs/zoning-tree.md#part-b-configuration-r-043-r-044-r-046) assigns district display order to the configuration. Use its root key order for the tree, Jump to and overview. Append unreviewed codes in natural code order. This leaves branch priority and within-group BBL order unchanged (D-017, R-043, R-045, R-048).

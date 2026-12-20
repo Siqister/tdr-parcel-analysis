@@ -118,3 +118,9 @@ test("Part B covers every primary code with sourced paths and one placement per 
   assert.equal(seen.size, 16588)
   assert.equal(seen.size, features.length)
 })
+
+test("districts follow configuration order before naturally sorted unknown codes", () => {
+  const config = {R8: {}, C1: {}, R7: {}}
+  const features = ["Z10", "C1", "Z2", "R8"].map((ZoneDist1,i) => lot(String(i), {ZoneDist1}))
+  assert.deepEqual(districts(config, features).map(root => root.code), ["R8", "C1", "Z2", "Z10"])
+})
