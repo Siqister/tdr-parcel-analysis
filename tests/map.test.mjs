@@ -384,17 +384,18 @@ test("drawing cancels safely, replaces or adds only matches, and returns to navi
   assert.ok(await page.locator("#empty").isVisible())
 })
 
+async function mapOutlines(page) {
+  await page.waitForFunction(() => mapProbe.isSourceLoaded("selection") && mapProbe.isSourceLoaded("lots"))
+  return page.evaluate(() => [...new Set(mapProbe.queryRenderedFeatures({ layers: ["selection"] })
+    .map(f => f.properties.BBL))].sort())
+}
+
 test("recolor, filter to zero and reset with a dimmed parcel in the selection", async t => {
   const page = await openPage(t)
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto(url)
   await page.getByText("16,588 parcels").waitFor()
   const parkBBL = "1011110001"
-  async function outlines() {
-    await page.waitForFunction(() => mapProbe.isSourceLoaded("selection") && mapProbe.isSourceLoaded("lots"))
-    return page.evaluate(() => [...new Set(mapProbe.queryRenderedFeatures({ layers: ["selection"] })
-      .map(f => f.properties.BBL))].sort())
-  }
   await page.mouse.click(...await parcelPoint(page, park))
   await page.locator('[data-key="LandUse"] summary').click()
   await page.getByRole("checkbox", { name: "Commercial", exact: true }).check()
@@ -405,7 +406,7 @@ test("recolor, filter to zero and reset with a dimmed parcel in the selection", 
   await far.getByRole("switch").click()
   await page.keyboard.press("Escape")
   assert.equal(await page.locator("#count").innerText(), "719 of 16,588 parcels")
-  assert.deepEqual(await outlines(), [parkBBL])
+  assert.deepEqual(await mapOutlines(page), [parkBBL])
   const opacity = await page.evaluate(() => mapProbe.getPaintProperty("parcels", "fill-opacity"))
   assert.equal(opacity[2].length, 719)
   assert.ok(!opacity[2].includes(parkBBL))
@@ -415,18 +416,18 @@ test("recolor, filter to zero and reset with a dimmed parcel in the selection", 
   await page.mouse.click(...await parcelPoint(page, museum))
   await page.keyboard.up("Shift")
   const pair = [parkBBL, "1011300001"]
-  assert.deepEqual(await outlines(), pair)
+  assert.deepEqual(await mapOutlines(page), pair)
   await far.locator("summary").click()
   await max.fill("-1")
   assert.equal(await page.locator("#count").innerText(), "0 of 16,588 parcels")
   assert.equal(await page.evaluate(() => mapProbe.getPaintProperty("parcels", "fill-opacity")), 0.15)
-  assert.deepEqual(await outlines(), pair)
+  assert.deepEqual(await mapOutlines(page), pair)
   await page.locator("#clear-all").click()
   assert.equal(await page.locator("#count").innerText(), "16,588 parcels")
   assert.equal(await page.locator(".color-active summary").innerText(), "Built FAR")
-  assert.deepEqual(await outlines(), pair)
+  assert.deepEqual(await mapOutlines(page), pair)
   await page.keyboard.press("Escape")
-  assert.deepEqual(await outlines(), [])
+  assert.deepEqual(await mapOutlines(page), [])
 })
 
 test("zoning pilot keeps full layout, shading, filters and selection across views", async t => {
@@ -674,4 +675,86 @@ test("Clinton and R8 filters preserve every row and reconcile tree and map match
       assert.deepEqual(await positions(), before)
     }
   }
+})
+
+const treeSelection = page => page.locator("#tree .selected").evaluateAll(nodes => nodes.map(n => n.dataset.bbl).sort())
+
+test("cross-view sidebar and outlines retain dimmed selections, secondary matches and coloring", async t => {
+  const page = await openPage(t)
+  await page.goto(url)
+  await page.getByText("16,588 parcels").waitFor()
+  await districtFilter(page, "ZoneDist1", "R8")
+  await page.mouse.click(...await parcelPoint(page, park))
+  const parkId = "1011110001", splitId = "1010770001"
+  const pair = [splitId, parkId]
+  const cell = id => page.locator('[data-bbl="' + id + '"]')
+  await page.click("#tree-view")
+  await page.selectOption("#district", "PARK")
+  assert.deepEqual(await treeSelection(page), [parkId])
+  assert.ok(await cell(parkId).evaluate(el => el.matches(".dim.selected") && getComputedStyle(el).outlineStyle === "solid"))
+  assert.equal(await page.locator("#bbl").innerText(), parkId)
+  await page.selectOption("#district", "M1-9A/R12")
+  const paired = cell("1010127501")
+  await paired.hover()
+  assert.equal(await page.locator("#bbl").innerText(), parkId)
+  assert.ok(await paired.evaluate(el => el.matches(".dim.split") && getComputedStyle(el).outlineStyle === "solid"))
+  await paired.click()
+  assert.equal(await page.locator('#inspection [data-field="ZoneDist1"]').innerText(), "M1-9A/R12, C6-6.5, C6-7")
+  await cell(parkId).click()
+  await page.selectOption("#district", "R8A")
+  const split = cell(splitId)
+  const fill = () => split.evaluate(el => getComputedStyle(el).backgroundColor)
+  const initial = await fill()
+  await split.click({modifiers:["Shift"]})
+  assert.equal(await page.locator("#selected-count").innerText(), "2 parcels selected")
+  await page.click('[data-key="BuiltFAR"] summary')
+  await page.locator('[data-key="BuiltFAR"]').getByRole("switch").click()
+  await page.keyboard.press("Escape")
+  const color = await fill()
+  assert.notEqual(color, initial)
+  const paint = () => page.evaluate(() => mapProbe.getPaintProperty("parcels", "fill-color"))
+  const expression = await paint()
+  for (const view of ["map","tree","map"]) {
+    await page.click("#" + view + "-view")
+    assert.equal(await page.locator("#count").innerText(), "1,832 of 16,588 parcels")
+    assert.equal(await page.locator("#selected-count").innerText(), "2 parcels selected")
+    assert.equal(await page.locator(".color-active summary").innerText(), "Built FAR")
+    assert.deepEqual(await paint(), expression)
+    if (view === "map") assert.deepEqual(await mapOutlines(page), pair)
+    else {
+      assert.deepEqual(await treeSelection(page), pair)
+      assert.equal(await fill(), color)
+      assert.ok(await split.evaluate(el => el.matches(".split.selected:not(.dim)")))
+    }
+  }
+  await page.click("#clear-all")
+  assert.deepEqual(await mapOutlines(page), pair)
+  await page.click("#tree-view")
+  assert.equal(await page.locator(".lots .dim").count(), 0)
+  assert.equal(await fill(), color)
+  await cell(parkId).click({modifiers:["Shift"]})
+  assert.equal(await page.locator("#address").innerText(), "666 11 AVENUE")
+  await cell(parkId).click({modifiers:["Shift"]})
+  await page.click("#clear-selection")
+  assert.deepEqual(await treeSelection(page), [])
+  assert.ok(await page.locator("#empty").isVisible())
+  await page.click("#map-view")
+  assert.deepEqual(await mapOutlines(page), [])
+})
+
+test("tree selection clears on empty space or Escape outside menus", async t => {
+  const page = await openPage(t)
+  await page.goto(url)
+  await page.click("#tree-view")
+  await page.selectOption("#district", "R8")
+  const parcel = page.locator('[data-bbl="1007230015"]')
+  await parcel.click()
+  await page.click('[data-key="LandUse"] summary')
+  await page.keyboard.press("Escape")
+  assert.equal(await page.locator("#bbl").innerText(), "1007230015")
+  await page.keyboard.press("Escape")
+  assert.ok(await page.locator("#empty").isVisible())
+  await parcel.click()
+  await page.locator("#tree").click({position:{x:5,y:100}})
+  assert.ok(await page.locator("#empty").isVisible())
 })

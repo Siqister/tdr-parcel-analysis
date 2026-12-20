@@ -1,6 +1,6 @@
 # Roadmap
 
-**Milestone 2 · Chunk 2.3 complete.** Next is Chunk 2.4, selection, coloring and sidebar state across views. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 2 · Chunk 2.4 complete.** Next is Chunk 2.5, tree polygon selection and final integration. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -172,10 +172,13 @@ Before optimization, median times were 477 ms for Commercial, 617 ms for recolor
 
 **Verified locally** on `codex/2-3-tree-filters` (R-015, R-036, R-045, R-046). Chrome compared every matching BBL to the map opacity expression at 1024 × 700 and 1440 × 1024. All 227 parcel strips kept their positions and dimensions through both filters and resets. Clinton gave 927 / 1,728 at R8, 0 / 102 on its direct overlay, 927 / 927 in Clinton and 348 / 348 on the nested overlay. These follow the [implemented eight rows](specs/r8-pilot.md). R8 gave 1,832 matches, including 104 secondary matches. Split lot 1010770001 remained under R8A.
 
+### Chunk 2.4 Selection, sidebar and cross-view state
+
+**Verified locally** on `codex/2-4-tree-state` ([D-005](decisions.md), R-014–R-017, R-038, R-040, R-047). With R8 active, Chrome verified hover and inspection of dimmed 1010127501, including all three zoning codes. Shift-click combined dimmed Central Park with 1010770001 at 666 11 Avenue. Both outlines, 1,832 matches, the sidebar count and Built FAR coloring survived map → tree → map. Clearing filters preserved both BBLs. Toggling back to one restored the address. Clear selection, Escape outside a menu and empty space restored the empty panel.
+
 ### Remaining Milestone 2 work
 
-1. **2.4** Verify coloring, selection and sidebar state across map and tree ([D-005](decisions.md), R-014–R-017, R-038, R-040, R-047).
-2. **2.5** Verify tree polygon boundaries, filters, cancellation, Shift and round trips (R-039, R-041, R-047).
+**2.5** Verify tree polygon boundaries, filters, cancellation, Shift and round trips (R-039, R-041, R-047).
 
 ## Milestone 3 — Hosting and storage
 
