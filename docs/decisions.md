@@ -89,3 +89,13 @@ Draw the selected geometries in a separate source to keep outlines independent o
 Use the primary district for placement and every recorded district for filtering. Duplicating a split parcel would overstate the visible lot area and complicate selection. A persistent split marker preserves that distinction. The 104 secondary-only R8 matches stay in their own primary districts. Keep the initial tree expanded and order each group by BBL so planners can compare filters without losing their place ([R-043 through R-047](requirements.md)).
 
 Curate the hierarchy for this extract. Use branches to explain changes in FAR, permitted uses or form and subheadings for shorter distinctions. Keep fill available for thematic coloring. Tax lot fields alone cannot establish how overlapping rules apply to each portion of a zoning lot. Give conditional summaries with source references and defer unsupported subdivisions. Separate the [behavior specification](specs/zoning-tree.md) from [district research and configuration](roadmap.md#part-b-tracker) so the R8 prototype can proceed while other districts are reviewed.
+
+## D-018 — Test the R8 tree before extending district coverage (OQ-3, OQ-5)
+
+Move the interactive pilot into Chunk 2.1. Rendering all BBLs lets planners judge density, navigation and switching views before investing in the other 67 district configurations. Long parcel rows can occupy a full laptop screen, so the [pilot](specs/r8-pilot.md) offers direct jumps to districts and branches (R-048). Review usability before deciding on further navigation controls.
+
+Combine C1 and C2 because the retail distinctions are outside this comparison. Keep EC designations in parcel details, combine the single PI and C1-5 case and qualify the residential baseline for affordable and senior housing. These decisions replace the illustrative R8 grouping in Part A (R-043, R-044).
+
+## D-019 — Draw the linked overview on one canvas (R-049, OQ-5)
+
+The [pilot](specs/r8-pilot.md) retains individual detail rectangles for hover and selection. Reuse their measured positions in one canvas to avoid a second set of 16,588 elements. Cache coordinates until layout changes. Move only the viewport outline during scrolling. Distinguish selections from matches independently of the detail color scale.

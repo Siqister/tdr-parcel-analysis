@@ -49,7 +49,8 @@ export function areaSelection(points, vertices, matches, previous, add) {
   return next
 }
 
-export function enableSelection(map, features, sections, getMatches) {
+export function enableSelection(map, features, sections, getMatches, onSelection) {
+  const tree = document.querySelector("#tree")
   const parcels = new Map(features.map(({ properties }) => [properties.BBL, properties]))
   // A separate lightweight source keeps selection independent of parcel paint changes.
   const outlines = new Map(features.map(({ properties, geometry }) =>
@@ -72,6 +73,7 @@ export function enableSelection(map, features, sections, getMatches) {
     })
     selected = next
     show(selected)
+    onSelection(selected)
   }
   function hit(event) {
     if (!map.getLayer("parcels")) return null
@@ -82,14 +84,14 @@ export function enableSelection(map, features, sections, getMatches) {
   map.on("mousemove", event => hover(hit(event)))
   map.on("mouseout", () => hover(null))
   map.on("movestart", () => hover(null))
-  map.on("click", event => {
-    const id = hit(event)
+  map.on("click", event => click(hit(event), event.originalEvent.shiftKey))
+  function click(id, shift) {
     if (!id) return select(new Set())
-    const next = new Set(event.originalEvent.shiftKey ? selected : [])
+    const next = new Set(shift ? selected : [])
     if (next.has(id)) next.delete(id)
     else next.add(id)
     select(next)
-  })
+  }
   document.querySelector("#clear-selection").onclick = () => select(new Set())
 
   const button = document.querySelector("#select-area")
@@ -100,8 +102,9 @@ export function enableSelection(map, features, sections, getMatches) {
   let vertices = []
   let additive = false
 
+  const screen = v => tree.hidden ? map.project(v) : v
   function draw(pointer) {
-    const points = vertices.map(v => map.project(v))
+    const points = vertices.map(screen)
     const coords = points.map(p => p.x + "," + p.y)
     drawing.querySelector("polyline").setAttribute("points", coords.join(" "))
     if (pointer) coords.push(pointer.x + "," + pointer.y)
@@ -123,7 +126,7 @@ export function enableSelection(map, features, sections, getMatches) {
     additive = event.shiftKey
   }
   map.on("move", () => {
-    if (drawing.hidden) return
+    if (drawing.hidden || !tree.hidden) return
     draw()
     drawing.querySelectorAll("circle").forEach((circle, i) => {
       const point = map.project(vertices[i])
@@ -134,10 +137,11 @@ export function enableSelection(map, features, sections, getMatches) {
   drawing.onmousemove = event => draw({ x: event.offsetX, y: event.offsetY })
   drawing.onclick = event => {
     if (event.detail > 1) return
-    const last = vertices.length && map.project(vertices.at(-1))
+    const last = vertices.length && screen(vertices.at(-1))
     if (last && Math.hypot(last.x - event.offsetX, last.y - event.offsetY) < 1) return
     if (!vertices.length) additive ||= event.shiftKey
-    vertices.push(map.unproject([event.offsetX, event.offsetY]))
+    vertices.push(tree.hidden ? map.unproject([event.offsetX, event.offsetY])
+      : { x: event.offsetX, y: event.offsetY })
     const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle")
     circle.setAttribute("cx", event.offsetX)
     circle.setAttribute("cy", event.offsetY)
@@ -146,15 +150,25 @@ export function enableSelection(map, features, sections, getMatches) {
     draw()
   }
   drawing.ondblclick = event => {
-    const polygon = vertices.map(project)
+    const polygon = tree.hidden ? vertices.map(project) : vertices
     const [a, b] = polygon
     if (polygon.length < 3 || !polygon.some(c =>
       Math.abs((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)) > 1e-18)) {
       hint.textContent = "Draw at least three corners · Double-click to finish · Esc to cancel"
       return
     }
-    centers ??= features.map(f => [f.properties.BBL, centroid(f.geometry, project)])
-    select(areaSelection(centers, polygon, getMatches(), selected, additive || event.shiftKey))
+    let points
+    if (tree.hidden) {
+      centers ??= features.map(f => [f.properties.BBL, centroid(f.geometry, project)])
+      points = centers
+    } else {
+      const origin = drawing.getBoundingClientRect()
+      points = Array.from(tree.querySelectorAll("[data-bbl]"), cell => {
+        const box = cell.getBoundingClientRect()
+        return [cell.dataset.bbl, { x: box.left + box.width/2 - origin.left, y: box.top + box.height/2 - origin.top }]
+      })
+    }
+    select(areaSelection(points, polygon, getMatches(), selected, additive || event.shiftKey))
     mode(false)
   }
   document.addEventListener("keydown", event => {
@@ -162,4 +176,5 @@ export function enableSelection(map, features, sections, getMatches) {
     if (drawing.hidden) select(new Set())
     else mode(false)
   })
+  return { click, cancel: () => mode(false), current: () => selected }
 }

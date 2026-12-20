@@ -1,0 +1,87 @@
+{
+  "R8": {
+    "title": "High-density residential",
+    "row": "No overlay recorded",
+    "branches": [
+      {
+        "title": "Commercial overlay",
+        "overlay": [
+          "C1-4",
+          "C1-5",
+          "C2-5"
+        ],
+        "otherwise": true,
+        "summary": "The overlay permits commercial uses up to 2.0 FAR, subject to the mixed-use total.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+        }
+      },
+      {
+        "title": "Clinton",
+        "special": "CL",
+        "row": "No overlay recorded",
+        "branches": [
+          {
+            "title": "Commercial overlay",
+            "overlay": [
+              "C1-5",
+              "C2-5"
+            ],
+            "summary": "In the Preservation Area, C1-5 and C2-5 allow up to 2.0 commercial FAR within the mixed-building limit.",
+            "sources": {
+              "§96-101": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-101"
+            }
+          }
+        ],
+        "summary": "Rules vary by subarea, with a lower standard residential FAR of 4.2 and special height and setback rules in the Preservation Area.",
+        "sources": {
+          "§96-03": "https://zr.planning.nyc.gov/article-ix/chapter-6",
+          "§96-101": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-101",
+          "§96-103": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-103"
+        }
+      },
+      {
+        "title": "Lincoln Square",
+        "special": "L",
+        "summary": "Special street-wall, tower and setback rules apply, and floor area bonuses are limited to qualifying transit improvements.",
+        "sources": {
+          "§§82-31 and 82-32": "https://zr.planning.nyc.gov/article-viii/chapter-2"
+        }
+      },
+      {
+        "title": "Transit Land Use",
+        "special": "TA",
+        "summary": "Where a transit easement is required inside a building, the space it occupies is excluded from zoning floor area.",
+        "sources": {
+          "§95-041": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-041",
+          "§95-05": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-05"
+        }
+      },
+      {
+        "title": "Midtown",
+        "special": "MiD",
+        "summary": "Midtown generally replaces underlying height and setback rules with alternative daylight controls, subject to the Preservation Subdistrict exception.",
+        "sources": {
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25"
+        }
+      },
+      {
+        "title": "Park Improvement + C1-5",
+        "special": "PI",
+        "overlay": [
+          "C1-5"
+        ],
+        "summary": "The overlay introduces commercial uses subject to local restrictions, and Park Improvement sets street-wall requirements along specified frontages.",
+        "sources": {
+          "§33-121": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-121",
+          "§§92-10 and 92-22": "https://zr.planning.nyc.gov/article-ix/chapter-2"
+        }
+      }
+    ],
+    "summary": "Standard residential FAR generally tops out at 6.02, rising to 7.20 within 100 feet of a wide street, with higher limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22"
+    }
+  }
+}

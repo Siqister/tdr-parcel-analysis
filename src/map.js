@@ -1,3 +1,4 @@
+import { districts, renderTree } from "./tree.js"
 import { filterOpacity } from "./filters.js"
 import { setupAttributes } from "./coloring.js"
 import { enableSelection } from "./selection.js"
@@ -31,6 +32,7 @@ document.querySelector("header").addEventListener("keydown", event => {
 })
 
 function showNotice(message) {
+  notice.classList.toggle("basemap", message.startsWith("Some basemap"))
   notice.textContent = message
   notice.hidden = false
 }
@@ -82,7 +84,8 @@ async function start() {
   const data = await response.json()
   if (!data.features?.length) throw new Error("Empty parcel extract")
   const config = await fetch("./config.json", { cache: "no-store" }).then(r => r.json())
-  let map
+  const panel = document.querySelector("#tree")
+  let map, tree, fill
   let matches = null
   let uniform = false
   let opacity = 1
@@ -91,7 +94,9 @@ async function start() {
     if (map) map.setPaintProperty("parcels", "fill-opacity", value)
     else lots[0].paint["fill-opacity"] = value
   }
-  setupAttributes(config, data.features, expression => {
+  setupAttributes(config, data.features, (expression, colorFor) => {
+    fill = colorFor
+    if (!panel.hidden) tree.color(fill)
     uniform = !expression
     const color = expression ?? parcelColor
     if (map) map.setPaintProperty("parcels", "fill-color", color)
@@ -101,6 +106,7 @@ async function start() {
     if (!map) return
     // One membership expression avoids thousands of individual feature-state updates.
     matches = next
+    if (!panel.hidden) tree.filter(matches)
     opacity = filterOpacity(matches, data.features)
     map.setPaintProperty("boundaries", "line-opacity", boundaryOpacity(opacity))
     updateOpacity()
@@ -146,7 +152,40 @@ async function start() {
       ],
     },
   })
-  enableSelection(map, data.features, config.sections, () => matches)
+  const selection = enableSelection(map, data.features, config.sections, () => matches,
+    ids => { if (!panel.hidden) tree.select(ids) })
+  const treeButton = document.querySelector("#tree-view")
+  const mapButton = document.querySelector("#map-view")
+  function switchView(active) {
+    selection.cancel()
+    panel.hidden = !active
+    document.querySelector("#tree-tools").hidden = !active
+    document.querySelector("#map").inert = active
+    treeButton.setAttribute("aria-current", String(active))
+    mapButton.setAttribute("aria-current", String(!active))
+    if (active) {
+      tree.filter(matches)
+      tree.color(fill)
+      tree.select(selection.current())
+    }
+  }
+  mapButton.onclick = () => switchView(false)
+  treeButton.onclick = async () => {
+    if (!tree) {
+      treeButton.disabled = true
+      try {
+        const rules = await fetch("./zoning-tree-config.json").then(r => r.json())
+        tree = renderTree(panel, districts(rules, data.features), selection.click)
+      } catch (error) {
+        console.error(error)
+        showNotice("Could not load the zoning tree. Check zoning-tree-config.json.")
+        return
+      } finally {
+        treeButton.disabled = false
+      }
+    }
+    switchView(true)
+  }
   map.touchZoomRotate.disableRotation()
   map.keyboard.disableRotation()
   map.addControl(new maplibregl.ScaleControl({ unit: "imperial" }), "bottom-left")
@@ -170,6 +209,7 @@ async function start() {
     if (event.sourceId !== "lots" || !event.isSourceLoaded || !fit.disabled) return
     if (!matches) count.textContent = data.features.length.toLocaleString("en-US") + " parcels"
     document.querySelector("#select-area").disabled = false
+    treeButton.disabled = false
     fit.disabled = plus.disabled = minus.disabled = false
   })
 }

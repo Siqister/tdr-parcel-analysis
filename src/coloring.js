@@ -6,7 +6,7 @@ const format = value => value.toLocaleString("en-US", { maximumFractionDigits: 6
 export function scaleFor(attr, values, { ramp, missing }) {
   const get = ["get", attr.key]
   const rows = []
-  const result = { rows }
+  const result = { rows, fill: () => missing }
   const addMissing = count => {
     if (count) rows.push({ label: "Missing", color: missing, count })
   }
@@ -14,6 +14,7 @@ export function scaleFor(attr, values, { ramp, missing }) {
     const present = values.filter(value => value?.trim()).length
     rows.push({ label: "Recorded", color: ramp.at(-1), count: present },
       { label: "Not recorded", color: ramp[0], count: values.length - present })
+    result.fill = p => p[attr.key]?.trim() ? ramp.at(-1) : ramp[0]
     result.expression = ["case", ["!=", ["coalesce", get, ""], ""], ramp.at(-1), ramp[0]]
     return result
   }
@@ -24,10 +25,13 @@ export function scaleFor(attr, values, { ramp, missing }) {
     const categories = attr.categories ?? [...counts.keys()].filter(Boolean).sort().map((code, i) => ({
       values: [code], label: code, color: "hsl(" + (i * 137.508 % 360) + ",58%," + (53 + i % 3 * 10) + "%)",
     }))
+    const colors = new Map()
+    result.fill = p => colors.get(p[attr.key]) ?? missing
     const match = ["match", ["to-string", get]]
     for (const { values: codes, label, color } of categories) {
       const count = codes.reduce((sum, code) => sum + (counts.get(code) ?? 0), 0)
       rows.push({ label, color, count })
+      for (const code of codes) colors.set(code, color)
       match.push(codes, color)
     }
     addMissing(values.length - rows.reduce((sum, row) => sum + row.count, 0))
@@ -72,6 +76,18 @@ export function scaleFor(attr, values, { ramp, missing }) {
     }
     if (starts.length === 1) paint = ramp[0]
     result.caption = "Quantiles"
+  }
+  const channels = ramp.map(hex => hex.slice(1).match(/../g).map(c => parseInt(c, 16)))
+  result.fill = p => {
+    const v = p[attr.key]
+    if (!Number.isFinite(v) || (attr.zeroIsMissing && !v)) return missing
+    if (!result.gradient) return rows.find(row => v <= row.end).color
+    const position = (v - low) / (high - low) * (ramp.length - 1)
+    const i = Math.floor(position)
+    if (i === position) return ramp[i]
+    return "#" + channels[i].map((start, j) =>
+      Math.round(start + (channels[i+1][j] - start) * (position - i)).toString(16).padStart(2, "0")
+    ).join("")
   }
   result.expression = ["case", hasValue, paint, missing]
   addMissing(values.length - n)
@@ -151,7 +167,7 @@ export function setupAttributes({ coloring: config, filters = [] }, features, ap
       menu.querySelector(".color-toggle").setAttribute("aria-checked", String(selected))
     }
     updateLabels()
-    apply(scales.get(active)?.expression)
+    apply(scales.get(active)?.expression, scales.get(active)?.fill)
   }
 
   // Changing the count can resize the strip. Keep the slider under the pointer.

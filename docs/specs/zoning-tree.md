@@ -4,7 +4,7 @@
 
 A planner follows a path from the base district to one parcel to see how overlapping rules change floor area ratio (FAR), permitted uses and building form. The tree explains regulations. It does not calculate a site's development rights, unused floor area or eligibility for a particular project.
 
-Part A defines behavior and gives a worked R8 example. Part B will supply the reviewed district content. Counts below describe the [current extract](parcel-data.md). Recompute them when the data changes.
+Part A defines behavior and gives a worked R8 example. Part B starts with the [R8 pilot](r8-pilot.md). Use its eight rows for implementation checks. Counts below describe the [current extract](parcel-data.md). Recompute them when the data changes.
 
 ## Read a path (R-012, R-043, R-044)
 
@@ -34,13 +34,13 @@ Read summaries from root to leaf. State what changes, name the inherited rule if
 ## Layout and interaction (R-008, R-014–R-017, R-023, R-029, R-034–R-041, R-045–R-047)
 
 - Within each group, read ascending BBL left to right, wrapping onto subsequent lines without splitting rectangles. Use a common height and a common width scale proportional to √LotArea between minimum and maximum widths. Preserve missing area as unknown and give the parcel a selectable minimum width. Tune bounds with the full extract, including Central Park and the six missing areas.
-- Show the complete, expanded tree on entry with existing selections outlined. Allow scrolling to all groups. Do not collapse, isolate or reorder branches in response to selection. Start without collapse controls. A linked overview and zoom window remains an optional experiment for Chunk 2.2.
+- Show the complete, expanded tree on entry with existing selections outlined. Allow scrolling to all groups. Do not collapse, isolate or reorder branches in response to selection. Start without collapse controls. Use the [linked overview and detail controls](r8-pilot.md) to locate matches and selected parcels (R-049).
 - At a fixed viewport, filtering, coloring, hovering and selection leave rectangle positions and sizes unchanged. Reserve space for changing counts. Keep matched parcels at full opacity and nonmatches at 15% while filtering. Use the same thematic scale, uniform fill option, hover treatment and contrasting selection outline as the map.
 - Apply [map selection and sidebar behavior](../requirements.md) to rectangles. Hover is temporary. Click replaces selection even on a dimmed parcel, Shift-click toggles, and empty canvas or Escape outside a menu or drawing clears. Show the empty state, one parcel's details or the multiple-selection count and Clear selection as appropriate.
 - For Select by area, click corners and double-click to finish. Test each matching rectangle's center in the same coordinate system as the polygon, including after scrolling. Include boundaries. Replace the selection unless Shift at activation, first corner or completion requests union. Escape or toggling off cancels without changing selection. Restore navigation after completion or cancellation.
 - Switching either way retains the active color choice, filter criteria, matching BBLs and working selection, including dimmed selections. These stay private to the planner. Switching views makes no scenario edits. Shared notes and groups keep their existing sidebar and filtering rules.
 
-## Worked example — R8 (R-043–R-047)
+## Original worked example — R8 (R-043–R-047)
 
 This exercise uses two conditions to test nesting. It leaves other special districts on the parcel for now. “No CL” means no Clinton designation, so it includes 53 BBLs with other special district codes. This is a test of placement, not approval of the final R8 hierarchy.
 
@@ -57,7 +57,7 @@ R8 (1,728)                                  Own row      Example BBL
 
 For **744 9 Avenue** (1010410002), read R8 → Clinton → C1/C2. The parcel contributes to the three heading totals but appears only on the last row. With a Clinton filter, the R8 heading reads **927 / 1,728**, the direct overlay **0 / 103**, Clinton **927 / 927** and its nested overlay **348 / 348**.
 
-To test subheadings, group the 103 direct overlay rectangles under **C1 (87)** and **C2 (16)**. Sort by BBL within each group. The branch still contains 103 parcels, and its summary and the planner's chosen fill remain visible. Part B will decide whether this distinction merits display.
+To test subheadings, group the 103 direct overlay rectangles under **C1 (87)** and **C2 (16)**. Sort by BBL within each group. The branch still contains 103 parcels, and its summary and the planner's chosen fill remain visible. Q18 subsequently combined C1 and C2 in the pilot.
 
 ### Example copy for review (R-044)
 
@@ -72,7 +72,7 @@ The extract lacks Clinton subareas and wide-street coverage. Keep these conditio
 
 ## Part B configuration (R-043, R-044, R-046)
 
-Use a separate, human-readable `src/zoning-tree-config.json` when Part B starts. Keep district content and classification choices there. Leave drawing, interaction and computed counts in code. The following describes what the file must express. Final key names and matching syntax belong to Part B.
+Use the separate, human-readable [zoning tree configuration](../../src/zoning-tree-config.json). Keep district content and classification choices there. Leave drawing, interaction and computed counts in code. The following describes what the file must express. See the [pilot](r8-pilot.md) for matching syntax.
 
 | Content | Information to capture |
 | --- | --- |
@@ -88,7 +88,8 @@ Use [prepared fields](parcel-data.md) and verify coverage against the extract. K
 | Chunk | Check | Expected result |
 | --- | --- | --- |
 | 2.2 · R-043, R-045 | Lay out the full extract and inspect the R8 rows, wrapping and extreme areas. | 68 roots, 16,588 unique rectangles, no repeated BBL, ascending BBL per group. Away from bounds, quadrupling area doubles width. Missing areas remain selectable. |
-| 2.2 · R-043, R-044 | Follow 1010410002, check the section links and try the C1/C2 subheadings on the direct overlay row. | The four R8 row populations sum to 1,728. The Clinton condition remains explicit. The 87 and 16 groups are legible with thematic fill active. |
+| 2.1 pilot · R-043, R-044 | Follow 1010410002 and check links and combined overlays. | The eight [pilot rows](r8-pilot.md) sum to 1,728. Clinton stays conditional. Direct and nested overlays have 102 and 348 parcels without C1/C2 subheadings. |
 | 2.3–2.4 · R-036, R-045, R-046 | Filter by Clinton, then replace it with R8. Compare positions before and after. | Clinton counts match the example. R8 matches 1,832 across the tree, including 104 outside its root. 1010770001 at 666 11 Avenue stays under R8A, marked split and matching. |
 | 2.3–2.4 · R-014–R-017, R-038, R-040, R-047 | Select a dimmed parcel, toggle another, change coloring and switch map → tree → map. Clear filters, then selection. | Identical BBLs, outline visibility, sidebar, criteria and color choice across switches. Clearing filters preserves selection. |
 | 2.5 · R-039, R-041, R-047 | Draw after scrolling with centers inside, on and outside an edge. Include a dimmed center. Repeat with Shift and cancel a new drawing. | Only matching centers inside or on the edge enter selection. Shift retains previous BBLs. Cancellation preserves the result and the map shows the same selection. |
+| 2.1 · R-049 | Select a parcel, filter it out, drag the window and zoom in and reset. | The overview retains the selection, updates matches and follows the detail position. Reset restores 10 px height. |

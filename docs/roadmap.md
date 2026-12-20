@@ -1,6 +1,6 @@
 # Roadmap
 
-**Milestone 2 · Chunk 2.1.** [Part A](specs/zoning-tree.md) defines tree behavior. Next, start [Part B](#part-b-tracker) with R8 (OQ-3). The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 2 · Chunk 2.1.** [Part A](specs/zoning-tree.md) defines tree behavior. [Part B](#part-b-tracker) continues after R8 pilot review (OQ-3, OQ-5). The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -14,7 +14,7 @@
 | 6. Data interchange and refinement | Consider exports and workflow improvements after the MVP. | |
 | 7. Future scope | Keep login and future requests uncommitted. | |
 
-**Schedule risk.** District research and similarity criteria remain open. Prototype with R8 and the full set of parcels while the remaining district content is developed in batches. Before Milestone 5, identify a few parcels planners expect to be similar or different. Use those examples to test the rules before building each full view. If the tree stalls, Milestones 3 and 4 can follow the map. Reordering work keeps all three views in scope. Reserve time before the workshop to rehearse on separate computers.
+**Schedule risk.** District research and similarity criteria remain open. Review R8 with the full extract before extending the hierarchy to other districts. Before Milestone 5, identify a few parcels planners expect to be similar or different. Use those examples to test the rules before building each full view. If the tree stalls, Milestones 3 and 4 can follow the map. Reordering work keeps all three views in scope. Reserve time before the workshop to rehearse on separate computers.
 
 ## Milestone 1 — Local parcel exploration
 
@@ -119,16 +119,19 @@ Before optimization, median times were 477 ms for Commercial, 617 ms for recolor
 **Chunk 2.1 · OQ-3** — Branch `codex/2-1-zoning-tree`. [Part A](specs/zoning-tree.md) defines the behavior. [D-017](decisions.md) records why. Part B remains open.
 
 - [x] Specify district paths, residual rows, nesting and the fully expanded initial tree (R-043, R-044). The R8 example places 1010410002 only in the nested overlay row. Verified the four populations in the prepared extract as 698 + 103 + 579 + 348 = 1,728.
-- [x] Specify unique placement, split marking, stable counts and cross-view behavior (R-045–R-047). Verified 1,762 split flags, including 82 without a second base district. R8 matches 1,832 BBLs, including 1010770001 under R8A. These are data and specification checks. UI checks follow in 2.2–2.5.
-- [ ] Start Part B with a reviewed R8 configuration and validate assignment against the example. Continue district coverage in batches. Remaining research need not block 2.2.
+- [x] Specify unique placement, split marking, stable counts and cross-view behavior (R-045–R-047). Verified 1,762 split flags, including 82 without a second base district. R8 matches 1,832 BBLs, including 1010770001 under R8A. The pilot below tests these rules in Chrome.
+- [x] Implement the [R8 pilot](specs/r8-pilot.md) before further research. The eight exclusive rows contain 677, 102, 579, 348, 18, 2, 1 and 1 parcels. The original four-row sketch above remains a design example.
+- [x] Test the full extract in Chrome. Verified 68 roots, 16,588 unique BBLs, secondary matches at stable positions, state across views and a polygon around 1010410002 after scrolling. Reviewed at 1440 × 1024 and 1024 × 700. Preparation matched all four CSV rows. Seven Python, fifteen JavaScript unit and fourteen Chrome tests passed. The laptop needs scrolling to reach the first child. Jump to provides direct branch access.
+- [x] Pilot feedback (R-045, R-049) — Reduced widths to 80% and height to 10 px, removed rounding and added the [linked overview](specs/r8-pilot.md). Chrome measured 17,206 elements within the tree, including 16,588 parcel spans. Three local 1440 × 1024 headless runs with street requests blocked gave medians of 157 ms to open the tree from a loaded map, 33 ms for a single selection and 71 ms to filter to 8,207 residential parcels. Measured programmatic clicks through the next frame after overview setup or two animation frames for updates. These are pilot timings, not workshop benchmarks.
+- [x] **Pilot usability review.** The project owner accepted the workflow and requested a 200 px overview with 10% gray nonmatches, 50% gray matches and black selections. Chrome verified the canvas colors and width. Both 1024 × 700 and 1440 × 1024 fit without horizontal overflow. Seven Python and 30 JavaScript and browser tests passed.
 
 ### Part B tracker
 
-**0 of 68 primary codes reviewed for configuration.** The [worked example](specs/zoning-tree.md) is a draft. No configuration file yet. Batches below organize research only. Keep each code distinct in the tree.
+**1 of 68 primary codes configured.** Only R8 has detailed content in [the JSON](../src/zoning-tree-config.json). The other 67 appear as primary district rows. Batches organize research only.
 
 | Batch | Primary codes | Progress |
 | --- | --- | --- |
-| R8 pilot | R8 | Example drafted, review next |
+| R8 pilot | R8 | [Pilot implemented](specs/r8-pilot.md), usability review pending |
 | Other residential | R7-2, R7A, R7B, R7D, R8A, R8B, R9, R9-1, R9A, R9X, R10, R10A, R10H | Pending |
 | C1 and C2 | C1-7, C1-7A, C1-8, C1-8A, C1-8X, C1-9, C1-9A, C2-6, C2-7, C2-7A, C2-8, C2-8A | Pending |
 | C4 and C5 | C4-2F, C4-5, C4-5A, C4-5X, C4-6, C4-6A, C4-7, C5-1, C5-1A, C5-2, C5-2.5, C5-3, C5-P | Pending |
@@ -136,15 +139,15 @@ Before optimization, median times were 477 ms for Commercial, 617 ms for recolor
 | Manufacturing and paired | M1-4, M1-5, M1-6, M1-6/R10, M1-8A/R11, M1-8A/R12, M1-9A, M1-9A/R12, M2-3, M2-4, M3-2 | Pending |
 | Other | PARK | Pending |
 
-**Resume here.** Inventory R8 combinations in `data/prepared/parcels.geojson`. Check the 53 parcels with special districts other than Clinton, then decide which distinctions change FAR, use or form. Verify summaries against the NYC Zoning Resolution and draft the first entry in `src/zoning-tree-config.json`. Keep wide-street coverage and Clinton subareas conditional until those fields exist.
+**Resume here.** R8 pilot review is complete. Inventory R8A next and review its hierarchy and summaries before configuration. Revisit MIH when wide-street data arrives. Clinton subareas and designated frontages remain conditional.
 
 **At each handoff**, update the reviewed count and list exact codes drafted, reviewed or blocked in the progress column. Replace “Resume here” with the next code, unresolved questions and missing data. For each reviewed code record the source sections, example BBLs and validation results. Check coverage, ambiguous paths, unique placement and counts against the current extract before marking reviewed.
 
 ### Implementation after the R8 pilot
 
-1. **2.2** Prototype the layout at the actual parcel count and assess readability and responsiveness.
-2. **2.3–2.4** Implement the interactive tree and connect it to the common exploration state and sidebar ([D-005](decisions.md)). At the start of 2.3, make the active color key, filter criteria, matching BBLs and selected BBLs available to both views (R-014 through R-016, R-041).
-3. **2.5** Draw a selection polygon in the tree (R-041). Switch from map to tree and back. Check the same thematic attribute, matching BBLs and selected BBLs, including a secondary R8 match placed under R8A (R-012, R-014 through R-017).
+1. **2.2** Refine the pilot based on review, benchmark responsiveness at full size (OQ-5) and resume district batches once the approach is usable.
+2. **2.3–2.4** Validate the shared pilot interactions across additional district configurations and complete any remaining sidebar and state integration ([D-005](decisions.md)) (R-014 through R-016, R-041).
+3. **2.5** Extend pilot polygon tests to boundary, cancellation and Shift cases (R-041). Switch from map to tree and back. Check the same thematic attribute, matching BBLs and selected BBLs, including a secondary R8 match placed under R8A (R-012, R-014 through R-017).
 
 ## Milestone 3 — Hosting and storage
 

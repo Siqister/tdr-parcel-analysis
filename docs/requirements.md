@@ -2,7 +2,7 @@
 
 **MVP scope.** [Milestones 1–5](roadmap.md) include the interactive map, zoning tree, cluster view, hosting and shared scenarios. Exports, additional refinements and login are outside the current MVP. The letters A–G refer to the original brief.
 
-**Delivery status.** Milestone 1 covers local map exploration. The scenario menu previews available files. Tree and cluster views, hosting and shared annotations are scheduled in [Milestones 2–5](roadmap.md).
+**Delivery status.** Milestone 1 covers local map exploration. The scenario menu previews available files. The [R8 tree pilot](specs/r8-pilot.md) is available for review before the remaining district research, clustering, hosting and shared annotations.
 
 ## Users and constraints
 
@@ -73,6 +73,8 @@ An optional warning may alert a planner before overwriting a newer saved copy if
 - R-045 — Within each group, arrange constant-height rectangles by ascending BBL. Scale width with the square root of lot area. Keep a visible split marker independent of fill, hover and selection.
 - R-046 — Keep parcels in place while filtering, coloring and selecting. Show each branch’s inclusive total and, when filtered, the matching count. District filters still match secondary districts.
 - R-047 — Carry map interactions and private exploration state into the tree. Use rectangle centers for area selection and preserve coloring, filters and selected BBLs when switching views.
+- R-048 — In the pilot, a planner can jump directly to any primary district or configured branch without changing filters, coloring or selection.
+- R-049 — See filter matches and selections across the entire tree in a linked overview. Click or drag to move the detail window. Zoom the detail rectangles without changing the working set.
 
 ## Open questions
 

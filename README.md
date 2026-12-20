@@ -2,7 +2,7 @@
 
 TDR Parcel Analysis helps 20 urban planners shortlist parcels in Uptown and Midtown Manhattan for further investigation. This short-lived desktop web app supports a single planning decision process.
 
-**Milestone 1 is complete.** The local desktop map supports inspection, coloring, filtering and selection across 16,588 parcels. The scenario menu is a preview. The [roadmap](docs/roadmap.md) continues with the zoning tree, hosting, shared scenarios and clusters.
+**R8 pilot.** Choose Zoning tree beside Map. Use Jump to for R8 › Clinton › Commercial overlay. Both views share coloring, filters and selection across 16,588 parcels. Only R8 has detailed branches. See the [pilot guide](docs/specs/r8-pilot.md) and [roadmap](docs/roadmap.md).
 
 The planned workflow uses manual **Save scenario** and **Reload scenario**. Each save replaces the entire set of shared notes and groups. Planners should coordinate who saves, then reload before taking over. Reload discards local edits and resets the view.
 

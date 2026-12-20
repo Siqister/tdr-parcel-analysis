@@ -99,10 +99,10 @@
       <div id="map" class="absolute! inset-0"></div>
       <div class="pointer-events-none absolute left-5 top-5 z-10 flex gap-3 [&>*]:pointer-events-auto">
         <div class="flex gap-0.5 rounded-full border border-rule bg-surface p-1 shadow-sm" role="group" aria-label="Parcel views">
-          <span aria-current="true" class="view bg-white shadow-sm">
+          <button id="map-view" aria-current="true" class="view">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 5 6-3 8 3 6-3v17l-6 3-8-3-6 3zM8 2v17m8-14v17"/></svg>Map
-          </span>
-          <button disabled class="view" title="Zoning tree is not yet available">
+          </button>
+          <button disabled id="tree-view" class="view">
             <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M12 8v4H5v4m7-4h7v4"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>Zoning tree
           </button>
           <button disabled class="view" title="Clusters are not yet available">
@@ -119,6 +119,26 @@
         N
         <svg aria-hidden="true" class="h-8 w-6" viewBox="0 0 24 32"><path fill="#fff" d="M12 2 3 29l9-5 9 5Z"/><path fill="currentColor" d="M12 2v22l-9 5Z"/></svg>
       </div>
+      <div hidden id="tree-tools">
+        <label>Jump to <select id="district" aria-label="Jump to district or branch"></select></label>
+        <span>Width by lot area</span><span><i></i> Split zoning</span>
+      </div>
+      <div hidden id="tree" aria-label="Zoning tree parcels" tabindex="0"></div>
+      <section id="overview" aria-label="Tree overview">
+        <h2>Overview</h2>
+        <div id="context">
+          <canvas aria-label="Click or drag to navigate the tree"></canvas>
+          <div id="window"></div>
+          <output hidden></output>
+        </div>
+        <div class="key matches">Matches <b></b></div>
+        <div class="key selections">Selected <b></b></div>
+        <div id="detail-zoom">
+          <button aria-label="Zoom out tree">−</button>
+          <button aria-label="Reset tree zoom">100%</button>
+          <button aria-label="Zoom in tree">+</button>
+        </div>
+      </section>
       <div id="drawing" hidden class="absolute inset-0 cursor-crosshair select-none">
         <svg aria-hidden="true" class="pointer-events-none size-full text-indigo-800">
           <polygon fill="currentColor" fill-opacity=".13" fill-rule="evenodd" stroke-dasharray="5 4"/>
