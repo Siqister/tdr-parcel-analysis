@@ -1,8 +1,8 @@
 # Requirements
 
-**MVP scope.** [Milestones 1–5](roadmap.md) include the interactive map, zoning tree, cluster view, hosting and shared scenarios. Exports, additional refinements and login are outside the current MVP. The letters A–G refer to the original brief.
+**MVP scope.** [Milestones 1–5](roadmap.md) include the interactive map, zoning tree, cluster view, hosting and shared scenarios. Scenario CSV upload and download are included. Other exports, additional refinements and login are outside the current MVP. The letters A–G refer to the original brief.
 
-**Delivery status.** Milestones 1 and 2 are complete locally. They deliver the local map and zoning tree with shared coloring, filters and selection. The scenario menu previews available files. The zoning tree covers [residential](specs/residential-zoning.md), [commercial](specs/commercial-zoning.md), [manufacturing, paired districts and PARK](specs/manufacturing-parks.md). Clustering, hosting and shared annotations remain open.
+**Delivery status.** Milestones 1 and 2 are complete locally. They deliver the local map and zoning tree with shared coloring, filters and selection. The local scenario menu previews available files. Milestone 3 is planned. The zoning tree covers [residential](specs/residential-zoning.md), [commercial](specs/commercial-zoning.md), [manufacturing, paired districts and PARK](specs/manufacturing-parks.md). Clustering, hosting and shared annotations remain open.
 
 ## Users and constraints
 
@@ -21,10 +21,22 @@ The base data is an augmented MapPLUTO extract covering Uptown and Midtown Manha
 - R-003 — Scenario annotations join to base parcels by BBL (Borough-Block-Lot). The base extract uses one BBL per parcel and one parcel per BBL. Preparation checks ID format and uniqueness. The team manually validates parcel identity.
 - R-004 — A planner can create a new scenario.
 - R-005 — A planner can switch between existing scenarios. The displayed annotations belong to the active scenario.
-- R-006 — The team can incorporate a manually prepared CSV of scenario annotations by BBL. The CSV supplies no base parcel attributes. The import workflow and shared storage format remain open.
+- R-006 — The team can incorporate a manually prepared CSV of scenario annotations by BBL. The CSV supplies no base parcel attributes. Use the [hosted CSV workflow](specs/hosted-scenarios.md).
 - R-021 — Loading a scenario starts with its latest saved annotations and default view settings. Switching scenarios discards unsaved notes and group edits and resets the planner's view, coloring, filters and selection.
 
-**Import assumption for review.** If an imported BBL has no corresponding base parcel, skip that row and use the matching rows.
+## Hosted access and scenario files (OQ-1, OQ-2)
+
+See the [hosted scenario specification](specs/hosted-scenarios.md) and [decisions D-026 through D-028](decisions.md).
+
+- R-051 — Anyone with the URL can view and download the prepared parcel data and every current scenario, create scenarios, upload replacements and save edits without signing in. Only the owner manages the GeoPackage, renames or deletes hosted files and accesses recovery copies outside the app.
+- R-052 — The owner can refresh attributes, add fields, revise geometry and add or remove parcels by preparing a revised GeoPackage locally and redeploying. App and data deployments preserve hosted scenarios. Join annotations to the refreshed parcels by BBL.
+- R-053 — List one scenario per current CSV, displaying the filename without its extension. Creating a scenario creates an empty file under a new name.
+- R-054 — A planner can upload a CSV in the browser. A new filename creates a scenario. An existing filename requires confirmation to replace that entire scenario. Cancellation or invalid input leaves saved data intact.
+- R-055 — A planner can download the latest saved CSV under its filename, edit it in a spreadsheet and upload it again. Include only annotated BBLs, with no base attributes beyond BBL.
+- R-056 — Preserve additional scenario columns and their values through uploads, in-app saves and downloads. Defer their display, filtering, coloring and editing.
+- R-057 — Report the count of unmatched BBLs, omit them from the views and retain their annotations through saves so they reappear if those parcels return.
+- R-058 — Use a long random URL, discourage search indexing, validate scenario writes and enforce upload size and request rate limits.
+- R-059 — Automatically preserve the previous file for owner recovery for 30 days whenever an upload or in-app save replaces it. Keep backups inaccessible through the public app.
 
 ## Shared work and private exploration (D, E)
 
@@ -55,7 +67,7 @@ An optional warning may alert a planner before overwriting a newer saved copy if
 - R-022 — A planner can filter by membership in a named group from the active scenario. Members are matches under R-015. Applying the filter leaves the working selection unchanged.
 - R-023 — A saved note or group membership adds no visual marker or styling of its own. Planners inspect annotations in parcel details or explicitly filter by group.
 - R-029 — The [desktop workspace](specs/visual.md) places a scenario dropdown and filters across the top, parcel details on the left and the active visualization on the right. The map uses a light monochrome basemap to keep parcels legible.
-- R-030 — In the [desktop preview](specs/visual.md), the scenario dropdown lists each available scenario with a Sync button and offers Create new scenario. Scenario actions stay disabled until Milestone 4.
+- R-030 — In the [desktop preview](specs/visual.md), the scenario dropdown lists each available scenario with a Sync button and offers Create new scenario. This local preview stays disabled. The hosted menu follows R-053 through R-055 in Milestone 3 and adds manual Save and Reload in Milestone 4.
 - R-031 — Superseded by R-038 and R-040 in Chunk 1.6. Inspection previously had its own state independent of selection.
 - R-032 — Keep address and BBL prominent above compact, collapsible sections with labels and values in two columns. Show codes alongside their descriptions when a verified description is available. See the [visual specification](specs/visual.md).
 - R-033 — The [detail configuration](../src/config.json) controls section order, initial expansion, field order, labels, units and visibility. Address and BBL remain above the sections. Show zoning districts, land use, lot area, building area and all six FAR values by default. Start the remaining sections collapsed.
@@ -77,10 +89,10 @@ An optional warning may alert a planner before overwriting a newer saved copy if
 - R-049 — See filter matches and selections across the entire tree in a linked overview. Click or drag to move the detail window. Zoom the detail rectangles without changing the working set.
 - R-050 — Clicking or selecting text in tree headings, row labels, counts and regulatory summaries preserves parcel selection and sidebar contents. Following a source link also preserves selection.
 
-## Open questions
+## Brief questions and resolutions
 
-- OQ-1 — Where should the team host the app, base parcels and shared scenarios? Who outside the team, if anyone, should have read or write access?
-- OQ-2 — How should the team import annotation CSVs and store whole scenarios for manual Save and Reload? Should CSV or Google Sheets support ongoing external edits?
+- OQ-1 — Resolved for the MVP. Cloudflare Workers, Static Assets and R2 with public URL access and owner-only administration (D-026, D-028).
+- OQ-2 — Storage and exchange resolved. One CSV per scenario, edited externally by download and re-upload (D-027). Settle column conventions before chunk 3.3.
 - OQ-3 — Which zoning rules define the tree, and where does a parcel that fits multiple branches appear? [Part A](specs/zoning-tree.md) settles organization and placement (R-043 through R-047). Resolved for all 68 current primary codes in [Part B](roadmap.md#part-b-tracker).
 - OQ-4 — What makes parcels similar? Which attributes matter, and should filtering recompute clusters?
 - OQ-5 — Which rendering tools meet the interaction needs at the estimated parcel count? The local map uses MapLibre GL JS ([D-016](decisions.md)). The full tree uses HTML rectangles with a canvas overview ([D-023](decisions.md)). Verify both on workshop hardware before deployment. Evaluate clusters in Milestone 5.

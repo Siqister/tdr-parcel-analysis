@@ -1,6 +1,6 @@
 # Roadmap
 
-**Milestone 2 · Closed locally.** Next is Milestone 3, hosting and shared scenario storage (OQ-1, OQ-2). The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 3 · Planned.** Milestones 1 and 2 are closed locally. Next is chunk 3.1, hosting the map and tree on Cloudflare. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -8,10 +8,10 @@
 | --- | --- | --- |
 | 1. Local parcel exploration | Inspect, color, filter and select parcels on a desktop map. | OQ-5 verified locally, workshop check pending |
 | 2. Zoning tree | Explore the same parcels by zoning while retaining analytical state. | OQ-5 verified locally, workshop check pending |
-| 3. Hosting and storage | Open the app remotely and verify a shared scenario can be written and read. | OQ-1, OQ-2 |
+| 3. Hosting and storage | Deploy the app, refresh parcels and exchange shared scenario CSVs. | OQ-1 and OQ-2 approach agreed, workshop check pending (OQ-5) |
 | 4. Collaborative scenarios | Shortlist parcels together with named groups, notes and manual Save and Reload. | |
 | 5. Clusters and workshop rehearsal | Explore similarity and verify the complete workflow across three views. | OQ-4 and OQ-5 for clusters |
-| 6. Data interchange and refinement | Consider exports and workflow improvements after the MVP. | |
+| 6. Data interchange and refinement | Consider other exports and workflow improvements after the MVP. | |
 | 7. Future scope | Keep login and future requests uncommitted. | |
 
 **Schedule risk.** Workshop performance and similarity criteria remain open. Before Milestone 5, identify a few parcels planners expect to be similar or different. Use those examples to test the rules before building each full view. Reserve time before the workshop to rehearse on separate computers.
@@ -26,7 +26,7 @@ The three final benchmark runs met R-042. Median load was 537 ms, pan and zoom e
 
 **Status** Verified locally on 2026-12-18. **Branch** `feature/1-1-local-parcels`.
 
-Use the [parcel data specification](specs/parcel-data.md) and [R-003, R-006 and R-027](requirements.md). This chunk establishes parcel identity and checks the input for R-006. Full scenario import belongs to Milestone 4.
+Use the [parcel data specification](specs/parcel-data.md) and [R-003, R-006 and R-027](requirements.md). This chunk establishes parcel identity and checks the input for R-006. Hosted CSV import belongs to Milestone 3.
 
 **Verification** — [Commands](../README.md) and [field inventory](specs/parcel-data.md). Tested with Python 3.14.3 and QGIS GDAL 3.13.3.
 
@@ -35,7 +35,7 @@ Use the [parcel data specification](specs/parcel-data.md) and [R-003, R-006 and 
 - [x] R-006 — All four supplied rows matched. The synthetic fixture preserved both group memberships, skipped an unknown BBL and kept the base record and count unchanged.
 - [x] Repeatability — Two runs with and without CSV checking produced identical SHA-256 digests for the GeoJSON. All four unittest cases passed.
 
-Chunk 1.3 expanded the extract to 42 fields. Scenario import remains in Milestone 4.
+Chunk 1.3 expanded the extract to 42 fields.
 
 ### Chunk 1.2 — Map and layout
 
@@ -52,7 +52,7 @@ See the [visual specification](specs/visual.md), [renderer decision](decisions.m
 
 - [x] R-029, R-030 — Reviewed the minimalist shell at 1440 × 1024 and 1024 × 700. The header and sidebar kept their positions. Confirmed the removal of the logo, help control, illustration and area footer.
 - [x] R-030 — Verified one Scenario 1 row with Sync, the Create new scenario action, both filter previews, the four approved swatches and dismissal with Escape or outside click. All 16,588 parcels remain in the count. Five Python and three Chrome tests passed, including zero and multiple numbered filenames in fixtures.
-- [x] Project owner approved the revised preview and the transition to 1.3. Chunks 1.4 and 1.5 replaced the preview menus with coloring and filtering. Scenario actions remain disabled until Milestone 4.
+- [x] Project owner approved the revised preview and the transition to 1.3. Chunks 1.4 and 1.5 replaced the preview menus with coloring and filtering. The hosted menu replaces the preview in Milestone 3.
 
 ### Chunk 1.3 — Parcel inspection
 
@@ -193,11 +193,40 @@ Chunk 2.5 is committed in `251962a`. Review regressions cover classic scrollbars
 
 ## Milestone 3 — Hosting and storage
 
-Choose hosting, access boundaries and storage for whole scenarios. Before deployment, repeat the [map and tree benchmarks](../README.md#tests) on workshop computers with WebGL 2 and the workshop network (R-042, OQ-5). Deploy the available views. Verify that separate computers can open the same dataset and that one can read a sample scenario saved by the other without an in-app login. Defer the complete editing interface to Milestone 4 (R-002, R-020, R-028).
+**Planned.** The owner approved Cloudflare and one CSV per scenario (OQ-1, OQ-2). See [D-026 through D-028](decisions.md), the [hosted scenario rules](specs/hosted-scenarios.md) and [requirements](requirements.md). Record evidence here as each chunk is verified.
+
+### Chunk 3.1 — Host the map and tree
+
+Next. Requires Cloudflare account access and workshop hardware for the pre-deployment check.
+
+- [ ] R-002, R-028, R-042, OQ-5 — Before deployment, repeat the [map and tree benchmarks](../README.md#tests) on workshop computers with WebGL 2 and the workshop network. Record timings and any gaps.
+- [ ] R-011, R-012, R-051, R-058 — Open the random URL on separate computers without login. Verify both views show the prepared dataset, check indexing directives and confirm the raw GeoPackage and credentials are absent.
+
+### Chunk 3.2 — Refresh the parcel extract
+
+- [ ] R-003, R-027, R-052 — Document and repeat local preparation and deployment with changed values, a new configured field, revised geometry and added and removed BBLs. Verify the refreshed views and continued local development. Repeat with saved scenarios in 3.6.
+
+### Chunk 3.3 — Define and validate CSV files
+
+- [ ] R-006, R-018, R-055 through R-058 — Resolve the [open file conventions](specs/hosted-scenarios.md) first. Test the four-row sample, empty scenarios, multiple groups, quoted notes, extra-only values, unmatched BBLs, malformed files and spreadsheet round trips.
+
+### Chunk 3.4 — Store current scenarios and recovery copies
+
+- [ ] R-024, R-051, R-053, R-054, R-056 through R-059 — Test Worker and R2 listing, creation, reading and whole-file writes. Verify latest reads, preservation of unknown columns and unmatched rows, rejection of invalid and oversized writes, rate limits and isolation of backups. Measure representative writes against the free tier.
+- [ ] R-059 — Verify recovery after successive uploads and saves, including rapid replacements. Check the 30-day expiry policy and document owner restoration.
+
+### Chunk 3.5 — Manage scenarios in the browser
+
+- [ ] R-004 through R-008, R-021, R-053 through R-057 — Create, list, switch, download, edit externally and upload from the menu. Test an empty list, a renamed copy, cancelled and confirmed replacement, invalid data and unmatched counts. Verify private view reset on switch and that other open copies stay unchanged.
+
+### Chunk 3.6 — Rehearse hosted file exchange
+
+- [ ] R-028, R-051 through R-057, R-059 — Have one planner upload and another open and download the same scenario on a separate computer. Check BBLs and annotations. Redeploy the app and refreshed parcels, remove and restore a BBL, and verify retained files, rejoined annotations and owner recovery.
+- [ ] R-042, R-058, OQ-5 — Repeat hosted benchmarks on the workshop network and check that 20 planners can load the app and exchange files under the selected limits. Record results and remaining issues.
 
 ## Milestone 4 — Collaborative scenarios
 
-Create and switch scenarios, incorporate manually prepared annotation CSVs and implement local editing, named groups, group filtering and manual persistence. Test a matching CSV row against its parcel details (R-003, R-004, R-006). Run the following examples in two independent browser sessions using the [agreed save model](decisions.md).
+Build on Milestone 3 file exchange. Implement local editing, named groups, group filtering, the unsaved indicator and manual Save and Reload. Test a matching CSV row against its parcel details and verify an in-app save preserves extra columns and unmatched rows (R-003, R-006, R-017, R-056, R-057). Run the following examples in two independent browser sessions using the [agreed save model](decisions.md).
 
 ### Example meeting
 
@@ -221,7 +250,7 @@ In a separate test, Alice and Bob load the same empty scenario. Alice saves a gr
 
 ## After the MVP
 
-**Milestone 6** covers export and improvements based on workshop feedback. **Milestone 7** holds uncommitted requests, including login.
+**Milestone 6** covers other exports and improvements based on workshop feedback. **Milestone 7** holds uncommitted requests, including login.
 
 ## Discovery progress
 

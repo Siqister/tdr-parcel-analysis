@@ -24,9 +24,13 @@ Use the [analytics precedent](precedent-1.webp) for its white surfaces, restrain
 
 ### Scenario preview and dropdowns (R-030, R-034)
 
-Open one dropdown at a time. Close on a second click, clicking outside, or Escape. Escape returns focus to the trigger. Sync and Create new scenario are disabled. Opening menus never changes the parcels, map extent or scenario.
+Open one dropdown at a time. Close on a second click, clicking outside, or Escape. Escape returns focus to the trigger. In the local preview, Sync and Create new scenario are disabled. Opening menus never changes the parcels, map extent or scenario.
 
 List one row per local `scenario_<number>.csv` filename, in numeric order. Only the number enters the page. No annotations load. Create new scenario stays visible even with an empty list. Sync reserves space for the manual workflow in [D-004](../decisions.md). Save replaces shared annotations and Reload discards local edits (R-024, R-025). The preview makes no storage or synchronization decision.
+
+### Hosted scenario menu (R-004, R-005, R-021, R-053 through R-055, R-057)
+
+In Milestone 3, replace the numbered preview with the [current scenario files](hosted-scenarios.md). Identify the active scenario. Let planners switch or download by name and keep Create new scenario and Upload CSV available even when the list is empty. Name the target in the replacement confirmation. Report invalid files and unmatched parcel counts. Milestone 4 adds Save, Reload and the unsaved indicator (R-024 through R-026).
 
 ## Parcel selection and inspection (R-016, R-017, R-032, R-038 through R-041)
 

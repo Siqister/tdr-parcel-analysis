@@ -127,3 +127,17 @@ The [Part B table](specs/zoning-tree.md#part-b-configuration-r-043-r-044-r-046) 
 The project owner approved deferring subgroups and short subheading annotations until a district needs them. This supersedes the subheading portion of D-017. None of the 68 current codes requires a subdivision within a row. Keep the existing residual labels, branches and sourced summaries. Revisit the schema and rendering together when a specific distinction warrants a subgroup.
 
 Planners can read and copy tree text while keeping the selected parcels in the sidebar. Empty space still clears the selection. When Jump to is closed, keyboard focus alone does not suppress Escape. Open menus and active drawings retain their existing Escape behavior.
+
+## D-026 — Host on Cloudflare and keep parcel updates separate (OQ-1)
+
+Use Cloudflare Workers with Static Assets for the prepared app and parcel data, and a Worker with R2 for shared files (R-002, R-028, R-051, R-052). This keeps the existing local preparation workflow and avoids operating a server. Target the free tier and measure it with representative files. Keep the source GeoPackage local. Deployments must leave scenario storage intact. D-006 continues to apply to local development.
+
+## D-027 — Use one CSV per scenario (OQ-2)
+
+A planner can edit a downloaded file in Excel or Google Sheets and upload it using the same name to replace it or a new name to create a separate scenario. This keeps external editing independent of any spreadsheet service and fits D-004. Bring CSV exchange and scenario switching into Milestone 3. Keep in-app editing and manual Save and Reload in Milestone 4 (R-004 through R-007, R-024 through R-026, R-053 through R-055).
+
+Preserve additional columns without exposing controls for them. Keep unmatched rows through ordinary saves to prevent a temporary change in parcel coverage from losing work (R-052, R-056, R-057). An explicit replacement still replaces the whole file. See the [file rules](specs/hosted-scenarios.md).
+
+## D-028 — Allow public collaboration with private recovery (OQ-1)
+
+The owner accepts public read and write access for the current data and notes. Anyone who receives a forwarded URL has the same planner permissions. Revisit this decision before introducing sensitive data. Reduce accidental discovery and abuse, confirm upload replacements and keep 30 days of owner-only recovery copies. These copies support recovery from overwrites without adding user accounts or a planner-facing history (R-020, R-051, R-054, R-058, R-059).

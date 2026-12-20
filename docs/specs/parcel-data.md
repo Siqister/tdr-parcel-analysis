@@ -7,7 +7,7 @@ This specification supports [R-003, R-006, R-014 through R-017 and R-027](../req
 | Input | Contents | Use |
 | --- | --- | --- |
 | Augmented MapPLUTO geodatabase or GeoPackage | Parcel geometry, BBL and base attributes for the study area | Prepare a browser-readable dataset for the map, tree and clusters. |
-| Scenario CSV | BBL and manually prepared annotations | Check parcel references locally. Incorporate annotations into scenarios in Milestone 4. |
+| Scenario CSV | BBL and manually prepared annotations | Check parcel references locally. Upload and download [hosted scenarios](hosted-scenarios.md) in Milestone 3. |
 
 Both inputs live in the project folder during local development. The map must work without a scenario CSV. Loading a different scenario leaves the base dataset intact.
 
@@ -49,7 +49,7 @@ The [configuration](../../src/config.json) selects 42 attributes for details. Te
 | Landmark, HistDist | Landmark and historic district | string | 16118, 11271 | Color, filter by presence |
 | EDesigNum | E-designation | string | 15704 | — |
 
-The source BBL is REAL. Reject fractional, missing, malformed or duplicate base IDs. Store ten ASCII digits as text. The sample CSV has a BBL and two independent membership flags, group_1 and group_2. A y in both means membership in both, and blank means absent. There is no note column. The check reports unmatched IDs separately and writes no annotations. OQ-2 remains open for notes, import and storage.
+The source BBL is REAL. Reject fractional, missing, malformed or duplicate base IDs. Store ten ASCII digits as text. The sample CSV has a BBL and two independent membership flags, group_1 and group_2. A y in both means membership in both, and blank means absent. There is no note column. The local sample check reports unmatched IDs separately and writes no annotations. The [hosted CSV rules](hosted-scenarios.md) cover notes, extra columns and retention of unmatched rows across saves (R-052 through R-057).
 
 ## Inspection (R-017, R-032, R-033)
 
