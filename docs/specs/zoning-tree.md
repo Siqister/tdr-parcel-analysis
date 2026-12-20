@@ -4,7 +4,7 @@
 
 A planner follows a path from the base district to one parcel to see how overlapping rules change floor area ratio (FAR), permitted uses and building form. The tree explains regulations. It does not calculate a site's development rights, unused floor area or eligibility for a particular project.
 
-Part A defines behavior and gives a worked R8 example. Part B extends the [R8 pilot](r8-pilot.md) to [residential](residential-zoning.md) and [commercial](commercial-zoning.md) districts. Use its eight rows for implementation checks. Counts below describe the [current extract](parcel-data.md). Recompute them when the data changes.
+Part A defines behavior and gives a worked R8 example. Part B extends the [R8 pilot](r8-pilot.md) to [residential](residential-zoning.md), [commercial](commercial-zoning.md), [manufacturing, paired districts and PARK](manufacturing-parks.md). Use the eight R8 rows for implementation checks. Counts below describe the [current extract](parcel-data.md). Recompute them when the data changes.
 
 ## Read a path (R-012, R-043, R-044)
 
@@ -81,7 +81,7 @@ Use the separate, human-readable [zoning tree configuration](../../src/zoning-tr
 | Own rows | Residual label where helpful, optional ordered subgroups with conditions, labels and short annotations |
 | Evidence | For each rule, retain the source section and applicability limits for review even if a link is omitted in the UI |
 
-Use [prepared fields](parcel-data.md) and verify coverage against the extract. Keep unreviewed districts accessible by primary code while content grows. Follow the [Part B tracker](../roadmap.md#part-b-tracker) for research and handoff.
+Use [prepared fields](parcel-data.md) and verify coverage against the extract. If future extracts introduce new codes, keep them accessible by primary code pending review. Follow the [Part B tracker](../roadmap.md#part-b-tracker) for research and handoff.
 
 ## Acceptance checks for development
 

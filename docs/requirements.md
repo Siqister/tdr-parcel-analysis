@@ -2,7 +2,7 @@
 
 **MVP scope.** [Milestones 1–5](roadmap.md) include the interactive map, zoning tree, cluster view, hosting and shared scenarios. Exports, additional refinements and login are outside the current MVP. The letters A–G refer to the original brief.
 
-**Delivery status.** Milestone 1 covers local map exploration. The scenario menu previews available files. The zoning tree covers [residential](specs/residential-zoning.md) and [commercial](specs/commercial-zoning.md) districts. Manufacturing, paired districts, PARK, clustering, hosting and shared annotations remain open.
+**Delivery status.** Milestone 1 covers local map exploration. The scenario menu previews available files. The zoning tree covers [residential](specs/residential-zoning.md), [commercial](specs/commercial-zoning.md), [manufacturing, paired districts and PARK](specs/manufacturing-parks.md). Clustering, hosting and shared annotations remain open.
 
 ## Users and constraints
 
@@ -80,6 +80,6 @@ An optional warning may alert a planner before overwriting a newer saved copy if
 
 - OQ-1 — Where should the team host the app, base parcels and shared scenarios? Who outside the team, if anyone, should have read or write access?
 - OQ-2 — How should the team import annotation CSVs and store whole scenarios for manual Save and Reload? Should CSV or Google Sheets support ongoing external edits?
-- OQ-3 — Which zoning rules define the tree, and where does a parcel that fits multiple branches appear? [Part A](specs/zoning-tree.md) settles organization and placement (R-043 through R-047). District-specific rules remain open in the [Part B tracker](roadmap.md#part-b-tracker).
+- OQ-3 — Which zoning rules define the tree, and where does a parcel that fits multiple branches appear? [Part A](specs/zoning-tree.md) settles organization and placement (R-043 through R-047). Resolved for all 68 current primary codes in [Part B](roadmap.md#part-b-tracker).
 - OQ-4 — What makes parcels similar? Which attributes matter, and should filtering recompute clusters?
 - OQ-5 — Which rendering tools meet the interaction needs at the estimated parcel count? The local map uses MapLibre GL JS ([D-016](decisions.md)). Verify workshop hardware before deployment. Evaluate the tree and clusters separately in Milestones 2 and 5.

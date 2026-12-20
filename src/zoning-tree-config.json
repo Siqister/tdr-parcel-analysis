@@ -2124,5 +2124,273 @@
       "§31-18": "https://zr.planning.nyc.gov/article-iii/chapter-1/31-18",
       "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122"
     }
+  },
+  "M1-4": {
+    "title": "Light manufacturing",
+    "summary": "Commercial and manufacturing uses generally have a maximum FAR of 2.0.",
+    "sources": {
+      "§43-12": "https://zr.planning.nyc.gov/article-iv/chapter-3/43-12"
+    }
+  },
+  "M1-5": {
+    "title": "Light manufacturing",
+    "summary": "Commercial and manufacturing uses generally have a maximum FAR of 5.0.",
+    "sources": {
+      "§43-12": "https://zr.planning.nyc.gov/article-iv/chapter-3/43-12"
+    },
+    "row": "No special district recorded",
+    "branches": [
+      {
+        "title": "West Chelsea",
+        "special": "WCh",
+        "summary": "The M1-5 height table generally sets a 50–95 foot base and a 135-foot building height limit, subject to subarea rules.",
+        "sources": {
+          "§98-423": "https://zr.planning.nyc.gov/article-ix/chapter-8/98-423"
+        }
+      },
+      {
+        "title": "Clinton",
+        "special": "CL",
+        "summary": "Area C generally retains underlying rules, while the Perimeter Area limits floor area increases to the 42nd Street and Eighth Avenue provisions.",
+        "sources": {
+          "§96-30": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-30",
+          "§96-20": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-20"
+        }
+      },
+      {
+        "title": "Hudson Yards",
+        "special": "HY",
+        "summary": "Within Phase 2 Hudson Boulevard and Park, development is prohibited but eligible sites can transfer floor area to designated receiving sites.",
+        "sources": {
+          "§93-32": "https://zr.planning.nyc.gov/article-ix/chapter-3/93-32"
+        }
+      }
+    ]
+  },
+  "M1-6": {
+    "title": "Light manufacturing",
+    "summary": "Commercial and manufacturing uses generally have a maximum FAR of 10.0.",
+    "sources": {
+      "§43-12": "https://zr.planning.nyc.gov/article-iv/chapter-3/43-12"
+    },
+    "row": "No special district recorded",
+    "branches": [
+      {
+        "title": "Clinton",
+        "special": "CL",
+        "summary": "Area C generally retains underlying rules, while the Perimeter Area limits floor area increases to the 42nd Street and Eighth Avenue provisions.",
+        "sources": {
+          "§96-30": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-30",
+          "§96-20": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-20"
+        }
+      }
+    ]
+  },
+  "M1-6/R10": {
+    "title": "Mixed manufacturing and residential",
+    "summary": "General FAR limits are 10.0 for manufacturing or commercial uses and 10.0 for standard residences (12.0 for qualifying affordable or senior housing), with mixed uses capped at the highest applicable limit.",
+    "sources": {
+      "§43-12": "https://zr.planning.nyc.gov/article-iv/chapter-3/43-12",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§123-623": "https://zr.planning.nyc.gov/article-xii/chapter-3/123-623"
+    },
+    "branches": [
+      {
+        "title": "East Harlem Corridors",
+        "special": "EHC",
+        "summary": "Map 2 modifies residential and combined FAR where indicated, and the Park Avenue Subdistrict generally requires 1.5 non-residential FAR for projects with housing, subject to a small-lot exception.",
+        "sources": {
+          "§138-042": "https://zr.planning.nyc.gov/article-xiii/chapter-8/138-042",
+          "§138-211": "https://zr.planning.nyc.gov/article-xiii/chapter-8/138-211",
+          "§138-212": "https://zr.planning.nyc.gov/article-xiii/chapter-8/138-212"
+        }
+      }
+    ]
+  },
+  "M1-8A/R11": {
+    "title": "Mixed manufacturing and residential",
+    "summary": "General FAR limits are 12.0 for manufacturing or commercial uses and 12.0 for standard residences (15.0 for qualifying affordable or senior housing), with mixed uses capped at the highest applicable limit.",
+    "sources": {
+      "§43-132": "https://zr.planning.nyc.gov/article-iv/chapter-3/43-132",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§123-623": "https://zr.planning.nyc.gov/article-xii/chapter-3/123-623"
+    },
+    "branches": [
+      {
+        "title": "Midtown South Mixed Use",
+        "special": "MSX",
+        "summary": "In the Midtown South portion, ground-floor street walls generally must stand within eight feet of the street line.",
+        "sources": {
+          "§121-30": "https://zr.planning.nyc.gov/article-xii/chapter-1/121-30",
+          "§121-331": "https://zr.planning.nyc.gov/article-xii/chapter-1/121-331"
+        }
+      }
+    ]
+  },
+  "M1-8A/R12": {
+    "title": "Mixed manufacturing and residential",
+    "summary": "General FAR limits are 12.0 for manufacturing or commercial uses and 15.0 for standard residences (18.0 for qualifying affordable or senior housing), with mixed uses capped at the highest applicable limit.",
+    "sources": {
+      "§43-132": "https://zr.planning.nyc.gov/article-iv/chapter-3/43-132",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§123-623": "https://zr.planning.nyc.gov/article-xii/chapter-3/123-623"
+    },
+    "branches": [
+      {
+        "title": "Midtown South Mixed Use",
+        "special": "MSX",
+        "summary": "In the Midtown South portion, ground-floor street walls generally must stand within eight feet of the street line.",
+        "sources": {
+          "§121-30": "https://zr.planning.nyc.gov/article-xii/chapter-1/121-30",
+          "§121-331": "https://zr.planning.nyc.gov/article-xii/chapter-1/121-331"
+        }
+      }
+    ]
+  },
+  "M1-9A": {
+    "title": "Light manufacturing",
+    "summary": "All permitted uses generally have a maximum FAR of 15.0.",
+    "sources": {
+      "§43-132": "https://zr.planning.nyc.gov/article-iv/chapter-3/43-132"
+    },
+    "branches": [
+      {
+        "title": "Midtown South Mixed Use",
+        "special": "MSX",
+        "summary": "Ground-floor street walls generally must sit within eight feet of the street line along the full frontage.",
+        "sources": {
+          "§121-331": "https://zr.planning.nyc.gov/article-xii/chapter-1/121-331"
+        }
+      }
+    ]
+  },
+  "M1-9A/R12": {
+    "title": "Mixed manufacturing and residential",
+    "summary": "General FAR limits are 15.0 for manufacturing or commercial uses and 15.0 for standard residences (18.0 for qualifying affordable or senior housing), with mixed uses capped at the highest applicable limit.",
+    "sources": {
+      "§43-132": "https://zr.planning.nyc.gov/article-iv/chapter-3/43-132",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§123-623": "https://zr.planning.nyc.gov/article-xii/chapter-3/123-623"
+    },
+    "branches": [
+      {
+        "title": "Midtown South Mixed Use",
+        "special": "MSX",
+        "summary": "In the Midtown South portion, ground-floor street walls generally must stand within eight feet of the street line.",
+        "sources": {
+          "§121-30": "https://zr.planning.nyc.gov/article-xii/chapter-1/121-30",
+          "§121-331": "https://zr.planning.nyc.gov/article-xii/chapter-1/121-331"
+        },
+        "row": "Midtown South Mixed Use only",
+        "branches": [
+          {
+            "title": "Midtown",
+            "special": "MiD",
+            "summary": "On the Midtown portion of the lot, alternative daylight controls generally replace underlying height and setback rules, subject to the Preservation Subdistrict exception.",
+            "sources": {
+              "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25"
+            }
+          },
+          {
+            "title": "Hudson Yards",
+            "special": "HY",
+            "summary": "On C6-4M portions in Subdistrict H, buildings existing on January 19, 2005 may accommodate additional specified storage and production uses.",
+            "sources": {
+              "§93-134": "https://zr.planning.nyc.gov/article-ix/chapter-3/93-134"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "M2-3": {
+    "title": "Medium manufacturing",
+    "summary": "Commercial and manufacturing uses generally have a maximum FAR of 2.0.",
+    "sources": {
+      "§43-12": "https://zr.planning.nyc.gov/article-iv/chapter-3/43-12"
+    },
+    "row": "No special district recorded",
+    "branches": [
+      {
+        "title": "Clinton + Hudson River Park",
+        "special": [
+          "CL",
+          "HRP"
+        ],
+        "summary": "In Clinton, C4-7 portions of park receiving areas B-R3 and B-R4 generally follow M2-3 and M2-4 use and bulk rules respectively unless a transfer permit applies.",
+        "sources": {
+          "§96-30": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-30",
+          "§89-11": "https://zr.planning.nyc.gov/article-viii/chapter-9/89-11"
+        }
+      },
+      {
+        "title": "Hudson River Park",
+        "special": "HRP",
+        "summary": "A special permit can transfer floor area from eligible park sites and modify bulk on mapped receiving sites.",
+        "sources": {
+          "§89-21": "https://zr.planning.nyc.gov/article-viii/chapter-9/89-21"
+        }
+      },
+      {
+        "title": "Clinton",
+        "special": "CL",
+        "summary": "Area C generally retains underlying rules, while the Perimeter Area limits floor area increases to the 42nd Street and Eighth Avenue provisions.",
+        "sources": {
+          "§96-30": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-30",
+          "§96-20": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-20"
+        }
+      }
+    ]
+  },
+  "M2-4": {
+    "title": "Medium manufacturing",
+    "summary": "Commercial and manufacturing uses generally have a maximum FAR of 5.0.",
+    "sources": {
+      "§43-12": "https://zr.planning.nyc.gov/article-iv/chapter-3/43-12"
+    },
+    "branches": [
+      {
+        "title": "Clinton",
+        "special": "CL",
+        "summary": "Western Subarea C2 caps buildings at 135 feet and generally requires a 50–95 foot street wall before setback.",
+        "sources": {
+          "§96-332": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-332"
+        }
+      },
+      {
+        "title": "West Chelsea",
+        "special": "WCh",
+        "summary": "West Chelsea modifies underlying height and setback rules and adds controls for lots adjoining the High Line.",
+        "sources": {
+          "§98-42": "https://zr.planning.nyc.gov/article-ix/chapter-8/98-42"
+        }
+      }
+    ]
+  },
+  "M3-2": {
+    "title": "Heavy manufacturing",
+    "summary": "Commercial and manufacturing uses generally have a maximum FAR of 2.0.",
+    "sources": {
+      "§43-12": "https://zr.planning.nyc.gov/article-iv/chapter-3/43-12"
+    },
+    "branches": [
+      {
+        "title": "Clinton",
+        "special": "CL",
+        "summary": "Area C generally retains underlying rules, while the Perimeter Area limits floor area increases to the 42nd Street and Eighth Avenue provisions.",
+        "sources": {
+          "§96-30": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-30",
+          "§96-20": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-20"
+        }
+      }
+    ]
+  },
+  "PARK": {
+    "title": "Park or public space",
+    "summary": "Mapped district rules generally do not apply to public parks, but the PARK code alone cannot establish legal park status or permissions on a split lot.",
+    "sources": {
+      "§11-13": "https://zr.planning.nyc.gov/article-i/chapter-1/11-13",
+      "§12-10": "https://zr.planning.nyc.gov/article-i/chapter-2/12-10"
+    }
   }
 }

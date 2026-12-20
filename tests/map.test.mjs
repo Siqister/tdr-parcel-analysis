@@ -569,3 +569,21 @@ test("commercial district rows and nested paths remain accessible in the full tr
   }
   assert.ok(await tree.evaluate(el => el.scrollWidth === el.clientWidth))
 })
+
+test("paired districts stay distinct from manufacturing and split PARK lots remain selectable", async t => {
+  const page = await openPage(t)
+  await page.setViewportSize({ width: 1024, height: 700 })
+  await page.goto(url)
+  await page.click("#tree-view")
+  const tree = page.locator("#tree")
+  await tree.waitFor()
+  assert.equal(await tree.locator('[data-district="M1-9A"] [data-bbl]').count(), 37)
+  assert.equal(await tree.locator('[data-district="M1-9A/R12"] [data-bbl]').count(), 294)
+  assert.equal(await tree.locator('[data-district="PARK"] .split').count(), 10)
+  for (const [code, bbl] of [["M1-9A/R12","1010127501"], ["M2-3","1011030023"], ["PARK","1018970019"]]) {
+    await page.selectOption("#district", code)
+    await tree.locator('[data-district="' + code + '"] [data-bbl="' + bbl + '"]').click()
+    assert.equal(await page.locator("#bbl").innerText(), bbl)
+  }
+  assert.ok(await tree.evaluate(el => el.scrollWidth === el.clientWidth))
+})

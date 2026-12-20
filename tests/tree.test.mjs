@@ -90,3 +90,31 @@ test("commercial coverage reconciles every source designation and parcel", () =>
   assert.equal(limited, 38)
   assert.equal(splitOverlays, 21)
 })
+
+test("Part B covers every primary code with sourced paths and one placement per BBL", () => {
+  const { features } = JSON.parse(readFileSync("data/prepared/parcels.geojson"))
+  const roots = districts(rules, features)
+  assert.equal(roots.length, 68)
+  assert.deepEqual(new Set(roots.map(root => root.code)), new Set(Object.keys(rules)))
+  const seen = new Set()
+  function visit({ rule, children, own, lots }, code, path = []) {
+    assert.ok(rule.title && rule.summary && Object.keys(rule.sources).length, code)
+    assert.equal(children.length, rule.branches?.length ?? 0, code)
+    assert.equal(lots.length, own.length + children.reduce((sum, child) => sum + child.lots.length, 0))
+    const steps = [...path, rule]
+    for (const p of own) {
+      assert.equal(p.ZoneDist1, code)
+      assert.ok(!seen.has(p.BBL), p.BBL)
+      seen.add(p.BBL)
+      if (code.startsWith("M")) {
+        const special = [p.SPDist1, p.SPDist2, p.SPDist3].filter(Boolean)
+        assert.deepEqual(new Set(steps.flatMap(step => step.special ?? [])), new Set(special), p.BBL)
+        assert.ok(!steps.some(step => step.overlay))
+      }
+    }
+    for (const child of children) visit(child, code, steps)
+  }
+  for (const root of roots) visit(root, root.code)
+  assert.equal(seen.size, 16588)
+  assert.equal(seen.size, features.length)
+})

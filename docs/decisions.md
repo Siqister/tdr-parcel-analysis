@@ -107,3 +107,7 @@ Several [residential parcels](specs/residential-zoning.md) have the same two des
 ## D-021 — Keep secondary residential overlays off commercial paths (OQ-3)
 
 All 21 overlay records in the [commercial batches](specs/commercial-zoning.md) occur on split lots with a secondary residential district. Adding a commercial overlay branch under a commercial root could imply new permissions on the commercial portion. Keep those overlays in parcel details, preserve the split marker and match filters across districts. Residential equivalents explain bulk without changing the primary placement (R-036, R-043–R-046).
+
+## D-022 — Preserve paired codes and keep PARK in a single row (OQ-3)
+
+A paired M/R designation carries related use and bulk limits. Splitting it into two roots would double-count parcels and obscure the combined limit. Keep the entire primary code and show special districts beneath it. PARK groups several kinds of public space. Keep secondary designations visible in details and filters without implying they govern parkland. See the [examples and sources](specs/manufacturing-parks.md) (R-036, R-043–R-046).

@@ -1,20 +1,20 @@
 # Roadmap
 
-**Milestone 2 · Chunk 2.1.** [Part A](specs/zoning-tree.md) defines tree behavior. [Part B](#part-b-tracker) covers all residential and commercial primary districts (OQ-3, OQ-5). The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 2 · Chunk 2.1 complete.** [Part A](specs/zoning-tree.md) defines tree behavior. [Part B](#part-b-tracker) covers all 68 primary codes (OQ-3). Next is Chunk 2.2, full-tree performance and layout checks (OQ-5). The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
 | Milestone | Outcome | Open questions |
 | --- | --- | --- |
 | 1. Local parcel exploration | Inspect, color, filter and select parcels on a desktop map. | OQ-5 verified locally, workshop check pending |
-| 2. Zoning tree | Explore the same parcels by zoning while retaining analytical state. | OQ-3 and OQ-5 for the tree |
+| 2. Zoning tree | Explore the same parcels by zoning while retaining analytical state. | OQ-5 for the tree |
 | 3. Hosting and storage | Open the app remotely and verify a shared scenario can be written and read. | OQ-1, OQ-2 |
 | 4. Collaborative scenarios | Shortlist parcels together with named groups, notes and manual Save and Reload. | |
 | 5. Clusters and workshop rehearsal | Explore similarity and verify the complete workflow across three views. | OQ-4 and OQ-5 for clusters |
 | 6. Data interchange and refinement | Consider exports and workflow improvements after the MVP. | |
 | 7. Future scope | Keep login and future requests uncommitted. | |
 
-**Schedule risk.** District research and similarity criteria remain open. Manufacturing and paired districts and PARK remain to be classified. Before Milestone 5, identify a few parcels planners expect to be similar or different. Use those examples to test the rules before building each full view. If the tree stalls, Milestones 3 and 4 can follow the map. Reordering work keeps all three views in scope. Reserve time before the workshop to rehearse on separate computers.
+**Schedule risk.** Full-tree performance and similarity criteria remain open. Before Milestone 5, identify a few parcels planners expect to be similar or different. Use those examples to test the rules before building each full view. If the tree stalls, Milestones 3 and 4 can follow the map. Reordering work keeps all three views in scope. Reserve time before the workshop to rehearse on separate computers.
 
 ## Milestone 1 — Local parcel exploration
 
@@ -116,7 +116,7 @@ Before optimization, median times were 477 ms for Commercial, 617 ms for recolor
 
 ## Milestone 2 — Zoning tree
 
-**Chunk 2.1 · OQ-3** — Branch `codex/2-1-zoning-tree`. [Part A](specs/zoning-tree.md) defines the behavior. [D-017](decisions.md) records why. Part B remains open.
+**Chunk 2.1 · OQ-3** — Branch `codex/2-1-zoning-tree`. [Part A](specs/zoning-tree.md) defines the behavior. [D-017](decisions.md) records why. Part B is complete for the current extract.
 
 - [x] Specify district paths, residual rows, nesting and the fully expanded initial tree (R-043, R-044). The R8 example places 1010410002 only in the nested overlay row. Verified the four populations in the prepared extract as 698 + 103 + 579 + 348 = 1,728.
 - [x] Specify unique placement, split marking, stable counts and cross-view behavior (R-045–R-047). Verified 1,762 split flags, including 82 without a second base district. R8 matches 1,832 BBLs, including 1010770001 under R8A. The pilot below tests these rules in Chrome.
@@ -128,9 +128,11 @@ Before optimization, median times were 477 ms for Commercial, 617 ms for recolor
 - [x] Residential batch (R-043–R-048, [D-020](decisions.md)). Verified 91 sourced nodes and 10,793 unique residential BBLs with no ambiguous paths. All 41 tests passed (7 Python, 18 JavaScript unit and 16 Chrome). Preparation matched four sample CSV rows. See [per-district counts and examples](specs/residential-zoning.md).
 - [x] Commercial batches (R-043–R-049, [D-021](decisions.md)). Verified 107 sourced nodes and 4,915 unique commercial BBLs. All 43 tests passed (7 Python, 19 JavaScript unit and 17 Chrome). Preparation matched all four CSV records. Checked the C5-1 layout at 1024 × 700 and 1440 × 1024 without horizontal overflow. See [counts, examples and limitations](specs/commercial-zoning.md).
 
+- [x] Manufacturing, paired districts and PARK (R-043–R-049, [D-022](decisions.md)). Verified 29 sourced nodes for 880 BBLs and one unambiguous placement per BBL across all 227 nodes. Chrome checked paired, combined and split PARK selections at 1024 × 700 without horizontal overflow. Preparation matched all four sample records. All 45 tests passed (7 Python, 20 JavaScript unit and 18 Chrome).
+
 ### Part B tracker
 
-**56 of 68 primary codes configured.** [Residential](specs/residential-zoning.md) and [commercial](specs/commercial-zoning.md) rules cover 15,708 of 16,588 parcels in [the JSON](../src/zoning-tree-config.json). The remaining 880 parcels appear under 12 primary district headings. Batches organize research only.
+**68 of 68 primary codes configured.** The [configuration](../src/zoning-tree-config.json) covers all 16,588 parcels exactly once.
 
 | Batch | Primary codes | Progress |
 | --- | --- | --- |
@@ -139,16 +141,14 @@ Before optimization, median times were 477 ms for Commercial, 617 ms for recolor
 | C1 and C2 | C1-7, C1-7A, C1-8, C1-8A, C1-8X, C1-9, C1-9A, C2-6, C2-7, C2-7A, C2-8, C2-8A | [Configured and verified](specs/commercial-zoning.md) · 1,516 BBLs |
 | C4 and C5 | C4-2F, C4-5, C4-5A, C4-5X, C4-6, C4-6A, C4-7, C5-1, C5-1A, C5-2, C5-2.5, C5-3, C5-P | [Configured and verified](specs/commercial-zoning.md) · 1,801 BBLs |
 | C6 and C8 | C6-2, C6-2A, C6-3, C6-3A, C6-3X, C6-4, C6-4.5, C6-4A, C6-4M, C6-4X, C6-5, C6-5.5, C6-6, C6-6.5, C6-7, C6-7T, C8-4 | [Configured and verified](specs/commercial-zoning.md) · 1,598 BBLs |
-| Manufacturing and paired | M1-4, M1-5, M1-6, M1-6/R10, M1-8A/R11, M1-8A/R12, M1-9A, M1-9A/R12, M2-3, M2-4, M3-2 | Pending |
-| Other | PARK | Pending |
+| Manufacturing and paired | M1-4, M1-5, M1-6, M1-6/R10, M1-8A/R11, M1-8A/R12, M1-9A, M1-9A/R12, M2-3, M2-4, M3-2 | [Configured and verified](specs/manufacturing-parks.md) · 235 manufacturing and 594 paired BBLs |
+| Other | PARK | [Configured and verified](specs/manufacturing-parks.md) · 51 BBLs |
 
-**Resume here.** Inventory the 11 manufacturing and paired primary codes next. Preserve paired codes as single roots. Review PARK separately. Revisit MIH when wide-street data arrives. Clinton subareas and designated frontages remain conditional.
+**On data refresh.** Check new codes, example paths, source sections and exclusive counts before updating the tracker. Revisit MIH when wide-street data arrives. Clinton subareas and designated frontages remain conditional.
 
-**At each handoff**, update the reviewed count and list exact codes drafted, reviewed or blocked in the progress column. Replace “Resume here” with the next code, unresolved questions and missing data. For each reviewed code record the source sections, example BBLs and validation results. Check coverage, ambiguous paths, unique placement and counts against the current extract before marking reviewed.
+### Remaining Milestone 2 work
 
-### Implementation after the R8 pilot
-
-1. **2.2** Refine the pilot based on review, benchmark responsiveness at full size (OQ-5) and resume district batches once the approach is usable.
+1. **2.2** Benchmark responsiveness with all 68 configured roots (OQ-5). Check wrapping, parcel size extremes and layout at both desktop sizes.
 2. **2.3–2.4** Validate the shared pilot interactions across additional district configurations and complete any remaining sidebar and state integration ([D-005](decisions.md)) (R-014 through R-016, R-041).
 3. **2.5** Extend pilot polygon tests to boundary, cancellation and Shift cases (R-041). Switch from map to tree and back. Check the same thematic attribute, matching BBLs and selected BBLs, including a secondary R8 match placed under R8A (R-012, R-014 through R-017).
 
