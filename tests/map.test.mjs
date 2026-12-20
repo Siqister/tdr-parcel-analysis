@@ -587,3 +587,48 @@ test("paired districts stay distinct from manufacturing and split PARK lots rema
   }
   assert.ok(await tree.evaluate(el => el.scrollWidth === el.clientWidth))
 })
+
+test("full tree wraps in BBL order and keeps unknown and extreme areas selectable", async t => {
+  const page = await openPage(t)
+  await page.goto(url)
+  await page.click("#tree-view")
+  const tree = page.locator("#tree")
+  await tree.waitFor()
+  for (const viewport of [{width:1440, height:1024}, {width:1024, height:700}]) {
+    await page.setViewportSize(viewport)
+    const result = await tree.evaluate(panel => {
+      const missing = []
+      let count = 0, wrapped = 0
+      for (const strip of panel.querySelectorAll(".lots")) {
+        const bounds = strip.getBoundingClientRect()
+        let last, previous = ""
+        for (const cell of strip.children) {
+          const id = cell.dataset.bbl
+          const box = cell.getBoundingClientRect()
+          if (id <= previous || box.height !== 10 || box.width < 6 || box.width > 66 ||
+              box.left < bounds.left || box.right > bounds.right || cell.getClientRects().length !== 1)
+            throw Error("Invalid order or rectangle for " + id)
+          if (last && box.top !== last.top) {
+            if (box.top < last.bottom || box.left !== bounds.left) throw Error("Invalid wrap at " + id)
+            if (strip.closest('[data-district="R8"]')) wrapped++
+          } else if (last && box.left < last.right) throw Error("Overlap at " + id)
+          if (cell.title.includes("Area unknown")) missing.push(id)
+          last = box
+          previous = id
+          count++
+        }
+      }
+      return { count, wrapped, missing, overflow:panel.scrollWidth - panel.clientWidth }
+    })
+    assert.equal(result.count, 16588)
+    assert.equal(result.overflow, 0)
+    assert.ok(result.wrapped > 0)
+    assert.equal(result.missing.length, 6)
+    for (const id of [...result.missing, "1011110001"]) {
+      const parcel = tree.locator('[data-bbl="' + id + '"]')
+      assert.equal((await parcel.boundingBox()).width, id === "1011110001" ? 66 : 6)
+      await parcel.click()
+      assert.equal(await page.locator("#bbl").innerText(), id)
+    }
+  }
+})

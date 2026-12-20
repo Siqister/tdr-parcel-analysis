@@ -1,20 +1,20 @@
 # Roadmap
 
-**Milestone 2 · Chunk 2.1 complete.** [Part A](specs/zoning-tree.md) defines tree behavior. [Part B](#part-b-tracker) covers all 68 primary codes (OQ-3). Next is Chunk 2.2, full-tree performance and layout checks (OQ-5). The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 2 · Chunk 2.2 complete.** [Part A](specs/zoning-tree.md) defines tree behavior. [Part B](#part-b-tracker) covers all 68 primary codes (OQ-3). The full tree passed local layout and responsiveness checks (OQ-5). Next is Chunk 2.3, cross-view interactions. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
 | Milestone | Outcome | Open questions |
 | --- | --- | --- |
 | 1. Local parcel exploration | Inspect, color, filter and select parcels on a desktop map. | OQ-5 verified locally, workshop check pending |
-| 2. Zoning tree | Explore the same parcels by zoning while retaining analytical state. | OQ-5 for the tree |
+| 2. Zoning tree | Explore the same parcels by zoning while retaining analytical state. | OQ-5 verified locally, workshop check pending |
 | 3. Hosting and storage | Open the app remotely and verify a shared scenario can be written and read. | OQ-1, OQ-2 |
 | 4. Collaborative scenarios | Shortlist parcels together with named groups, notes and manual Save and Reload. | |
 | 5. Clusters and workshop rehearsal | Explore similarity and verify the complete workflow across three views. | OQ-4 and OQ-5 for clusters |
 | 6. Data interchange and refinement | Consider exports and workflow improvements after the MVP. | |
 | 7. Future scope | Keep login and future requests uncommitted. | |
 
-**Schedule risk.** Full-tree performance and similarity criteria remain open. Before Milestone 5, identify a few parcels planners expect to be similar or different. Use those examples to test the rules before building each full view. If the tree stalls, Milestones 3 and 4 can follow the map. Reordering work keeps all three views in scope. Reserve time before the workshop to rehearse on separate computers.
+**Schedule risk.** Workshop performance and similarity criteria remain open. Before Milestone 5, identify a few parcels planners expect to be similar or different. Use those examples to test the rules before building each full view. If the tree stalls, Milestones 3 and 4 can follow the map. Reordering work keeps all three views in scope. Reserve time before the workshop to rehearse on separate computers.
 
 ## Milestone 1 — Local parcel exploration
 
@@ -146,15 +146,36 @@ Before optimization, median times were 477 ms for Commercial, 617 ms for recolor
 
 **On data refresh.** Check new codes, example paths, source sections and exclusive counts before updating the tracker. Revisit MIH when wide-street data arrives. Clinton subareas and designated frontages remain conditional.
 
+### Chunk 2.2 Full tree layout and responsiveness
+
+**Verified locally** on `codex/2-2-tree-performance`. Retain the existing renderer and width limits ([D-023](decisions.md)).
+
+- [x] R-043, R-045 — Verified 68 roots, 227 rows and 16,588 unique rectangles. Chrome checked ascending BBLs, bounds, wrapping and 10 px height at both sizes. At 1024 × 700 the 677 parcels in the first R8 row wrap to 39 lines, compared with 22 at 1440 × 1024. Inspected both layouts. No horizontal overflow or row displacement after filtering to Commercial.
+- [x] R-045 — Quadrupling area from 1,600 to 6,400 ft² doubles width from 8 to 16 px. Clicked all six missing areas at 6 px and Central Park at 66 px at both sizes. Preparation matched four sample records. All 46 tests passed (7 Python, 20 JavaScript unit and 19 Chrome).
+- [x] OQ-5 — Six local runs met the provisional map comparison targets for selection, filtering, coloring and polygon completion. Scroll updates exceeded 30 FPS in every run. Opening and discrete zoom are reported separately from map loading and continuous zoom.
+
+[Benchmark](../tests/tree-benchmark.mjs) in headless Chrome 159 with street requests blocked. Each column shows the median and range of three fresh contexts. Open starts from a loaded map and includes configuration fetch, layout and overview setup. Interaction times run from input dispatch through the next animation frame after a paint opportunity. Scroll FPS counts animation callbacks during a scripted 3,000 px scroll over one second. These measurements exclude network tiles and do not establish workshop performance.
+
+| Action | 1024 × 700 | 1440 × 1024 |
+| --- | ---: | ---: |
+| Open tree | 160 ms (159–166) | 162 ms (161–163) |
+| Select one parcel | 30 ms (29–30) | 33 ms (32–33) |
+| Filter Commercial | 82 ms (82–87) | 96 ms (95–97) |
+| Add Built FAR ≤ 4 | 43 ms (42–50) | 53 ms (53–54) |
+| Color by Built FAR | 46 ms (45–47) | 55 ms (55–56) |
+| Clear filters | 97 ms (94–101) | 105 ms (105–107) |
+| Zoom to 125% | 94 ms (92–95) | 110 ms (108–111) |
+| Finish visible R8 polygon | 38 ms (37–40), 677 selected | 56 ms (56–57), 1,651 selected |
+| Scroll | 59 FPS (59–59) | 53 FPS (51–54) |
+
 ### Remaining Milestone 2 work
 
-1. **2.2** Benchmark responsiveness with all 68 configured roots (OQ-5). Check wrapping, parcel size extremes and layout at both desktop sizes.
-2. **2.3–2.4** Validate the shared pilot interactions across additional district configurations and complete any remaining sidebar and state integration ([D-005](decisions.md)) (R-014 through R-016, R-041).
-3. **2.5** Extend pilot polygon tests to boundary, cancellation and Shift cases (R-041). Switch from map to tree and back. Check the same thematic attribute, matching BBLs and selected BBLs, including a secondary R8 match placed under R8A (R-012, R-014 through R-017).
+1. **2.3–2.4** Validate the shared pilot interactions across additional district configurations and complete any remaining sidebar and state integration ([D-005](decisions.md)) (R-014 through R-016, R-041).
+2. **2.5** Extend pilot polygon tests to boundary, cancellation and Shift cases (R-041). Switch from map to tree and back. Check the same thematic attribute, matching BBLs and selected BBLs, including a secondary R8 match placed under R8A (R-012, R-014 through R-017).
 
 ## Milestone 3 — Hosting and storage
 
-Choose hosting, access boundaries and storage for whole scenarios. Before deployment, repeat the [map benchmark](../README.md) on workshop computers with WebGL 2 and the workshop network (R-042, OQ-5). Deploy the available views. Verify that separate computers can open the same dataset and that one can read a sample scenario saved by the other without an in-app login. Defer the complete editing interface to Milestone 4 (R-002, R-020, R-028).
+Choose hosting, access boundaries and storage for whole scenarios. Before deployment, repeat the [map and tree benchmarks](../README.md#tests) on workshop computers with WebGL 2 and the workshop network (R-042, OQ-5). Deploy the available views. Verify that separate computers can open the same dataset and that one can read a sample scenario saved by the other without an in-app login. Defer the complete editing interface to Milestone 4 (R-002, R-020, R-028).
 
 ## Milestone 4 — Collaborative scenarios
 

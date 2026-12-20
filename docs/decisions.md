@@ -111,3 +111,7 @@ All 21 overlay records in the [commercial batches](specs/commercial-zoning.md) o
 ## D-022 — Preserve paired codes and keep PARK in a single row (OQ-3)
 
 A paired M/R designation carries related use and bulk limits. Splitting it into two roots would double-count parcels and obscure the combined limit. Keep the entire primary code and show special districts beneath it. PARK groups several kinds of public space. Keep secondary designations visible in details and filters without implying they govern parkland. See the [examples and sources](specs/manufacturing-parks.md) (R-036, R-043–R-046).
+
+## D-023 — Retain HTML parcel rectangles and the canvas overview (OQ-5)
+
+The [full-tree benchmark](roadmap.md#chunk-22-full-tree-layout-and-responsiveness) met the local interaction goals at both desktop sizes across 16,588 parcels. Keep the existing width limits and rendering approach. The six unknown areas remain selectable at 6 px and Central Park stays within a line at 66 px at default zoom. Keeping one element per parcel also preserves native hit testing and stable positions across filters (R-045–R-047, R-049). Repeat measurements on workshop hardware before deployment.

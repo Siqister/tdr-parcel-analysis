@@ -59,4 +59,6 @@ Run `python3 -m unittest discover -s tests -v` for the fixture checks. With Goog
 
 Run `node tests/benchmark.mjs` separately with the same server, Chrome and internet access for the street tiles. Close other intensive workloads first. It prints the renderer, latencies in milliseconds and pan/zoom FPS for three browser contexts. Compare each run with the [Chunk 1.7 targets and results](docs/roadmap.md). The script checks the workflow and reports timings without failing on timing variance.
 
+Run `node tests/tree-benchmark.mjs` separately for the [full-tree benchmark](docs/roadmap.md#chunk-22-full-tree-layout-and-responsiveness). It blocks external tiles and prints the viewport width, polygon selection count, interaction times in milliseconds and scroll FPS for three runs at each desktop size.
+
 See the [field inventory](docs/specs/geopackage-fields.md), [parcel data specification](docs/specs/parcel-data.md), [roadmap](docs/roadmap.md), [requirements](docs/requirements.md), [decisions](docs/decisions.md) and [working instructions](AGENTS.md).
