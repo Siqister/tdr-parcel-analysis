@@ -632,3 +632,46 @@ test("full tree wraps in BBL order and keeps unknown and extreme areas selectabl
     }
   }
 })
+
+async function districtFilter(page, key, code) {
+  const menu = page.locator('[data-key="' + key + '"]')
+  await menu.locator("summary").click()
+  await menu.getByRole("searchbox").fill(code)
+  await menu.getByRole("checkbox", { name: code, exact: true }).check()
+  await page.keyboard.press("Escape")
+}
+
+test("Clinton and R8 filters preserve every row and reconcile tree and map matches", async t => {
+  const page = await openPage(t)
+  await page.goto(url)
+  await page.click("#tree-view")
+  const tree = page.locator("#tree")
+  await tree.waitFor()
+  const positions = () => tree.evaluate(panel => [...panel.querySelectorAll(".lots")].map(strip => {
+    const box = strip.getBoundingClientRect()
+    return [box.left, box.top + panel.scrollTop, box.width, box.height]
+  }))
+  for (const viewport of [{width:1024,height:700}, {width:1440,height:1024}]) {
+    await page.setViewportSize(viewport)
+    await page.selectOption("#district", "R8")
+    const before = await positions()
+    for (const [key, code] of [["SPDist1","CL"], ["ZoneDist1","R8"]]) {
+      await districtFilter(page, key, code)
+      assert.deepEqual(await positions(), before)
+      const matches = await tree.locator(".lots span:not(.dim)").evaluateAll(nodes => nodes.map(n => n.dataset.bbl).sort())
+      const opacity = await page.evaluate(() => mapProbe.getPaintProperty("parcels", "fill-opacity"))
+      assert.deepEqual(opacity.slice(3), [1, 0.15])
+      assert.deepEqual(opacity[2].sort(), matches)
+      const counts = await tree.locator('[data-district="R8"] h2 .tree-count').allTextContents()
+      if (code === "CL") {
+        assert.deepEqual(counts.slice(0,4), ["927 / 1,728","0 / 102","927 / 927","348 / 348"])
+      } else {
+        assert.equal(counts[0], "1,728 / 1,728")
+        assert.equal(matches.length, 1832)
+        assert.equal(await tree.locator('[data-district="R8A"] .split:not(.dim)[data-bbl="1010770001"]').count(), 1)
+      }
+      await page.click("#clear-all")
+      assert.deepEqual(await positions(), before)
+    }
+  }
+})

@@ -1,6 +1,6 @@
 # Roadmap
 
-**Milestone 2 · Chunk 2.2 complete.** [Part A](specs/zoning-tree.md) defines tree behavior. [Part B](#part-b-tracker) covers all 68 primary codes (OQ-3). The full tree passed local layout and responsiveness checks (OQ-5). Next is Chunk 2.3, cross-view interactions. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 2 · Chunk 2.3 complete.** Next is Chunk 2.4, selection, coloring and sidebar state across views. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -168,10 +168,14 @@ Before optimization, median times were 477 ms for Commercial, 617 ms for recolor
 | Finish visible R8 polygon | 38 ms (37–40), 677 selected | 56 ms (56–57), 1,651 selected |
 | Scroll | 59 FPS (59–59) | 53 FPS (51–54) |
 
+### Chunk 2.3 Filter counts and stable placement
+
+**Verified locally** on `codex/2-3-tree-filters` (R-015, R-036, R-045, R-046). Chrome compared every matching BBL to the map opacity expression at 1024 × 700 and 1440 × 1024. All 227 parcel strips kept their positions and dimensions through both filters and resets. Clinton gave 927 / 1,728 at R8, 0 / 102 on its direct overlay, 927 / 927 in Clinton and 348 / 348 on the nested overlay. These follow the [implemented eight rows](specs/r8-pilot.md). R8 gave 1,832 matches, including 104 secondary matches. Split lot 1010770001 remained under R8A.
+
 ### Remaining Milestone 2 work
 
-1. **2.3–2.4** Validate the shared pilot interactions across additional district configurations and complete any remaining sidebar and state integration ([D-005](decisions.md)) (R-014 through R-016, R-041).
-2. **2.5** Extend pilot polygon tests to boundary, cancellation and Shift cases (R-041). Switch from map to tree and back. Check the same thematic attribute, matching BBLs and selected BBLs, including a secondary R8 match placed under R8A (R-012, R-014 through R-017).
+1. **2.4** Verify coloring, selection and sidebar state across map and tree ([D-005](decisions.md), R-014–R-017, R-038, R-040, R-047).
+2. **2.5** Verify tree polygon boundaries, filters, cancellation, Shift and round trips (R-039, R-041, R-047).
 
 ## Milestone 3 — Hosting and storage
 
