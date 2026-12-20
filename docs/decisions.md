@@ -103,3 +103,7 @@ The [pilot](specs/r8-pilot.md) retains individual detail rectangles for hover an
 ## D-020 — Give overlapping special districts an explicit path (OQ-3)
 
 Several [residential parcels](specs/residential-zoning.md) have the same two designations in opposite field orders. Match both codes in either order and prefer that joint branch over a single-code branch. Check limited height independently of overlays. Preserve one placement per BBL and reject ties at the winning priority so rearranging rows cannot silently change ownership (R-043, R-046). Placement describes recorded attributes. Conditional summaries preserve uncertainty about the affected portions of a lot (R-044).
+
+## D-021 — Keep secondary residential overlays off commercial paths (OQ-3)
+
+All 21 overlay records in the [commercial batches](specs/commercial-zoning.md) occur on split lots with a secondary residential district. Adding a commercial overlay branch under a commercial root could imply new permissions on the commercial portion. Keep those overlays in parcel details, preserve the split marker and match filters across districts. Residential equivalents explain bulk without changing the primary placement (R-036, R-043–R-046).

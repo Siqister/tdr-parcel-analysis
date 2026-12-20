@@ -1,6 +1,6 @@
 # Roadmap
 
-**Milestone 2 · Chunk 2.1.** [Part A](specs/zoning-tree.md) defines tree behavior. [Part B](#part-b-tracker) has completed the residential batch (OQ-3, OQ-5). The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 2 · Chunk 2.1.** [Part A](specs/zoning-tree.md) defines tree behavior. [Part B](#part-b-tracker) covers all residential and commercial primary districts (OQ-3, OQ-5). The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -14,7 +14,7 @@
 | 6. Data interchange and refinement | Consider exports and workflow improvements after the MVP. | |
 | 7. Future scope | Keep login and future requests uncommitted. | |
 
-**Schedule risk.** District research and similarity criteria remain open. Review R8 with the full extract before extending the hierarchy to other districts. Before Milestone 5, identify a few parcels planners expect to be similar or different. Use those examples to test the rules before building each full view. If the tree stalls, Milestones 3 and 4 can follow the map. Reordering work keeps all three views in scope. Reserve time before the workshop to rehearse on separate computers.
+**Schedule risk.** District research and similarity criteria remain open. Manufacturing and paired districts and PARK remain to be classified. Before Milestone 5, identify a few parcels planners expect to be similar or different. Use those examples to test the rules before building each full view. If the tree stalls, Milestones 3 and 4 can follow the map. Reordering work keeps all three views in scope. Reserve time before the workshop to rehearse on separate computers.
 
 ## Milestone 1 — Local parcel exploration
 
@@ -126,22 +126,23 @@ Before optimization, median times were 477 ms for Commercial, 617 ms for recolor
 - [x] **Pilot usability review.** The project owner accepted the workflow and requested a 200 px overview with 10% gray nonmatches, 50% gray matches and black selections. Chrome verified the canvas colors and width. Both 1024 × 700 and 1440 × 1024 fit without horizontal overflow. Seven Python and 30 JavaScript and browser tests passed.
 
 - [x] Residential batch (R-043–R-048, [D-020](decisions.md)). Verified 91 sourced nodes and 10,793 unique residential BBLs with no ambiguous paths. All 41 tests passed (7 Python, 18 JavaScript unit and 16 Chrome). Preparation matched four sample CSV rows. See [per-district counts and examples](specs/residential-zoning.md).
+- [x] Commercial batches (R-043–R-049, [D-021](decisions.md)). Verified 107 sourced nodes and 4,915 unique commercial BBLs. All 43 tests passed (7 Python, 19 JavaScript unit and 17 Chrome). Preparation matched all four CSV records. Checked the C5-1 layout at 1024 × 700 and 1440 × 1024 without horizontal overflow. See [counts, examples and limitations](specs/commercial-zoning.md).
 
 ### Part B tracker
 
-**14 of 68 primary codes configured.** The [residential batch](specs/residential-zoning.md) covers 10,793 parcels in [the JSON](../src/zoning-tree-config.json). The other 54 codes appear as primary district rows. Batches organize research only.
+**56 of 68 primary codes configured.** [Residential](specs/residential-zoning.md) and [commercial](specs/commercial-zoning.md) rules cover 15,708 of 16,588 parcels in [the JSON](../src/zoning-tree-config.json). The remaining 880 parcels appear under 12 primary district headings. Batches organize research only.
 
 | Batch | Primary codes | Progress |
 | --- | --- | --- |
 | R8 pilot | R8 | [Pilot reviewed](specs/r8-pilot.md) |
 | Other residential | R7-2, R7A, R7B, R7D, R8A, R8B, R9, R9-1, R9A, R9X, R10, R10A, R10H | [Configured and verified](specs/residential-zoning.md) · 9,065 additional BBLs |
-| C1 and C2 | C1-7, C1-7A, C1-8, C1-8A, C1-8X, C1-9, C1-9A, C2-6, C2-7, C2-7A, C2-8, C2-8A | Pending |
-| C4 and C5 | C4-2F, C4-5, C4-5A, C4-5X, C4-6, C4-6A, C4-7, C5-1, C5-1A, C5-2, C5-2.5, C5-3, C5-P | Pending |
-| C6 and C8 | C6-2, C6-2A, C6-3, C6-3A, C6-3X, C6-4, C6-4.5, C6-4A, C6-4M, C6-4X, C6-5, C6-5.5, C6-6, C6-6.5, C6-7, C6-7T, C8-4 | Pending |
+| C1 and C2 | C1-7, C1-7A, C1-8, C1-8A, C1-8X, C1-9, C1-9A, C2-6, C2-7, C2-7A, C2-8, C2-8A | [Configured and verified](specs/commercial-zoning.md) · 1,516 BBLs |
+| C4 and C5 | C4-2F, C4-5, C4-5A, C4-5X, C4-6, C4-6A, C4-7, C5-1, C5-1A, C5-2, C5-2.5, C5-3, C5-P | [Configured and verified](specs/commercial-zoning.md) · 1,801 BBLs |
+| C6 and C8 | C6-2, C6-2A, C6-3, C6-3A, C6-3X, C6-4, C6-4.5, C6-4A, C6-4M, C6-4X, C6-5, C6-5.5, C6-6, C6-6.5, C6-7, C6-7T, C8-4 | [Configured and verified](specs/commercial-zoning.md) · 1,598 BBLs |
 | Manufacturing and paired | M1-4, M1-5, M1-6, M1-6/R10, M1-8A/R11, M1-8A/R12, M1-9A, M1-9A/R12, M2-3, M2-4, M3-2 | Pending |
 | Other | PARK | Pending |
 
-**Resume here.** Next batch is C1 and C2 primary codes. Inventory those 12 codes separately from commercial overlays within residential districts. Check for split and paired designations before assigning branches. Revisit MIH when wide-street data arrives. Clinton subareas and designated frontages remain conditional.
+**Resume here.** Inventory the 11 manufacturing and paired primary codes next. Preserve paired codes as single roots. Review PARK separately. Revisit MIH when wide-street data arrives. Clinton subareas and designated frontages remain conditional.
 
 **At each handoff**, update the reviewed count and list exact codes drafted, reviewed or blocked in the progress column. Replace “Resume here” with the next code, unresolved questions and missing data. For each reviewed code record the source sections, example BBLs and validation results. Check coverage, ambiguous paths, unique placement and counts against the current extract before marking reviewed.
 

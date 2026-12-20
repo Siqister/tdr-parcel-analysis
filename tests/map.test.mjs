@@ -548,3 +548,24 @@ test("residential batch assigns every BBL exactly once and exposes all sourced b
   assert.equal(await page.locator("#bbl").innerText(), "1013277501")
   assert.ok(await page.locator("#tree").evaluate(el => el.scrollWidth === el.clientWidth))
 })
+
+test("commercial district rows and nested paths remain accessible in the full tree", async t => {
+  const page = await openPage(t)
+  await page.setViewportSize({ width: 1024, height: 700 })
+  await page.goto(url)
+  await page.click("#tree-view")
+  const tree = page.locator("#tree")
+  await tree.waitFor()
+  const commercial = tree.locator('[data-district^="C"]')
+  assert.equal(await commercial.count(), 42)
+  assert.equal(await commercial.locator("[data-bbl]").count(), 4915)
+  assert.equal(await commercial.locator(".tree-info:not(:has(a))").count(), 0)
+  const options = await page.locator("#district option").evaluateAll(nodes => nodes.map(n => n.value))
+  assert.equal(new Set(options).size, options.length)
+  for (const [code, bbl] of [["C1-9","1013290121"], ["C5-1","1013837501"], ["C6-4","1010337501"]]) {
+    await page.selectOption("#district", code)
+    await tree.locator('[data-district="' + code + '"] [data-bbl="' + bbl + '"]').click()
+    assert.equal(await page.locator("#bbl").innerText(), bbl)
+  }
+  assert.ok(await tree.evaluate(el => el.scrollWidth === el.clientWidth))
+})

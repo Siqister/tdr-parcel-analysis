@@ -50,3 +50,43 @@ test("East Harlem and transit designations keep a joint path in R7A", () => {
   assert.deepEqual(root.children[0].rule.special.slice().sort(), ["EHC", "TA"])
   assert.equal(root.children[0].children[0].own.length, 1)
 })
+
+test("commercial coverage reconciles every source designation and parcel", () => {
+  const { features } = JSON.parse(readFileSync("data/prepared/parcels.geojson"))
+  const commercial = features.filter(f => f.properties.ZoneDist1.startsWith("C"))
+  const roots = districts(rules, commercial)
+  assert.equal(roots.length, 42)
+  const seen = new Set()
+  let limited = 0, splitOverlays = 0
+  function verify(node, path = []) {
+    const { rule, children, own, lots } = node
+    const steps = [...path, rule]
+    assert.ok(rule.title && rule.summary, node.code ?? rule.title)
+    const sources = Object.values(rule.sources)
+    assert.ok(sources.length && sources.every(url => new URL(url).origin === "https://zr.planning.nyc.gov"))
+    assert.equal(children.length, rule.branches?.length ?? 0, rule.title)
+    assert.equal(lots.length, own.length + children.reduce((sum, child) => sum + child.lots.length, 0))
+    const special = new Set(steps.flatMap(step => step.special ?? []))
+    const height = steps.find(step => step.limitedHeight)?.limitedHeight
+    for (const p of own) {
+      assert.ok(!seen.has(p.BBL), p.BBL)
+      seen.add(p.BBL)
+      const codes = [p.SPDist1, p.SPDist2, p.SPDist3].filter(code =>
+        code && !["EC-2", "EC-3"].includes(code))
+      assert.deepEqual(special, new Set(codes), p.BBL)
+      assert.equal(height ?? null, p.LtdHeight, p.BBL)
+      if (height) limited++
+      if (p.Overlay1) {
+        assert.equal(p.SplitZone, "Y")
+        assert.ok(p.ZoneDist2.startsWith("R"))
+        assert.ok(!steps.some(step => step.overlay))
+        splitOverlays++
+      }
+    }
+    for (const child of children) verify(child, steps)
+  }
+  for (const root of roots) verify(root)
+  assert.equal(seen.size, 4915)
+  assert.equal(limited, 38)
+  assert.equal(splitOverlays, 21)
+})

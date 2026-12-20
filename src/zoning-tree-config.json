@@ -1051,5 +1051,1078 @@
         }
       }
     ]
+  },
+  "C1-7": {
+    "title": "Local commercial · R8 equivalent",
+    "summary": "Commercial FAR generally caps at 2.0 and standard residential FAR at 6.02 (7.20 residential within 100 feet of a wide street), with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    }
+  },
+  "C1-7A": {
+    "title": "Local commercial · R8A equivalent",
+    "summary": "Commercial FAR generally caps at 2.0 and standard residential FAR at 6.02, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    },
+    "branches": [
+      {
+        "title": "Hudson Yards",
+        "special": "HY",
+        "summary": "In Subarea D5, underlying FAR limits remain in effect and special restrictions on street-wall recesses apply along Ninth Avenue.",
+        "sources": {
+          "§93-223": "https://zr.planning.nyc.gov/article-ix/chapter-3/93-223",
+          "§93-542": "https://zr.planning.nyc.gov/article-ix/chapter-3/93-542"
+        }
+      }
+    ]
+  },
+  "C1-8": {
+    "title": "Local commercial · R9 equivalent",
+    "summary": "Commercial FAR generally caps at 2.0 and standard residential FAR at 7.52, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    },
+    "branches": [
+      {
+        "title": "Clinton",
+        "special": "CL",
+        "summary": "Rules vary by subarea, with floor area increases in the Perimeter Area restricted to the 42nd Street and Eighth Avenue provisions.",
+        "sources": {
+          "§96-20": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-20",
+          "§96-30": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-30"
+        }
+      },
+      {
+        "title": "Park Improvement",
+        "special": "PI",
+        "summary": "Special street-wall and setback rules apply on designated Fifth Avenue, Park Avenue and nearby frontages.",
+        "sources": {
+          "§92-22": "https://zr.planning.nyc.gov/article-ix/chapter-2/92-22"
+        }
+      }
+    ]
+  },
+  "C1-8A": {
+    "title": "Local commercial · R9A equivalent",
+    "summary": "Commercial FAR generally caps at 2.0 and standard residential FAR at 7.52, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    },
+    "branches": [
+      {
+        "title": "Transit Land Use",
+        "special": "TA",
+        "summary": "Where a required transit easement lies inside a building, the space it occupies is excluded from zoning floor area.",
+        "sources": {
+          "§95-05": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-05"
+        }
+      }
+    ],
+    "row": "Other parcels"
+  },
+  "C1-8X": {
+    "title": "Local commercial · R9X equivalent",
+    "summary": "Commercial FAR generally caps at 2.0 and standard residential FAR at 9.0, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    },
+    "branches": [
+      {
+        "title": "Limited height · LH-1A",
+        "limitedHeight": "LH-1A",
+        "summary": "LH-1A generally caps commercial building height at 60 feet where mapped.",
+        "sources": {
+          "§33-491": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-491"
+        }
+      }
+    ],
+    "row": "No limited height recorded"
+  },
+  "C1-9": {
+    "title": "Local commercial · R10 equivalent",
+    "summary": "Commercial FAR generally caps at 2.0 and standard residential FAR at 10.0, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    },
+    "branches": [
+      {
+        "title": "Transit Land Use",
+        "special": "TA",
+        "summary": "Where a required transit easement lies inside a building, the space it occupies is excluded from zoning floor area.",
+        "sources": {
+          "§95-05": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-05"
+        }
+      },
+      {
+        "title": "Limited height · LH-1A",
+        "limitedHeight": "LH-1A",
+        "summary": "LH-1A generally caps commercial building height at 60 feet where mapped.",
+        "sources": {
+          "§33-491": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-491"
+        }
+      },
+      {
+        "title": "Midtown",
+        "special": "MiD",
+        "summary": "Midtown generally replaces the underlying height and setback rules with alternative daylight controls, subject to the Preservation Subdistrict exception.",
+        "sources": {
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25"
+        }
+      },
+      {
+        "title": "Midtown + Transit Land Use",
+        "special": [
+          "MiD",
+          "TA"
+        ],
+        "summary": "Midtown generally applies daylight controls, while required indoor transit easements are excluded from zoning floor area.",
+        "sources": {
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25",
+          "§95-05": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-05"
+        }
+      },
+      {
+        "title": "Park Improvement",
+        "special": "PI",
+        "summary": "Special street-wall and setback rules apply on designated Fifth Avenue, Park Avenue and nearby frontages.",
+        "sources": {
+          "§92-22": "https://zr.planning.nyc.gov/article-ix/chapter-2/92-22"
+        }
+      }
+    ],
+    "row": "Other parcels"
+  },
+  "C1-9A": {
+    "title": "Local commercial · R10A equivalent",
+    "summary": "Commercial FAR generally caps at 2.0 and standard residential FAR at 10.0, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    },
+    "branches": [
+      {
+        "title": "Transit Land Use",
+        "special": "TA",
+        "summary": "Where a required transit easement lies inside a building, the space it occupies is excluded from zoning floor area.",
+        "sources": {
+          "§95-05": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-05"
+        }
+      }
+    ]
+  },
+  "C2-6": {
+    "title": "Local commercial · R7-2 equivalent",
+    "summary": "Commercial FAR generally caps at 2.0 and standard residential FAR at 3.44 (4.00 residential within 100 feet of a wide street), with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    }
+  },
+  "C2-7": {
+    "title": "Local commercial · R9 equivalent",
+    "summary": "Commercial FAR generally caps at 2.0 and standard residential FAR at 7.52, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    },
+    "branches": [
+      {
+        "title": "Clinton",
+        "special": "CL",
+        "summary": "Rules vary by subarea, with floor area increases in the Perimeter Area restricted to the 42nd Street and Eighth Avenue provisions.",
+        "sources": {
+          "§96-20": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-20",
+          "§96-30": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-30"
+        }
+      }
+    ]
+  },
+  "C2-7A": {
+    "title": "Local commercial · R9A equivalent",
+    "summary": "Commercial FAR generally caps at 2.0 and standard residential FAR at 7.52, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    }
+  },
+  "C2-8": {
+    "title": "Local commercial · R10 equivalent",
+    "summary": "Commercial FAR generally caps at 2.0 and standard residential FAR at 10.0, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    },
+    "branches": [
+      {
+        "title": "Hudson Yards",
+        "special": "HY",
+        "summary": "Hudson Yards sets subdistrict-specific FAR limits and replaces underlying height and setback rules in Hell’s Kitchen subareas D1 through D3.",
+        "sources": {
+          "§93-22": "https://zr.planning.nyc.gov/article-ix/chapter-3/93-22",
+          "§93-223": "https://zr.planning.nyc.gov/article-ix/chapter-3/93-223",
+          "§93-42": "https://zr.planning.nyc.gov/article-ix/chapter-3/93-42"
+        }
+      },
+      {
+        "title": "Transit Land Use",
+        "special": "TA",
+        "summary": "Where a required transit easement lies inside a building, the space it occupies is excluded from zoning floor area.",
+        "sources": {
+          "§95-05": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-05"
+        }
+      }
+    ],
+    "row": "Other parcels"
+  },
+  "C2-8A": {
+    "title": "Local commercial · R10A equivalent",
+    "summary": "Commercial FAR generally caps at 2.0 and standard residential FAR at 10.0, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    },
+    "branches": [
+      {
+        "title": "Transit Land Use",
+        "special": "TA",
+        "summary": "Where a required transit easement lies inside a building, the space it occupies is excluded from zoning floor area.",
+        "sources": {
+          "§95-05": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-05"
+        }
+      }
+    ],
+    "row": "Other parcels"
+  },
+  "C4-2F": {
+    "title": "Regional commercial · R8 equivalent",
+    "summary": "Commercial FAR generally caps at 3.4 and standard residential FAR at 6.02 (7.20 residential within 100 feet of a wide street), with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    }
+  },
+  "C4-5": {
+    "title": "Regional commercial · R7-2 equivalent",
+    "summary": "Commercial FAR generally caps at 3.4 and standard residential FAR at 3.44 (4.00 residential within 100 feet of a wide street), with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    }
+  },
+  "C4-5A": {
+    "title": "Regional commercial · R7A equivalent",
+    "summary": "Commercial and standard residential FAR generally cap at 4.0, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    }
+  },
+  "C4-5X": {
+    "title": "Regional commercial · R7X equivalent",
+    "summary": "Commercial FAR generally caps at 4.0 and standard residential FAR at 5.0, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    }
+  },
+  "C4-6": {
+    "title": "Regional commercial · R10 equivalent",
+    "summary": "Commercial FAR generally caps at 3.4 and standard residential FAR at 10.0, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    },
+    "branches": [
+      {
+        "title": "East Harlem Corridors",
+        "special": "EHC",
+        "summary": "A specific C4-6 area on the west side of Third Avenue between East 121st and 122nd Streets permits 7.2 commercial FAR, and Map 2 modifies residential FAR where indicated.",
+        "sources": {
+          "§138-211": "https://zr.planning.nyc.gov/article-xiii/chapter-8/138-211"
+        }
+      },
+      {
+        "title": "Park Improvement",
+        "special": "PI",
+        "summary": "Special street-wall rules apply along specified Fifth and Park Avenue frontages, with a general 215-foot height limit subject to exceptions.",
+        "sources": {
+          "§92-22": "https://zr.planning.nyc.gov/article-ix/chapter-2/92-22",
+          "§92-23": "https://zr.planning.nyc.gov/article-ix/chapter-2/92-23"
+        }
+      }
+    ],
+    "row": "No special district recorded"
+  },
+  "C4-6A": {
+    "title": "Regional commercial · R10A equivalent",
+    "summary": "Commercial FAR generally caps at 3.4 and standard residential FAR at 10.0, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§11-25": "https://zr.planning.nyc.gov/article-i/chapter-1/11-25",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    }
+  },
+  "C4-7": {
+    "title": "Regional commercial · R10 equivalent",
+    "summary": "Commercial and standard residential FAR generally cap at 10.0, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    },
+    "branches": [
+      {
+        "title": "Lincoln Square",
+        "special": "L",
+        "summary": "In Subdistrict A, commercial floor area in a C4-7 building is capped at 100,000 ft² unless a special permit authorizes more.",
+        "sources": {
+          "§82-31": "https://zr.planning.nyc.gov/article-viii/chapter-2/82-31",
+          "§82-311": "https://zr.planning.nyc.gov/article-viii/chapter-2/82-311"
+        }
+      },
+      {
+        "title": "Clinton",
+        "special": "CL",
+        "summary": "Area C generally retains underlying rules, while the Perimeter Area restricts floor area increases to specified locations.",
+        "sources": {
+          "§96-30": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-30",
+          "§96-20": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-20"
+        },
+        "branches": [
+          {
+            "title": "Hudson River Park",
+            "special": "HRP",
+            "summary": "Receiving sites in B-R3 follow M2-3 rules and those in B-R4 follow M2-4 rules unless a qualifying transfer permit restores C4-7 use and bulk rules for the approved project.",
+            "sources": {
+              "§89-11": "https://zr.planning.nyc.gov/article-viii/chapter-9/89-11",
+              "§89-21": "https://zr.planning.nyc.gov/article-viii/chapter-9/89-21"
+            }
+          }
+        ],
+        "row": "No Hudson River Park designation"
+      }
+    ],
+    "row": "No special district recorded"
+  },
+  "C5-1": {
+    "title": "Central commercial · R10 equivalent",
+    "summary": "Commercial FAR generally caps at 4.0 and standard residential FAR at 10.0, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    },
+    "branches": [
+      {
+        "title": "Madison Avenue Preservation",
+        "special": "MP",
+        "summary": "Modified C5-1A height and setback rules apply, and floor area bonuses are limited to qualifying transit improvements.",
+        "sources": {
+          "§99-21": "https://zr.planning.nyc.gov/article-ix/chapter-9/99-21",
+          "§99-22": "https://zr.planning.nyc.gov/article-ix/chapter-9/99-22"
+        },
+        "branches": [
+          {
+            "title": "Limited height · LH-1A",
+            "limitedHeight": "LH-1A",
+            "summary": "Where mapped, LH-1A generally limits commercial buildings to 60 feet.",
+            "sources": {
+              "§33-491": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-491"
+            }
+          }
+        ],
+        "row": "No limited height recorded"
+      },
+      {
+        "title": "Madison Avenue Preservation + Park Improvement",
+        "special": [
+          "MP",
+          "PI"
+        ],
+        "summary": "Madison Avenue Preservation modifies C5-1A height and setback rules, while Park Improvement imposes special street-wall requirements on specified frontages.",
+        "sources": {
+          "§99-22": "https://zr.planning.nyc.gov/article-ix/chapter-9/99-22",
+          "§92-22": "https://zr.planning.nyc.gov/article-ix/chapter-2/92-22"
+        }
+      },
+      {
+        "title": "Park Improvement",
+        "special": "PI",
+        "summary": "Special street-wall rules apply along specified Fifth and Park Avenue frontages, with a general 215-foot height limit subject to exceptions.",
+        "sources": {
+          "§92-22": "https://zr.planning.nyc.gov/article-ix/chapter-2/92-22",
+          "§92-23": "https://zr.planning.nyc.gov/article-ix/chapter-2/92-23"
+        }
+      },
+      {
+        "title": "Midtown",
+        "special": "MiD",
+        "summary": "Midtown generally replaces underlying height and setback rules with daylight controls, subject to the Preservation Subdistrict exception.",
+        "sources": {
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25"
+        }
+      }
+    ],
+    "row": "Other parcels"
+  },
+  "C5-1A": {
+    "title": "Central commercial · R10A equivalent",
+    "summary": "Commercial FAR generally caps at 4.0 and standard residential FAR at 10.0, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§11-25": "https://zr.planning.nyc.gov/article-i/chapter-1/11-25",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    }
+  },
+  "C5-2": {
+    "title": "Central commercial · R10 equivalent",
+    "summary": "Commercial and standard residential FAR generally cap at 10.0, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    },
+    "branches": [
+      {
+        "title": "Midtown South Mixed Use",
+        "special": "MSX",
+        "summary": "In the Midtown South portion, ground-floor street walls generally must stand within eight feet of the street line.",
+        "sources": {
+          "§121-30": "https://zr.planning.nyc.gov/article-xii/chapter-1/121-30",
+          "§121-331": "https://zr.planning.nyc.gov/article-xii/chapter-1/121-331"
+        }
+      },
+      {
+        "title": "Midtown",
+        "special": "MiD",
+        "summary": "Midtown generally replaces underlying height and setback rules with daylight controls, subject to the Preservation Subdistrict exception.",
+        "sources": {
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25"
+        }
+      },
+      {
+        "title": "Transit Land Use",
+        "special": "TA",
+        "summary": "Required transit easement space inside a building is excluded from zoning floor area.",
+        "sources": {
+          "§95-05": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-05"
+        }
+      }
+    ],
+    "row": "No special district recorded"
+  },
+  "C5-2.5": {
+    "title": "Central commercial",
+    "summary": "Midtown sets a basic maximum of 12.0 FAR for non-residential or mixed buildings, with additional floor area subject to district incentives.",
+    "sources": {
+      "§81-021": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-021",
+      "§81-211": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-211"
+    },
+    "branches": [
+      {
+        "title": "Midtown",
+        "special": "MiD",
+        "summary": "Midtown generally replaces underlying height and setback rules with daylight controls, subject to the Preservation Subdistrict exception.",
+        "sources": {
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25"
+        }
+      }
+    ]
+  },
+  "C5-3": {
+    "title": "Central commercial · R10 equivalent",
+    "summary": "Commercial FAR generally caps at 15.0 and standard residential FAR at 10.0, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    },
+    "branches": [
+      {
+        "title": "Midtown",
+        "special": "MiD",
+        "summary": "Midtown starts at 15.0 FAR for non-residential or mixed buildings and regulates additional floor area through district and subdistrict incentives.",
+        "sources": {
+          "§81-211": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-211",
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25"
+        },
+        "branches": [
+          {
+            "title": "Midtown South Mixed Use",
+            "special": "MSX",
+            "summary": "In the Midtown South portion, ground-floor street walls generally must stand within eight feet of the street line.",
+            "sources": {
+              "§121-30": "https://zr.planning.nyc.gov/article-xii/chapter-1/121-30",
+              "§121-331": "https://zr.planning.nyc.gov/article-xii/chapter-1/121-331"
+            }
+          },
+          {
+            "title": "Transit Land Use",
+            "special": "TA",
+            "summary": "Required transit easement space inside a building is excluded from zoning floor area.",
+            "sources": {
+              "§95-05": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-05"
+            }
+          }
+        ],
+        "row": "No second special district recorded"
+      }
+    ],
+    "row": "No special district recorded"
+  },
+  "C5-P": {
+    "title": "Central commercial",
+    "summary": "The Preservation Subdistrict generally limits C5-P zoning lots to 8.0 FAR, subject to specific Midtown allowances.",
+    "sources": {
+      "§81-90": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-90",
+      "§81-211": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-211"
+    },
+    "branches": [
+      {
+        "title": "Midtown · Preservation Subdistrict",
+        "special": "MiD",
+        "summary": "Street walls generally follow the street line and must step back at least 15 feet above a height of 85 feet.",
+        "sources": {
+          "§81-90": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-90"
+        }
+      }
+    ]
+  },
+  "C6-2": {
+    "title": "Central commercial · R8 equivalent",
+    "summary": "Commercial FAR generally caps at 6.0 and standard residential FAR at 6.02 (7.20 residential within 100 feet of a wide street), with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    },
+    "row": "No special district recorded",
+    "branches": [
+      {
+        "title": "Clinton",
+        "special": "CL",
+        "summary": "In the Preservation Area, commercial and standard residential FAR generally fall to 4.2, with special transfer provisions for listed theaters.",
+        "sources": {
+          "§96-101": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-101"
+        }
+      },
+      {
+        "title": "Clinton + Midtown",
+        "special": [
+          "CL",
+          "MiD"
+        ],
+        "summary": "Where the districts overlap, Midtown regulations supplement or supersede Clinton provisions under the Eighth Avenue Perimeter rules.",
+        "sources": {
+          "§96-02": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-02",
+          "§96-22": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-22"
+        }
+      },
+      {
+        "title": "Hudson Yards",
+        "special": "HY",
+        "summary": "Eligible sites may increase basic FAR by certification and a District Improvement Fund contribution, subject to subdistrict limits.",
+        "sources": {
+          "§93-21": "https://zr.planning.nyc.gov/article-ix/chapter-3/93-21",
+          "§93-22": "https://zr.planning.nyc.gov/article-ix/chapter-3/93-22",
+          "§93-31": "https://zr.planning.nyc.gov/article-ix/chapter-3/93-31"
+        }
+      }
+    ]
+  },
+  "C6-2A": {
+    "title": "Central commercial · R8A equivalent",
+    "summary": "Commercial FAR generally caps at 6.0 and standard residential FAR at 6.02, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§11-25": "https://zr.planning.nyc.gov/article-i/chapter-1/11-25",
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    },
+    "row": "No special district recorded",
+    "branches": [
+      {
+        "title": "West Chelsea",
+        "special": "WCh",
+        "summary": "In Subareas A through K, special FAR tables replace underlying limits and identify available High Line transfers and bonuses.",
+        "sources": {
+          "§98-22": "https://zr.planning.nyc.gov/article-ix/chapter-8/98-22"
+        }
+      }
+    ]
+  },
+  "C6-3": {
+    "title": "Central commercial · R9 equivalent",
+    "summary": "Commercial FAR generally caps at 6.0 and standard residential FAR at 7.52, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    },
+    "row": "No special district recorded",
+    "branches": [
+      {
+        "title": "Clinton",
+        "special": "CL",
+        "summary": "In the Perimeter Area, floor area increases must follow the special rules for 42nd Street or Eighth Avenue.",
+        "sources": {
+          "§96-20": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-20",
+          "§96-21": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-21",
+          "§96-22": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-22"
+        }
+      },
+      {
+        "title": "Hudson Yards",
+        "special": "HY",
+        "summary": "Eligible sites may increase basic FAR by certification and a District Improvement Fund contribution, subject to subdistrict limits.",
+        "sources": {
+          "§93-21": "https://zr.planning.nyc.gov/article-ix/chapter-3/93-21",
+          "§93-22": "https://zr.planning.nyc.gov/article-ix/chapter-3/93-22",
+          "§93-31": "https://zr.planning.nyc.gov/article-ix/chapter-3/93-31"
+        }
+      },
+      {
+        "title": "West Chelsea",
+        "special": "WCh",
+        "summary": "In Subareas A through K, special FAR tables replace underlying limits and identify available High Line transfers and bonuses.",
+        "sources": {
+          "§98-22": "https://zr.planning.nyc.gov/article-ix/chapter-8/98-22"
+        }
+      }
+    ]
+  },
+  "C6-3A": {
+    "title": "Central commercial · R9A equivalent",
+    "summary": "Commercial FAR generally caps at 6.0 and standard residential FAR at 7.52, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§11-25": "https://zr.planning.nyc.gov/article-i/chapter-1/11-25",
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    },
+    "row": "No special district recorded",
+    "branches": [
+      {
+        "title": "Midtown South Mixed Use",
+        "special": "MSX",
+        "summary": "On covered frontages, ground-floor street walls generally must lie within eight feet of the street line, with exceptions near landmarks and public plazas.",
+        "sources": {
+          "§121-331": "https://zr.planning.nyc.gov/article-xii/chapter-1/121-331"
+        }
+      },
+      {
+        "title": "West Chelsea",
+        "special": "WCh",
+        "summary": "In Subareas A through K, special FAR tables replace underlying limits and identify available High Line transfers and bonuses.",
+        "sources": {
+          "§98-22": "https://zr.planning.nyc.gov/article-ix/chapter-8/98-22"
+        }
+      }
+    ]
+  },
+  "C6-3X": {
+    "title": "Central commercial · R9X equivalent",
+    "summary": "Commercial FAR generally caps at 6.0 and standard residential FAR at 9.0, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§11-25": "https://zr.planning.nyc.gov/article-i/chapter-1/11-25",
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    },
+    "row": "No special district recorded",
+    "branches": [
+      {
+        "title": "Clinton",
+        "special": "CL",
+        "summary": "In the Perimeter Area, floor area increases must follow the special rules for 42nd Street or Eighth Avenue.",
+        "sources": {
+          "§96-20": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-20",
+          "§96-21": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-21",
+          "§96-22": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-22"
+        }
+      },
+      {
+        "title": "Midtown South Mixed Use",
+        "special": "MSX",
+        "summary": "On covered frontages, ground-floor street walls generally must lie within eight feet of the street line, with exceptions near landmarks and public plazas.",
+        "sources": {
+          "§121-331": "https://zr.planning.nyc.gov/article-xii/chapter-1/121-331"
+        }
+      }
+    ]
+  },
+  "C6-4": {
+    "title": "Central commercial · R10 equivalent",
+    "summary": "Commercial and standard residential FAR generally cap at 10.0, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    },
+    "row": "No special district recorded",
+    "branches": [
+      {
+        "title": "Clinton",
+        "special": "CL",
+        "summary": "In the Perimeter Area, floor area increases must follow the special rules for 42nd Street or Eighth Avenue.",
+        "sources": {
+          "§96-20": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-20",
+          "§96-21": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-21",
+          "§96-22": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-22"
+        }
+      },
+      {
+        "title": "Clinton + Midtown",
+        "special": [
+          "CL",
+          "MiD"
+        ],
+        "summary": "Where the districts overlap, Midtown regulations supplement or supersede Clinton provisions under the Eighth Avenue Perimeter rules.",
+        "sources": {
+          "§96-02": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-02",
+          "§96-22": "https://zr.planning.nyc.gov/article-ix/chapter-6/96-22"
+        }
+      },
+      {
+        "title": "Midtown",
+        "special": "MiD",
+        "summary": "Midtown generally replaces underlying height and setback rules with alternative daylight controls, subject to the Preservation Subdistrict exception.",
+        "sources": {
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25"
+        }
+      },
+      {
+        "title": "Midtown + Midtown South Mixed Use",
+        "special": [
+          "MSX",
+          "MiD"
+        ],
+        "summary": "Midtown generally uses daylight controls, while Midtown South generally requires ground-floor street walls within eight feet of the street line where mapped.",
+        "sources": {
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25",
+          "§121-331": "https://zr.planning.nyc.gov/article-xii/chapter-1/121-331"
+        }
+      },
+      {
+        "title": "Hudson Yards",
+        "special": "HY",
+        "summary": "Eligible sites may increase basic FAR by certification and a District Improvement Fund contribution, subject to subdistrict limits.",
+        "sources": {
+          "§93-21": "https://zr.planning.nyc.gov/article-ix/chapter-3/93-21",
+          "§93-22": "https://zr.planning.nyc.gov/article-ix/chapter-3/93-22",
+          "§93-31": "https://zr.planning.nyc.gov/article-ix/chapter-3/93-31"
+        }
+      },
+      {
+        "title": "West Chelsea",
+        "special": "WCh",
+        "summary": "In Subareas A through K, special FAR tables replace underlying limits and identify available High Line transfers and bonuses.",
+        "sources": {
+          "§98-22": "https://zr.planning.nyc.gov/article-ix/chapter-8/98-22"
+        }
+      }
+    ]
+  },
+  "C6-4.5": {
+    "title": "Central commercial",
+    "summary": "Midtown sets a basic maximum FAR of 12.0 for non-residential or mixed buildings before applicable bonuses, transfers and exceptions.",
+    "sources": {
+      "§81-211": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-211"
+    },
+    "branches": [
+      {
+        "title": "Midtown",
+        "special": "MiD",
+        "summary": "Midtown generally replaces underlying height and setback rules with alternative daylight controls, subject to the Preservation Subdistrict exception.",
+        "sources": {
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25"
+        }
+      },
+      {
+        "title": "Midtown + Midtown South Mixed Use",
+        "special": [
+          "MSX",
+          "MiD"
+        ],
+        "summary": "Midtown generally uses daylight controls, while Midtown South generally requires ground-floor street walls within eight feet of the street line where mapped.",
+        "sources": {
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25",
+          "§121-331": "https://zr.planning.nyc.gov/article-xii/chapter-1/121-331"
+        }
+      }
+    ]
+  },
+  "C6-4A": {
+    "title": "Central commercial · R10A equivalent",
+    "summary": "Commercial and standard residential FAR generally cap at 10.0, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§11-25": "https://zr.planning.nyc.gov/article-i/chapter-1/11-25",
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    }
+  },
+  "C6-4M": {
+    "title": "Central commercial · R10 equivalent",
+    "summary": "Commercial and standard residential FAR generally cap at 10.0, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§11-25": "https://zr.planning.nyc.gov/article-i/chapter-1/11-25",
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    },
+    "row": "No special district recorded",
+    "branches": [
+      {
+        "title": "Midtown South Mixed Use",
+        "special": "MSX",
+        "summary": "On covered frontages, ground-floor street walls generally must lie within eight feet of the street line, with exceptions near landmarks and public plazas.",
+        "sources": {
+          "§121-331": "https://zr.planning.nyc.gov/article-xii/chapter-1/121-331"
+        }
+      },
+      {
+        "title": "Hudson Yards",
+        "special": "HY",
+        "summary": "In Subdistrict H, buildings existing on January 19, 2005 may accommodate additional specified storage and production uses.",
+        "sources": {
+          "§93-134": "https://zr.planning.nyc.gov/article-ix/chapter-3/93-134"
+        }
+      }
+    ]
+  },
+  "C6-4X": {
+    "title": "Central commercial · R10X equivalent",
+    "summary": "Commercial and standard residential FAR generally cap at 10.0, with higher residential limits possible for qualifying affordable or senior housing.",
+    "sources": {
+      "§11-25": "https://zr.planning.nyc.gov/article-i/chapter-1/11-25",
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122",
+      "§34-112": "https://zr.planning.nyc.gov/article-iii/chapter-4/34-112",
+      "§23-22": "https://zr.planning.nyc.gov/article-ii/chapter-3/23-22",
+      "§35-31": "https://zr.planning.nyc.gov/article-iii/chapter-5/35-31"
+    },
+    "row": "No special district recorded",
+    "branches": [
+      {
+        "title": "Midtown South Mixed Use",
+        "special": "MSX",
+        "summary": "On covered frontages, ground-floor street walls generally must lie within eight feet of the street line, with exceptions near landmarks and public plazas.",
+        "sources": {
+          "§121-331": "https://zr.planning.nyc.gov/article-xii/chapter-1/121-331"
+        }
+      },
+      {
+        "title": "Hudson River Park",
+        "special": "HRP",
+        "summary": "In receiving areas B-R1 and B-R2, M2-3 use and bulk rules replace C6-4X unless a qualifying transfer permit restores underlying rules.",
+        "sources": {
+          "§89-11": "https://zr.planning.nyc.gov/article-viii/chapter-9/89-11",
+          "§89-21": "https://zr.planning.nyc.gov/article-viii/chapter-9/89-21"
+        }
+      }
+    ]
+  },
+  "C6-5": {
+    "title": "Central commercial",
+    "summary": "Midtown sets a basic maximum FAR of 10.0 for non-residential or mixed buildings before applicable bonuses, transfers and exceptions.",
+    "sources": {
+      "§81-211": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-211"
+    },
+    "branches": [
+      {
+        "title": "Midtown",
+        "special": "MiD",
+        "summary": "Midtown generally replaces underlying height and setback rules with alternative daylight controls, subject to the Preservation Subdistrict exception.",
+        "sources": {
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25"
+        }
+      }
+    ]
+  },
+  "C6-5.5": {
+    "title": "Central commercial",
+    "summary": "Midtown sets a basic maximum FAR of 12.0 for non-residential or mixed buildings before applicable bonuses, transfers and exceptions.",
+    "sources": {
+      "§81-211": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-211"
+    },
+    "branches": [
+      {
+        "title": "Midtown",
+        "special": "MiD",
+        "summary": "Midtown generally replaces underlying height and setback rules with alternative daylight controls, subject to the Preservation Subdistrict exception.",
+        "sources": {
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25"
+        }
+      }
+    ]
+  },
+  "C6-6": {
+    "title": "Central commercial",
+    "summary": "Midtown sets a basic maximum FAR of 15.0 for non-residential or mixed buildings before applicable bonuses, transfers and exceptions.",
+    "sources": {
+      "§81-211": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-211"
+    },
+    "branches": [
+      {
+        "title": "Midtown",
+        "special": "MiD",
+        "summary": "Midtown generally replaces underlying height and setback rules with alternative daylight controls, subject to the Preservation Subdistrict exception.",
+        "sources": {
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25"
+        }
+      },
+      {
+        "title": "Midtown + Transit Land Use",
+        "special": [
+          "MiD",
+          "TA"
+        ],
+        "summary": "Midtown generally applies daylight controls, and required indoor transit easement space is excluded from zoning floor area.",
+        "sources": {
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25",
+          "§95-05": "https://zr.planning.nyc.gov/article-ix/chapter-5/95-05"
+        }
+      },
+      {
+        "title": "Midtown + Midtown South Mixed Use",
+        "special": [
+          "MSX",
+          "MiD"
+        ],
+        "summary": "Midtown generally uses daylight controls, while Midtown South generally requires ground-floor street walls within eight feet of the street line where mapped.",
+        "sources": {
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25",
+          "§121-331": "https://zr.planning.nyc.gov/article-xii/chapter-1/121-331"
+        }
+      }
+    ]
+  },
+  "C6-6.5": {
+    "title": "Central commercial",
+    "summary": "Midtown sets a basic maximum FAR of 12.0 for non-residential or mixed buildings before applicable bonuses, transfers and exceptions.",
+    "sources": {
+      "§81-211": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-211"
+    },
+    "branches": [
+      {
+        "title": "Midtown",
+        "special": "MiD",
+        "summary": "Midtown generally replaces underlying height and setback rules with alternative daylight controls, subject to the Preservation Subdistrict exception.",
+        "sources": {
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25"
+        }
+      }
+    ]
+  },
+  "C6-7": {
+    "title": "Central commercial",
+    "summary": "Midtown sets a basic maximum FAR of 15.0 for non-residential or mixed buildings before applicable bonuses, transfers and exceptions.",
+    "sources": {
+      "§81-211": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-211"
+    },
+    "branches": [
+      {
+        "title": "Midtown",
+        "special": "MiD",
+        "summary": "Midtown generally replaces underlying height and setback rules with alternative daylight controls, subject to the Preservation Subdistrict exception.",
+        "sources": {
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25"
+        }
+      },
+      {
+        "title": "Midtown + Midtown South Mixed Use",
+        "special": [
+          "MSX",
+          "MiD"
+        ],
+        "summary": "Midtown generally uses daylight controls, while Midtown South generally requires ground-floor street walls within eight feet of the street line where mapped.",
+        "sources": {
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25",
+          "§121-331": "https://zr.planning.nyc.gov/article-xii/chapter-1/121-331"
+        }
+      }
+    ]
+  },
+  "C6-7T": {
+    "title": "Central commercial",
+    "summary": "Midtown sets a basic maximum FAR of 14.0 for non-residential or mixed buildings before applicable bonuses, transfers and exceptions.",
+    "sources": {
+      "§81-211": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-211"
+    },
+    "branches": [
+      {
+        "title": "Midtown",
+        "special": "MiD",
+        "summary": "Midtown generally replaces underlying height and setback rules with alternative daylight controls, subject to the Preservation Subdistrict exception.",
+        "sources": {
+          "§81-25": "https://zr.planning.nyc.gov/article-viii/chapter-1/81-25"
+        }
+      }
+    ]
+  },
+  "C8-4": {
+    "title": "General service",
+    "summary": "Service and other commercial uses generally have a 5.0 commercial FAR limit, and new residential development is excluded.",
+    "sources": {
+      "§31-18": "https://zr.planning.nyc.gov/article-iii/chapter-1/31-18",
+      "§33-122": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122"
+    }
   }
 }

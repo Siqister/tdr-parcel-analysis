@@ -2,7 +2,7 @@
 
 TDR Parcel Analysis helps 20 urban planners shortlist parcels in Uptown and Midtown Manhattan for further investigation. This short-lived desktop web app supports a single planning decision process.
 
-**Residential zoning tree.** Choose Zoning tree beside Map. Use Jump to for R8 › Clinton › Commercial overlay. Both views share coloring, filters and selection across 16,588 parcels. All 14 residential districts have detailed branches. See the [coverage guide](docs/specs/residential-zoning.md) and [roadmap](docs/roadmap.md).
+**Zoning tree.** Choose Zoning tree beside Map. Use Jump to for R8 › Clinton › Commercial overlay. Both views share coloring, filters and selection across 16,588 parcels. All 14 [residential](docs/specs/residential-zoning.md) and 42 [commercial](docs/specs/commercial-zoning.md) primary codes have sourced summaries. See the [roadmap](docs/roadmap.md) for remaining coverage.
 
 The planned workflow uses manual **Save scenario** and **Reload scenario**. Each save replaces the entire set of shared notes and groups. Planners should coordinate who saves, then reload before taking over. Reload discards local edits and resets the view.
 
