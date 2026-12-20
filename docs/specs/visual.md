@@ -6,12 +6,12 @@
 
 Keep the four regions in the sketch. At 1440 × 1024 the header is 80 px high. The scenario area ends at x = 240. Below it the detail panel ends at x = 360. Preserve this offset on other desktops by using one sixth of the width for scenarios (212–300 px) and one quarter for details (280–420 px). The visualization fills the remaining space. Scroll the sidebar independently.
 
-| Sketch | Region | Chunk 1.2 | Later behavior |
+| Sketch | Region | Milestone 1 | Later behavior |
 | --- | --- | --- | --- |
 | Red | Scenarios | Text and chevron open a list with one Sync button per row and Create new scenario below. | Switch or create a scenario (R-004, R-005, R-021). Show unsaved changes outside the menu (R-026). |
-| Blue | Filters | Land use and Zoning district preview menus. Total parcel count at right. | Attribute and named group filters remain private (R-008, R-015, R-022). |
-| Green | Parcel details | Heading and muted “No parcel selected” line. Leave remaining space free for details and error messages. | Base fields in 1.3. Add the active scenario’s shared note and all memberships in Milestone 4 (R-009, R-017, R-018). |
-| White | Visualization | Map, view selector, north arrow, scale and navigation controls. | Zoning tree and Clusters replace the map in place (R-011–R-013). Preserve private coloring, filters and selection across views (R-014–R-016). |
+| Blue | Filters | One scrolling row of private attribute filters and coloring controls. Show the matching count at right (R-034 through R-037). | Add private filtering by named group (R-008, R-022). |
+| Green | Parcel details | Show the empty state, one parcel’s details or a selection count (R-040). | Add the active scenario’s shared note and all memberships in Milestone 4 (R-009, R-017, R-018). |
+| White | Visualization | Map, view selector, Select by area, north arrow, scale and navigation controls (R-039). | Zoning tree and Clusters replace the map in place (R-011–R-013). Preserve private coloring, filters and selection across views (R-014–R-016). |
 
 ## Type, spacing and controls (R-001, R-029, R-030)
 
@@ -22,11 +22,11 @@ Use the [analytics precedent](precedent-1.webp) for its white surfaces, restrain
 - Use 24 px insets. Separate filter triggers by 8 px. Each is 36 px high with 12 px horizontal padding, an 8 px radius, a light 1 px border, leading line icon, label and trailing chevron. Place menus 8 px below the trigger. Use a subtle shadow and 12 px corners.
 - Keep the header free of branding and help icons. Omit decorative empty-state artwork and the study area footer.
 
-### Preview behavior (R-030)
+### Scenario preview and dropdowns (R-030, R-034)
 
-Open one dropdown at a time. Close on a second click, clicking outside, or Escape. Escape returns focus to the trigger. Sync and Create new scenario are disabled. Attribute menus now follow R-034. Opening menus never changes the parcels, map extent or scenario.
+Open one dropdown at a time. Close on a second click, clicking outside, or Escape. Escape returns focus to the trigger. Sync and Create new scenario are disabled. Opening menus never changes the parcels, map extent or scenario.
 
-For this mockup, list one row per local `scenario_<number>.csv` filename, in numeric order. Only the number enters the page. No annotations load. Create new scenario stays visible even with an empty list. Sync reserves space for the manual workflow in [D-004](../decisions.md). Save replaces shared annotations and Reload discards local edits (R-024, R-025). The preview makes no storage or synchronization decision.
+List one row per local `scenario_<number>.csv` filename, in numeric order. Only the number enters the page. No annotations load. Create new scenario stays visible even with an empty list. Sync reserves space for the manual workflow in [D-004](../decisions.md). Save replaces shared annotations and Reload discards local edits (R-024, R-025). The preview makes no storage or synchronization decision.
 
 ## Parcel selection and inspection (R-016, R-017, R-032, R-038 through R-041)
 
@@ -42,11 +42,11 @@ Lead with address and BBL. Use compact, collapsible two-column sections below, w
 
 Use an indigo outline on hover and a thicker dark teal outline with a white halo for each selected parcel, including dimmed parcels. Preserve thematic fills. Show a dash for missing values and “Address unavailable” for a blank address. Keep zeroes, leading code zeroes and units visible.
 
-In Milestone 4, show the active scenario’s group names as pill-shaped tags and display the parcel’s shared comment (R-009, R-018). Leave both out of 1.3.
+In Milestone 4, show the active scenario’s group names as pill-shaped tags and display the parcel’s shared comment (R-009, R-018).
 
 ## Attribute dropdowns (R-008, R-014, R-034, R-035)
 
-Use a single horizontally scrolling header row with arrow buttons. Keep the scenario menu and parcel count stationary. The two original placeholder dropdowns are superseded. Each colorable attribute has a Color by switch, a legend and a None action. Opening a menu previews the legend without changing the map. Show a 2 px dark outline on the active coloring attribute. Show a funnel only for active filters. Leave the outline and icon independent.
+Use a single horizontally scrolling header row with arrow buttons. Keep the scenario menu and parcel count stationary. Each colorable attribute has a Color by switch, a legend and a None action. Opening a menu previews the legend without changing the map. Show a 2 px dark outline on the active coloring attribute. Show a funnel only for active filters. Leave the outline and icon independent.
 
 Land use is the default. Activate one attribute at a time. Switch it off or choose None to restore uniform fill. Preserve inspection and map extent. Scales use the full extract. Counts follow R-037. A planner’s choice is private and should persist across views when they are added.
 
@@ -70,12 +70,11 @@ Land use is the default. Activate one attribute at a time. Switch it off or choo
 
 ## Map (R-011, R-027, R-029)
 
-Start north up with the full local extract in frame. Use a pale monochrome street map. Keep river edges, street names and neighborhood labels quiet enough to distinguish the parcels. For None use periwinkle `#9492db` at 80% opacity for all lots and `#434472` for boundaries. At overview scale preserve the street grid. Increase boundary contrast as lots become individually legible. The uniform fill conveys no land use. Notes and memberships alone never change parcel appearance (R-023).
+Start north up with the full local extract in frame. Use a pale monochrome street map. Keep river edges, street names and neighborhood labels quiet enough to distinguish the parcels. For None use periwinkle `#9492db` and `#434472` boundaries. Without filters, use 80% fill opacity. Active filters follow R-015 and R-037. At overview scale preserve the street grid. Increase boundary contrast as lots become individually legible. The uniform fill conveys no land use. Notes and memberships alone never change parcel appearance (R-023).
 
 Drag or use arrow keys to pan. Use the wheel, double click, plus or minus to zoom. Fit the study area again with one button. Show scale and attribution. Keep the parcel count stable during navigation. Report loading and failures without presenting a false count. The local layer must still work if the context tiles fail.
 
 Verify at the sketch size and on a smaller laptop with the actual dataset. Check full extent, legible lot boundaries at high zoom, pan, zoom, fit, resize, and behavior with no basemap or missing local data. Record the map part of OQ-5 in the [roadmap](../roadmap.md).
-
 
 ## Attribute filters (R-008, R-015, R-034, R-036, R-037, R-038)
 
@@ -85,4 +84,4 @@ In the same scrolling row, place checkboxes beside categorical swatches. Use the
 - Each numeric menu has a histogram, two slider handles, inclusive Min and Max inputs and a missing-value checkbox when applicable. Blank limits are unbounded. With no limits the filter is inactive. Otherwise missing values are excluded unless requested. Keep the last valid range when Min exceeds Max and show an error. Treat year 0 as missing. Preserve zero FAR and area.
 - Use a linear value axis for permitted FAR and year. Use log(1 + value) for built FAR and areas to make small values easier to target. The 32 histogram bars use square-root heights to keep sparse bins visible. These axes are independent of color classes.
 - Combine active filters with AND. The header reports matching BBLs out of the entire extract. Each menu shows counts and distributions after applying all other filters, ignoring its own criteria and the map viewport. Show zero-count options. Retain the original color breaks.
-- Keep full opacity for matches and 15% for nonmatches. Hover and inspection outlines stay visible. Clear filter affects only the current menu. Clear all filters resets all predicates. Both preserve the coloring choice, inspection and camera. Group filtering follows in Milestone 4.
+- Keep full opacity for matches and 15% for nonmatches. Hover and selection outlines stay visible. Clear filter affects only the current menu. Clear all filters resets all predicates. Both preserve the coloring choice, selection and camera. Group filtering follows in Milestone 4.

@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current — Chunk 1.7, integration and performance verification.** Chunk 1.7 is approved. Independent review of Milestone 1 is pending. Next is 2.1, zoning paths and branch rules (OQ-3). The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 1 is complete. Next — Chunk 2.1, zoning paths and branch rules (OQ-3).** The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -14,9 +14,13 @@
 | 6. Data interchange and refinement | Consider exports and workflow improvements after the MVP. | |
 | 7. Future scope | Keep login and future requests uncommitted. | |
 
-**Schedule risk.** The zoning rules and similarity criteria are still undefined. While preparing the map, identify one example zoning path and a few parcels planners expect to be similar or different. Use those examples to test the rules before building each full view. If the tree stalls, Milestones 3 and 4 can follow the map. Reordering work keeps all three views in scope. Reserve time before the workshop to rehearse on separate computers.
+**Schedule risk.** The zoning rules and similarity criteria are still undefined. Start Chunk 2.1 with one example zoning path. Before Milestone 5, identify a few parcels planners expect to be similar or different. Use those examples to test the rules before building each full view. If the tree stalls, Milestones 3 and 4 can follow the map. Reordering work keeps all three views in scope. Reserve time before the workshop to rehearse on separate computers.
 
 ## Milestone 1 — Local parcel exploration
+
+**Closed.** Chunks 1.1–1.7 deliver the local map with configurable details, coloring, filtering and selection. The final preparation verified 16,588 parcels and matched all four sample CSV rows. All 31 tests passed after independent review, including seven Python tests, twelve JavaScript unit tests and twelve Chrome tests. New checks cover filter ranges, scale and legend agreement, uniform fill, polygon validation and Shift timing (R-035, R-036, R-039).
+
+The three final benchmark runs met R-042. Median load was 537 ms, pan and zoom each reached 59 FPS, and selecting the entire extract took 190 ms. The chunk records below retain the measurements and test counts from each stage.
 
 ### Chunk 1.1 — Prepare and load the local parcel data
 
@@ -31,7 +35,7 @@ Use the [parcel data specification](specs/parcel-data.md) and [R-003, R-006 and 
 - [x] R-006 — All four supplied rows matched. The synthetic fixture preserved both group memberships, skipped an unknown BBL and kept the base record and count unchanged.
 - [x] Repeatability — Two runs with and without CSV checking produced identical SHA-256 digests for the GeoJSON. All four unittest cases passed.
 
-Scenario import stays in Milestone 4. Field choices for the map still need planner feedback.
+Chunk 1.3 expanded the extract to 42 fields. Scenario import remains in Milestone 4.
 
 ### Chunk 1.2 — Map and layout
 
@@ -42,13 +46,13 @@ See the [visual specification](specs/visual.md), [renderer decision](decisions.m
 - [x] R-001, R-029 — At 1440 × 1024 the 80 px header splits at 240 px and the map starts at x = 360. At 1024 × 700 the map measures 744 × 620. Confirmed the scenario dropdown, unfiltered count, empty detail panel, map controls and disabled future actions.
 - [x] R-011 — Reviewed the grayscale basemap and purple lots at full extent and at zoom 16 near West 75th Street. Verified drag, wheel, zoom button, fit and resize. MapLibre returned 16,588 distinct BBL IDs from the rendered parcel layer initially, after fit and after fitting the smaller viewport.
 - [x] R-027 — Verified preparation with and without the CSV. All four Python checks and both browser tests passed. Simulated HTTP 503 from the basemap provider left local navigation working. Missing GeoJSON showed an error and disabled navigation.
-- [x] OQ-5, initial map check — One 1440 × 1024 run reached MapLibre's loaded state in about 0.61 s from navigation. The median interval between render events was 16.7 ms across 45 samples during a 220 px drag and its settling motion. These local observations support using MapLibre for 1.3. Repeat with filters, colors and selection in 1.7 and on workshop hardware before deployment. Tree and cluster decisions remain open.
+- [x] OQ-5, initial map check — One 1440 × 1024 run reached MapLibre's loaded state in about 0.61 s from navigation. The median interval between render events was 16.7 ms across 45 samples during a 220 px drag and its settling motion. Chunk 1.7 repeated the check with filtering, coloring and selection. Workshop hardware verification belongs to Milestone 3.
 
 **Visual revision, 2026-12-19**
 
 - [x] R-029, R-030 — Reviewed the minimalist shell at 1440 × 1024 and 1024 × 700. The header and sidebar kept their positions. Confirmed the removal of the logo, help control, illustration and area footer.
 - [x] R-030 — Verified one Scenario 1 row with Sync, the Create new scenario action, both filter previews, the four approved swatches and dismissal with Escape or outside click. All 16,588 parcels remain in the count. Five Python and three Chrome tests passed, including zero and multiple numbered filenames in fixtures.
-- [x] Project owner approved the revised preview and the transition to 1.3. Land use code mapping stays in 1.4, filtering in 1.5 and shared scenario actions in Milestone 4.
+- [x] Project owner approved the revised preview and the transition to 1.3. Chunks 1.4 and 1.5 replaced the preview menus with coloring and filtering. Scenario actions remain disabled until Milestone 4.
 
 ### Chunk 1.3 — Parcel inspection
 
@@ -64,7 +68,7 @@ See the [visual specification](specs/visual.md), [renderer decision](decisions.m
 
 - [x] R-014, R-035 — Exercised ten attributes in Chrome. Evaluated MapLibre expressions on all 16,588 records. Land use counts include 8,207 residential, 4,264 mixed and 36 missing. Zoning shows 68 primary codes. Verified five quantile classes for each area field and built FAR, and 573 missing years including zeros.
 - [x] R-034, R-035 — Tested scrolling, menu placement at 1024 px, switching attributes and restoring uniform fill while retaining inspection. Six Python, three scale and six browser tests passed.
-- [x] Verified both indicators together in 1.5. Verify coloring across views as each new view is implemented.
+- [x] Verified both indicators together in 1.5.
 
 ### Chunk 1.5 — Filtering
 
@@ -73,7 +77,6 @@ See the [visual specification](specs/visual.md), [renderer decision](decisions.m
 - [x] R-015, R-034 — In Chrome, mixed use or commercial matched 6,676 parcels. Adding built FAR ≤ 4 produced 2,856, matching the full-extract calculation. Both indicators appeared on Land use. Dimmed Central Park remained inspectable.
 - [x] R-036 — Verified secondary districts (C6-1 matched 3, R8 matched 1,832), special district TA (264), missing ownership, split zoning, preservation flags, typed bounds and missing values. Exercised all six sliders by mouse at 1024 × 700.
 - [x] R-037 — With the same FAR limit the land use menu showed 2,137 mixed use, 719 commercial and 5,763 residential. Clearing Land use left 9,901 matches. Including unknown FAR added seven. Global reset kept the inspected parcel and coloring. Seven Python tests, five JavaScript unit tests and nine Chrome tests passed.
-- [ ] Check filter persistence when additional views arrive. Named groups remain in Milestone 4.
 
 ### Chunk 1.6 — Map selection
 
@@ -83,7 +86,6 @@ See the [visual specification](specs/visual.md), [renderer decision](decisions.m
 - [x] R-039 — At 1440 × 1024 and 1024 × 700, Chrome verified the area button aligns with the view selector with a 12 px gap and clears the north arrow. Toggling it off cancels drawing.
 - [x] R-039 — Tested concave polygons, boundaries, holes and multipart centroids. Cancelling an unfinished polygon retained Central Park. A smaller polygon selected 813 parcels and an enclosing polygon selected all 16,588.
 - [x] R-016, R-037, R-039 — Checked selection outlines on the map. With Commercial active, an enclosing polygon selected 2,412 parcels. Shift kept the previously selected park for 2,413. Clearing filters preserved the selected count.
-- [ ] R-016, R-041 — Verify shared selection and area drawing in the tree and clusters in Milestones 2 and 5.
 
 ### Chunk 1.7 — Integration and performance
 
@@ -92,7 +94,6 @@ See the [visual specification](specs/visual.md), [renderer decision](decisions.m
 - [x] R-011, R-014 through R-017 — At 1440 × 1024, selecting Central Park, filtering to Commercial and coloring by Built FAR kept the dimmed park outlined and its details visible. Checked the outline at zoom 16. After resize and fit at 1024 × 700, the rendered map again contained 16,588 distinct BBLs and one selected BBL.
 - [x] R-036 through R-040 — Commercial with Built FAR ≤ 4 matched 719 parcels. An enclosing polygon selected 719. With two parcels selected, a zero-match filter retained both rendered outlines. Clearing filters retained their BBLs and coloring. With all 16,588 selected, filtering to zero preserved the count and a new click restored single-parcel details.
 - [x] R-042, OQ-5 — All three local runs met the provisional targets. Retain MapLibre for the map. The tree and cluster evaluations belong to Milestones 2 and 5.
-- [ ] Before deployment, repeat on workshop computers with WebGL 2 and the workshop network.
 
 Three fresh browser contexts in headless Chrome 159.0.8154.112 on Apple M4 with Metal, 1280 × 800, live street tiles, local GeoJSON and MapLibre GL JS 5.24.2. Load measures navigation to a loaded map with selection enabled. Other latencies run from the input event to the first loaded MapLibre render, including the final double-click for polygons. FPS counts render events during separate one-second pan and zoom animations with 719 selected parcels. These are local renderer measurements. They exclude physical screen presentation.
 
@@ -117,12 +118,12 @@ Before optimization, median times were 477 ms for Commercial, 617 ms for recolor
 
 1. **2.1** Define zoning paths, multiple-branch cases and collapsed branch behavior using example parcels.
 2. **2.2** Prototype the layout at the actual parcel count and assess readability and responsiveness.
-3. **2.3–2.4** Implement the interactive tree and connect it to the common exploration state and sidebar ([D-005](decisions.md)).
+3. **2.3–2.4** Implement the interactive tree and connect it to the common exploration state and sidebar ([D-005](decisions.md)). At the start of 2.3, make the active color key, filter criteria, matching BBLs and selected BBLs available to both views (R-014 through R-016, R-041).
 4. **2.5** Draw a selection polygon in the tree (R-041). Switch from map to tree and back. Check the same thematic attribute, matching BBLs and selected BBLs, including a parcel represented in multiple branches if applicable (R-012, R-014 through R-017).
 
 ## Milestone 3 — Hosting and storage
 
-Choose hosting, access boundaries and storage for whole scenarios. Deploy the available views. Verify that separate computers can open the same dataset and that one can read a sample scenario saved by the other without an in-app login. Defer the complete editing interface to Milestone 4 (R-002, R-020, R-028).
+Choose hosting, access boundaries and storage for whole scenarios. Before deployment, repeat the [map benchmark](../README.md) on workshop computers with WebGL 2 and the workshop network (R-042, OQ-5). Deploy the available views. Verify that separate computers can open the same dataset and that one can read a sample scenario saved by the other without an in-app login. Defer the complete editing interface to Milestone 4 (R-002, R-020, R-028).
 
 ## Milestone 4 — Collaborative scenarios
 
@@ -131,10 +132,10 @@ Create and switch scenarios, incorporate manually prepared annotation CSVs and i
 ### Example meeting
 
 1. Alice and Bob open the same scenario in separate desktop browsers. Alice selects parcels P and Q. Bob selects parcel R (R-001, R-005, R-011, R-016).
-2. Alice creates “Shortlist” from P and Q and writes a note on P. She sees **Unsaved changes** until she saves the scenario. Bob still sees his selection of R and neither of Alice's edits (R-007 through R-010, R-024, R-026).
+2. Alice creates “Shortlist” from P and Q, selects P alone and writes a note on P. She sees **Unsaved changes** until she saves the scenario. Bob still sees his selection of R and neither of Alice's edits (R-007 through R-010, R-024, R-026).
 3. Bob reloads. His selection clears. He sees Alice's group and note, creates “Needs review” from P and R and saves. Bob selects P alone. Its sidebar lists both groups and the note. Q belongs only to “Shortlist” (R-017, R-018, R-020, R-024, R-025).
 4. Bob selects R, colors parcels by attribute and filters by “Shortlist.” P and Q keep their full-opacity fill. R is dimmed with a contrasting outline. P has no extra annotation badge. Alice's view stays unchanged (R-008, R-014 through R-016, R-022, R-023).
-5. Bob edits the note on P and reloads without saving. The edit disappears along with the unsaved indicator, filter, coloring and selection. Both saved groups and Alice's original note remain (R-025, R-026).
+5. Bob selects P, edits its note and reloads without saving. The edit and unsaved indicator disappear. The view returns to the map with Land use coloring, no filters and no selection. Both saved groups and Alice's original note remain (R-025, R-026).
 6. Bob selects Q, creates a third group and switches to an empty scenario without saving. His selection clears. Switching back shows only the two saved groups and the original note in a fresh view (R-005, R-021).
 
 ### Overwrite example
@@ -146,7 +147,7 @@ In a separate test, Alice and Bob load the same empty scenario. Alice saves a gr
 1. **5.1** Define similarity attributes, missing-value handling and what filtering does to cluster membership. Check the proposed method against the example parcels.
 2. **5.2** Prototype the computation and layout on the full dataset. Evaluate the last part of OQ-5.
 3. **5.3** Integrate cluster exploration, parcel details, named group filtering, polygon selection in cluster coordinates and thematic colors (R-013 through R-017, R-022, R-041).
-4. **5.4** Rehearse on the hosted app. Select parcels on the map, inspect them in the tree and clusters, return to the map and verify the selection, coloring and filter. Save the shortlist and have a second planner reload and confirm the same BBLs and notes (R-007, R-011 through R-018, R-024, R-025, R-028).
+4. **5.4** Rehearse on the hosted app. Select parcels on the map and verify the same selection, coloring and filter in the tree and clusters. Add parcels by area in the cluster view, then return to the map and verify the updated BBLs. Save the shortlist and have a second planner reload and confirm the same BBLs and notes (R-007, R-011 through R-018, R-024, R-025, R-028).
 
 ## After the MVP
 

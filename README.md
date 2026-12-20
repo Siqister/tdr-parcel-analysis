@@ -1,10 +1,12 @@
 # TDR Parcel Analysis
 
-TDR Parcel Analysis helps 20 urban planners shortlist parcels in Uptown and Midtown Manhattan for further investigation. Planners explore parcels independently and share named parcel groups and notes within a scenario. This short-lived desktop web app supports a single planning decision process.
+TDR Parcel Analysis helps 20 urban planners shortlist parcels in Uptown and Midtown Manhattan for further investigation. This short-lived desktop web app supports a single planning decision process.
+
+**Milestone 1 is complete.** The local desktop map supports inspection, coloring, filtering and selection across 16,588 parcels. The scenario menu is a preview. The [roadmap](docs/roadmap.md) continues with the zoning tree, hosting, shared scenarios and clusters.
 
 The planned workflow uses manual **Save scenario** and **Reload scenario**. Each save replaces the entire set of shared notes and groups. Planners should coordinate who saves, then reload before taking over. Reload discards local edits and resets the view.
 
-The MVP includes the interactive map, zoning tree, cluster view and shared scenarios. The first workshop is targeted for mid-January 2027.
+The first workshop is targeted for mid-January 2027.
 
 ## Local desktop map
 
@@ -20,7 +22,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory data/prepared
 
 Open [the local map](http://127.0.0.1:8000/). Drag to pan, scroll to zoom and use the four corners button to fit the study area. The scenario menu, filter area, detail panel and view selector show the [desktop layout](docs/specs/visual.md). Scroll the attribute row or use its arrows. Open a dropdown to see the legend and toggle Color by. Choose None to restore a uniform fill.
 
-Click a parcel to see its details. Shift-click to add or remove a parcel. Choose **Select by area**, click polygon corners and double-click to finish. The polygon selects matching parcels by centroid. Hold Shift when finishing to add to your selection. Escape cancels a drawing. When navigating, press Escape or click empty map space to clear the selection.
+Click a parcel to see its details. Shift-click to add or remove a parcel. Choose **Select by area**, click polygon corners and double-click to finish. The polygon selects matching parcels by centroid. Hold Shift when activating the tool, placing the first corner or finishing to add to your selection. Escape cancels a drawing. When navigating, press Escape or click empty map space to clear the selection.
 
 Preparation lists the numbers from local `data/raw/scenario_<number>.csv` filenames. It leaves the annotations out of the app. Stop the server with Ctrl+C.
 
@@ -57,4 +59,4 @@ Run `python3 -m unittest discover -s tests -v` for the fixture checks. With Goog
 
 Run `node tests/benchmark.mjs` separately with the same server, Chrome and internet access for the street tiles. Close other intensive workloads first. It prints the renderer, latencies in milliseconds and pan/zoom FPS for three browser contexts. Compare each run with the [Chunk 1.7 targets and results](docs/roadmap.md). The script checks the workflow and reports timings without failing on timing variance.
 
-See the [field inventory](docs/specs/parcel-data.md), [roadmap](docs/roadmap.md), [requirements](docs/requirements.md), [decisions](docs/decisions.md) and [working instructions](AGENTS.md).
+See the [field inventory](docs/specs/geopackage-fields.md), [parcel data specification](docs/specs/parcel-data.md), [roadmap](docs/roadmap.md), [requirements](docs/requirements.md), [decisions](docs/decisions.md) and [working instructions](AGENTS.md).

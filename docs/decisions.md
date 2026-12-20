@@ -32,7 +32,7 @@ The developer will use a local server and project-folder data to test the map an
 
 ## D-007 — Prepare GeoJSON locally and use BBL strings
 
-For R-003, R-006 and R-027, use Python and GDAL to convert the existing GeoPackage to WGS 84 GeoJSON. The initial field subset produces about 9.8 MiB, small enough to try directly in the browser. Revisit performance during OQ-5. Compare against SQLite before replacing the output. Normalize integral numeric BBLs to ten-digit strings so CSV and browser keys agree without rounding fractional IDs. Check annotations separately so a CSV cannot overwrite base attributes.
+For R-003, R-006 and R-027, use Python and GDAL to convert the existing GeoPackage to WGS 84 GeoJSON. The initial 22 fields produced about 9.8 MiB. The 42-field extract is about 16.2 MiB and met the local map targets in D-016. Compare against SQLite before replacing the output. Normalize integral numeric BBLs to ten-digit strings so CSV and browser keys agree without rounding fractional IDs. Check annotations separately so a CSV cannot overwrite base attributes.
 
 ## D-008 — Use a stable four-region desktop layout
 
@@ -46,21 +46,21 @@ Use [OpenFreeMap](https://openfreemap.org/quick_start/) for grayscale street con
 
 ## D-010 — Keep the layout and simplify the controls
 
-The design review confirmed the four regions in D-008 and replaced the earlier visual direction with the [analytics precedent](specs/precedent-1.webp). Use compact white dropdowns, subtle rules and a quiet empty sidebar (R-029, R-030). Preview the four [land use colors](specs/visual.md) in the menu so planners can review them before R-014 assigns colors to parcels.
+The design review confirmed the four regions in D-008 and replaced the earlier visual direction with the [analytics precedent](specs/precedent-1.webp). Use compact white dropdowns, subtle rules and a quiet empty sidebar (R-029, R-030). The four [land use colors](specs/visual.md) previewed in 1.2 are part of the default thematic map in 1.4 (R-014).
 
 The local preview uses numbered scenario filenames as stand-ins for available scenarios. Keep the per-row Sync button inactive until the manual Save and Reload workflow is implemented. D-004 still applies.
 
 ## D-011 — Separate inspection from working selection (superseded in part by D-015)
 
-Planners can inspect one parcel at a time without changing their shortlist (R-016, R-031). A click keeps the details visible as the pointer moves to the sidebar. Use compact sections and pair codes with their descriptions to help planners interpret source values (R-032). Keep the [sidebar](specs/visual.md) focused on base attributes until Milestone 4 adds the active scenario’s comment and group tags (R-017).
+Chunk 1.3 used a separate inspection state (R-031). D-015 replaced it in Chunk 1.6 with details for a single selected parcel (R-040). Use compact sections and pair codes with their descriptions to help planners interpret source values (R-032). Keep the [sidebar](specs/visual.md) focused on base attributes until Milestone 4 adds the active scenario’s comment and group tags (R-017).
 
 ## D-012 — Share field names between preparation and inspection
 
-Use [config.json](../src/config.json) to specify the optional source fields and their sidebar presentation (R-033). Keep BBL and Address fixed for parcel identity. Preparation verifies the field names against the GeoPackage. Labels and grouping can change without editing JavaScript. In 1.5 consider referencing the same keys for filters. Filter types and behavior remain open.
+Use [config.json](../src/config.json) to specify the optional source fields and their sidebar presentation (R-033). Keep BBL and Address fixed for parcel identity. Preparation verifies the field names against the GeoPackage. Labels and grouping can change without editing JavaScript. Coloring and filters use the same field keys. D-013 and D-014 cover their configuration and behavior.
 
 ## D-013 — Combine coloring and attribute menus
 
-Use a single scrolling row for the [attribute dropdowns](specs/visual.md) so coloring and future filtering share the same field context. One outline identifies coloring, leaving the funnel available for independent filter status (R-034). Keep inspection visible through outlines alone.
+Use a single scrolling row for the [attribute dropdowns](specs/visual.md) so coloring and filtering share the same field context. One outline identifies coloring, leaving the funnel available for independent filter status (R-034). Keep inspection visible through outlines alone.
 
 Configure scales separately from sidebar presentation in [config.json](../src/config.json). Quantiles retain visible differences despite large upper extremes in area and built FAR. Linear scales preserve distances for year and permitted FAR. In this extract 10,844 commercial FAR values are zero, so quantiles would collapse several bins. Use the first zoning district for a single fill per lot (R-014, R-035).
 
@@ -68,7 +68,7 @@ Configure scales separately from sidebar presentation in [config.json](../src/co
 
 A planner choosing another land use should see how many parcels would qualify under the current FAR and site constraints. Apply OR within an attribute, AND across attributes and omit only the current attribute when computing its option counts. Keep the color breaks stable so a color means the same thing as filters change (R-014, R-036, R-037).
 
-Use every zoning district for matching. The extract includes 1,680 parcels with multiple districts, including three parcels with C6-1 only as a secondary district. Keep one primary color per parcel. Maintain private matches by BBL and dim nonmatches through map feature state so inspection still works for nonmatches (R-008, R-015, R-031).
+Use every zoning district for matching. The extract includes 1,680 parcels with multiple districts, including three parcels with C6-1 only as a secondary district. Keep one primary color per parcel. Maintain private matches by BBL and keep dimmed parcels selectable (R-008, R-015, R-038). D-016 replaced the original per-parcel dimming technique.
 
 ## D-015 — Drive the sidebar from the working selection
 

@@ -2,9 +2,11 @@
 
 **MVP scope.** [Milestones 1–5](roadmap.md) include the interactive map, zoning tree, cluster view, hosting and shared scenarios. Exports, additional refinements and login are outside the current MVP. The letters A–G refer to the original brief.
 
+**Delivery status.** Milestone 1 covers local map exploration. The scenario menu previews available files. Tree and cluster views, hosting and shared annotations are scheduled in [Milestones 2–5](roadmap.md).
+
 ## Users and constraints
 
-A distributed team of 20 urban planners meets to identify a subset of roughly 10,000 parcels for further investigation. Each planner can use a separate computer. Typically only one or two planners record notes and decisions, though everyone has edit access. Prioritize analysis and visualization while keeping collaboration simple (see the [decision log](decisions.md)).
+A distributed team of 20 urban planners meets to shortlist parcels for further investigation. The brief estimated roughly 10,000 parcels. The local extract contains 16,588. Each planner can use a separate computer. Typically only one or two planners record notes and decisions, though everyone has edit access. Prioritize analysis and visualization while keeping collaboration simple (see the [decision log](decisions.md)).
 
 - R-001 — Planners can complete the workflow in a desktop web browser. Mobile and tablet support are out of scope.
 - R-002 — The MVP workflow can be completed without an in-app login.
@@ -16,7 +18,7 @@ A distributed team of 20 urban planners meets to identify a subset of roughly 10
 
 The base data is an augmented MapPLUTO extract covering Uptown and Midtown Manhattan, supplied as a geodatabase or GeoPackage. Updates are expected to be rare. The [parcel data specification](specs/parcel-data.md) separates the base data from scenario annotations.
 
-- R-003 — Scenario annotations join to base parcels by BBL (Borough-Block-Lot). The team assumes one BBL per parcel and one parcel per BBL in the base extract. The team validates the data manually.
+- R-003 — Scenario annotations join to base parcels by BBL (Borough-Block-Lot). The base extract uses one BBL per parcel and one parcel per BBL. Preparation checks ID format and uniqueness. The team manually validates parcel identity.
 - R-004 — A planner can create a new scenario.
 - R-005 — A planner can switch between existing scenarios. The displayed annotations belong to the active scenario.
 - R-006 — The team can incorporate a manually prepared CSV of scenario annotations by BBL. The CSV supplies no base parcel attributes. The import workflow and shared storage format remain open.
@@ -53,16 +55,16 @@ An optional warning may alert a planner before overwriting a newer saved copy if
 - R-022 — A planner can filter by membership in a named group from the active scenario. Members are matches under R-015. Applying the filter leaves the working selection unchanged.
 - R-023 — A saved note or group membership adds no visual marker or styling of its own. Planners inspect annotations in parcel details or explicitly filter by group.
 - R-029 — The [desktop workspace](specs/visual.md) places a scenario dropdown and filters across the top, parcel details on the left and the active visualization on the right. The map uses a light monochrome basemap to keep parcels legible.
-- R-030 — In the [desktop preview](specs/visual.md), the scenario dropdown lists each available scenario with a Sync button and offers Create new scenario. The original two placeholder filters are superseded by R-034. Scenario actions stay disabled until Milestone 4.
+- R-030 — In the [desktop preview](specs/visual.md), the scenario dropdown lists each available scenario with a Sync button and offers Create new scenario. Scenario actions stay disabled until Milestone 4.
 - R-031 — Superseded by R-038 and R-040 in Chunk 1.6. Inspection previously had its own state independent of selection.
 - R-032 — Keep address and BBL prominent above compact, collapsible sections with labels and values in two columns. Show codes alongside their descriptions when a verified description is available. See the [visual specification](specs/visual.md).
 - R-033 — The [detail configuration](../src/config.json) controls section order, initial expansion, field order, labels, units and visibility. Address and BBL remain above the sections. Show zoning districts, land use, lot area, building area and all six FAR values by default. Start the remaining sections collapsed.
-- R-034 — Use a single horizontally scrolling row of attribute dropdowns. Each contains its Color by switch and a legend with full-extract counts when unfiltered (see R-037 for dynamic counts). A thicker outline marks the coloring attribute. An independent funnel icon marks active filtering. Both indicators can coexist.
+- R-034 — Use a single horizontally scrolling row of attribute dropdowns. Each colorable attribute has a Color by switch and a legend with full-extract counts when unfiltered. Filter-only attributes show choices and counts (R-036, R-037). A thicker outline marks the coloring attribute. An independent funnel icon marks active filtering. Both indicators can coexist.
 - R-035 — Start with Land use. Choosing another attribute replaces the current coloring. Turning it off or choosing None restores uniform fill. Hover and inspection preserve thematic fills. Use the [configured scales and missing-value rules](specs/visual.md).
 - R-036 — In the [configured dropdowns](../src/config.json), match any checked value within one attribute and require all active attributes. Search the options for zoning and special districts. A match in any corresponding district field qualifies the parcel. Use inclusive numeric limits with editable inputs, a two-handle slider, a histogram and an option to include missing values where applicable.
-- R-037 — Update the map and matching count immediately. For each attribute, count parcels satisfying every other filter. Keep color scales fixed. Allow clearing one filter or all filters without changing coloring, map extent, inspection or the working selection. Dim nonmatches to 15% opacity and keep them inspectable.
+- R-037 — Update the map and matching count immediately. For each attribute, count parcels satisfying every other filter. Keep color scales fixed. Allow clearing one filter or all filters without changing coloring, map extent or the working selection. Dim nonmatches to 15% opacity and keep them inspectable.
 - R-038 — Hover temporarily highlights a parcel. A click selects just that parcel, including a dimmed parcel. Shift-click toggles its membership. Clicking empty map space or pressing Escape outside a menu or drawing clears the selection.
-- R-039 — **Select by area** lets a planner click polygon corners and double-click to finish. Select matching parcels whose centroids lie inside or on the boundary. Shift adds them to the existing selection. Escape or toggling the tool off cancels without changing selection. Finishing or cancelling restores navigation.
+- R-039 — **Select by area** lets a planner click polygon corners and double-click to finish. Select matching parcels whose centroids lie inside or on the boundary. Holding Shift at activation, the first corner or completion adds them to the existing selection. Escape or toggling the tool off cancels without changing selection. Finishing or cancelling restores navigation.
 - R-040 — With no selection show “No parcel selected”. With one parcel show its details (R-017). With multiple parcels show “X parcels selected” and a Clear selection button.
 - R-041 — Provide area selection in the zoning tree and clusters using parcel positions in the active view. Share the private selection by unique BBL across all three views (R-016, R-039).
 - R-042 — For the local 16,588-parcel map, target a load under 3 seconds, at least 30 FPS during pan and zoom, filter and color updates under 200 ms, single selection under 100 ms and polygon selection under 500 ms. These targets are provisional. See the [benchmark method and results](roadmap.md).
