@@ -1,12 +1,18 @@
 # Hosted scenarios
 
-[Requirements](../requirements.md) · [Milestones 3 and 4](../roadmap.md) · [Decisions D-031 through D-034](../decisions.md) · [Desktop controls](visual.md)
+[Requirements](../requirements.md) · [Milestones 3 and 4](../roadmap.md) · [Decisions D-031 through D-036](../decisions.md) · [Desktop controls](visual.md)
 
-## Soft Sites (OQ-1, OQ-2, R-002, R-003, R-006, R-020, R-027, R-028, R-051, R-052, R-063)
+## Soft Sites (OQ-1, OQ-2, R-003, R-006, R-020, R-027, R-028, R-052, R-063)
 
 The workshop uses one scenario, **Soft Sites**. The owner validates `data/raw/soft-sites.csv` and initializes `soft-sites.csv` in R2 once. That hosted CSV holds the shared annotations. Keep it independent of app and [parcel extract](parcel-data.md) deployments. Never reseed it during deployment. The local map and tree still run without Cloudflare credentials or a scenario.
 
-Serve prepared assets with Cloudflare Workers Static Assets. Route reads, edits and downloads through the Worker. Anyone with the URL can read and edit annotations and download all scenario columns. Keep the GeoPackage, credentials and recovery copies private. No planner upload, storage credentials or second scenario is needed.
+All signed-in planners can read and edit annotations and download all scenario columns. Keep the GeoPackage, credentials and recovery copies private. No planner upload, storage credentials or second scenario is needed.
+
+## Workshop login (OQ-1, R-020, R-027, R-058, R-072, R-074, R-075)
+
+The hosted URL opens a single password field and **log in** button. POST the password to `/login` over HTTPS. Check the request origin, limit login attempts separately to 60 per minute per IP to accommodate a shared workshop network, and allow retry after an error. Keep the password in a [Worker secret](../../README.md#workshop-password). Missing or blank configuration blocks access.
+
+Run the Worker before serving any asset. Require a valid 12-hour signed [Secure, HttpOnly cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie) for the workspace, parcel files and all API operations. Return HTTP 401 for unauthorized file and API requests. Send `Cache-Control: no-store`. Changing the password invalidates cookies signed with the previous password. If a session ends during editing, keep drafts in place and tell the planner to log in from another tab and retry.
 
 ## CSV contents (R-003, R-006, R-009, R-018, R-055 through R-057, R-064, R-068)
 
@@ -52,11 +58,11 @@ Persist each committed action immediately. A successful edit updates the planner
 
 Keep the active view, map camera, tree position and zoom, coloring, attribute filters, checked groups, ANY/ALL choice and selection private. Keep any unfinished comment tied to its BBL across Sync. Cancel shows the latest fetched text. Preserve pending edits on failure and allow retry. A failed refresh leaves the last loaded annotations usable.
 
-## Public writes and recovery (R-051, R-058, R-059, R-065, R-072)
+## Planner writes and recovery (R-058, R-059, R-065, R-072)
 
-Use a long random URL and discourage indexing. Enforce server-side validation, size limits and request rate limits. Reject invalid changes without altering stored data. Show actionable errors. Preserve the actual preceding file for each successful replacement, including rapid successive edits. Keep backups separate, owner-only and recoverable for 30 days with automatic expiration. Verify public requests cannot list, read or overwrite them. Document owner restoration.
+Use a long random URL and discourage indexing. Enforce server-side validation, size limits and request rate limits. Reject invalid changes without altering stored data. Show actionable errors. Preserve the actual preceding file for each successful replacement, including rapid successive edits. Keep backups separate, owner-only and recoverable for 30 days with automatic expiration. Verify even signed-in planner requests cannot list, read or overwrite them. Document owner restoration.
 
-### Worker contract (R-051, R-055, R-058, R-059, R-065, R-068 through R-073)
+### Worker contract (R-055, R-058, R-059, R-065, R-068 through R-073, R-075)
 
 GET `/api/soft-sites` returns columns, notes and lots by BBL. GET `/api/soft-sites.csv` downloads the latest protected copy. POST JSON to `/api/soft-sites` with distinct current `bbls` and either `type: "comment"` with one lot and a `comment`, or `type: "groups"` with a `memberships` object of group names to booleans and/or `create` containing a name and optional description. An empty selection can create an empty group. No arbitrary storage keys or file replacements.
 

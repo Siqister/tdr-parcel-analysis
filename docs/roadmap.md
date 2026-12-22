@@ -1,6 +1,6 @@
 # Roadmap
 
-**Milestone 4 complete · Next is 5.1.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Chunk 3.3 is verified locally. Chunks 3.4 and 3.5 are live. The second-computer check passed. Only workshop network verification remains in 3.6. Chunks 4.1–4.3 are live. The 4.4 collaboration rehearsal passed. Next, compare candidate and skip examples to define cluster similarity. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Chunk 4.5 verified locally · Deployment pending before Milestone 5.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Chunk 3.3 is verified locally. Chunks 3.4 and 3.5 are live. The second-computer check passed. Only workshop network verification remains in 3.6. Chunks 4.1–4.3 are live. The 4.4 collaboration rehearsal passed. After shared login, compare candidate and skip examples to define cluster similarity. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -9,10 +9,10 @@
 | 1. Local parcel exploration | Inspect, color, filter and select parcels on a desktop map. | OQ-5 verified locally, workshop check pending |
 | 2. Zoning tree | Explore the same parcels by zoning while retaining analytical state. | OQ-5 verified locally, workshop check pending |
 | 3. Hosting and storage | Host the app, refresh parcels and load, sync and download Soft Sites. | OQ-1 and OQ-2 approach agreed, workshop check pending (OQ-5) |
-| 4. Collaborative scenarios | Filter privately and save shared group and comment edits immediately. | |
+| 4. Collaborative scenarios | Log in with the workshop password, filter privately and save shared edits immediately. | |
 | 5. Clusters and workshop rehearsal | Explore similarity and verify the complete workflow across three views. | OQ-4 and OQ-5 for clusters |
 | 6. Data interchange and refinement | Consider other exports and workflow improvements after the MVP. | |
-| 7. Future scope | Defer scenario management, login and future requests. | |
+| 7. Future scope | Defer scenario management and future requests. | |
 
 **Schedule risk.** Workshop performance and similarity criteria remain open. Before Milestone 5, identify a few parcels planners expect to be similar or different. Use those examples to test the rules before building each full view. Reserve time before the workshop to rehearse on separate computers.
 
@@ -284,6 +284,15 @@ Workshop network performance remains open in 3.6. The rehearsal tested two simul
 
 **Independent review follow-up** on `codex/milestone-4-review`, verified locally. Failed bulk submissions survive dismissal and Sync for the same selection. Cancel and changing selection clear them. Blocked selection attempts now explain when to try again. Enforced the 128-column limit on seed files and first comments. Checked request guards and preview cleanup. All 11 Python, 70 static and 81 Worker preview tests passed, along with the Worker dry run. Deployed `bf161ca` from main as Worker version `52f9c0d5-45b4-4596-94a6-ff993c0b9080`. After an initial asset mismatch, two fresh Chrome sessions at 1280 and 1024 px matched the deployed HTML and annotation script. Verified noindex, 7,792 parcels, tree and map, live Sync and identical bulk retries with both POSTs intercepted locally. The production CSV checksum stayed unchanged. The workshop network check remains open in 3.6.
 
+### Chunk 4.5 — Protect workshop access
+
+**Verified locally** on `codex/4-5-workshop-login`. All 11 Python, 72 static and 85 Worker preview tests passed. The Wrangler dry run passed. [Shared login](requirements.md) supersedes the URL-only access tested in 3.1 and 3.6. See [D-036](decisions.md).
+
+- [x] R-074 — [Chrome](../tests/map.test.mjs) verified a masked field and **log in** button, incorrect password, retry with Enter, 7,792 parcels and reload. Reviewed the screen at 1024 × 700.
+- [x] R-075, R-058 — Direct GeoJSON, config, script, scenario and CSV requests returned 401 without login. [Worker tests](../tests/worker.test.mjs) confirmed no asset or storage access for unauthorized requests, including edits. Verified rate limiting, expiry, changed password, altered cookies and missing secret.
+- [x] R-020, R-028, R-066, R-072 — A draft survived session loss, login in another tab and Sync. Both [read-only](../tests/hosted-rehearsal.mjs) and [collaboration](../tests/collaboration-rehearsal.mjs) rehearsals ran on a disposable local Worker with 20 independent Chrome logins on one Mac. Two simultaneous edits survived and all 20 sessions synced and downloaded the expected CSV.
+- [ ] R-074, R-075 — [Set the workshop secret and deploy](../README.md#workshop-password). Verify anonymous direct requests are denied and repeat the signed-in flow on two computers. Next is 5.1.
+
 ## Milestone 5 — Clusters and MVP rehearsal
 
 1. **5.1** Define similarity attributes, missing-value handling and what filtering does to cluster membership. Check the proposed method against the example parcels.
@@ -293,7 +302,7 @@ Workshop network performance remains open in 3.6. The rehearsal tested two simul
 
 ## After the MVP
 
-**Milestone 6** covers other exports and improvements based on workshop feedback. **Milestone 7** holds deferred scenario creation, switching, planner CSV uploads and login (R-004, R-005, R-021, R-053, R-054).
+**Milestone 6** covers other exports and improvements based on workshop feedback. **Milestone 7** holds deferred scenario creation, switching, and planner CSV uploads (R-004, R-005, R-021, R-053, R-054).
 
 ## Discovery progress
 

@@ -47,15 +47,25 @@ To rebuild parcels and check the CSV together, run `python3 src/prepare.py --che
 
 ## Cloudflare hosting
 
-The Worker serves prepared parcels and one shared Soft Sites CSV. Anyone with the URL has planner access. Keep sensitive data out. The local Worker preview uses a temporary R2 copy of `data/raw/soft-sites.csv` and discards edits on exit. Real deployments reuse the hosted file.
+The Worker requires one shared password for the app, prepared parcels and Soft Sites CSV. The Python server on port 8000 has no login. Keep it bound to loopback. The local Worker preview uses a temporary R2 copy of `data/raw/soft-sites.csv` and discards edits on exit. Real deployments reuse the hosted file.
 
-After local preparation, run `npm run host:check` for a Wrangler dry run. Run `npm run host:preview` and open [the local Worker](http://127.0.0.1:8787/). In another terminal run `WORKER_PREVIEW=1 npm test` to exercise the app, indexing headers and private file exclusions. Restart the preview after preparing new assets.
+After local preparation, run `npm run host:check` for a Wrangler dry run. Run `npm run host:preview` and open [the local Worker](http://127.0.0.1:8787/). Use the local-only password `preview`. In another terminal run `WORKER_PREVIEW=1 npm test` to exercise the app, indexing headers and private file exclusions. Restart the preview after preparing new assets.
 
-The [hosting script](src/host.py) copies only the listed public files into a fresh temporary directory. It writes an indexing directive using [Cloudflare static headers](https://developers.cloudflare.com/workers/static-assets/headers/). It generates the random Worker name once in Git-ignored `worker-name.local`. Keep that file for repeat deployments. On a fresh checkout, restore the existing Worker name from the dashboard before deploying to keep the URL.
+The [hosting script](src/host.py) copies only the listed app files into a fresh temporary directory. It writes an indexing directive using [Cloudflare static headers](https://developers.cloudflare.com/workers/static-assets/headers/). It generates the random Worker name once in Git-ignored `worker-name.local`. Keep that file for repeat deployments. On a fresh checkout, restore the existing Worker name from the dashboard before deploying to keep the URL.
 
 1. Sign in to the [Cloudflare dashboard](https://dash.cloudflare.com/) and select the intended account under Workers & Pages. Keep the free plan. If prompted, choose an available [workers.dev subdomain](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/). Leave an existing subdomain unchanged.
 2. From the project root run `npx wrangler login --scopes account:read user:read workers_scripts:write workers:write`. Review the [browser authorization](https://developers.cloudflare.com/workers/wrangler/commands/general/) and confirm the account locally with `npx wrangler whoami`. Keep credentials out of the project and chat.
-3. Enable R2 and complete the one-time setup below before the first scenario release. Once the intended account is confirmed, `npm run host:deploy` publishes the prepared files. Use the printed HTTPS URL on two computers. Confirm both views, the parcel count, the indexing header and the same missing private paths as in the preview. Record evidence in the [roadmap](docs/roadmap.md).
+3. Enable R2 and complete the one-time setup below before the first scenario release. Confirm the intended account and follow the password and deployment steps below.
+
+### Workshop password
+
+For the existing Worker, set `WORKSHOP_PASSWORD` as a [Cloudflare secret](https://developers.cloudflare.com/workers/configuration/secrets/) under **Settings → Variables and Secrets**. Use a unique, randomly generated password from a password manager. Keep it out of Git, chat and command history. Share it privately with the planners. Everyone who knows it can view and download data and edit Soft Sites.
+
+Run `npm run host:deploy` with the prepared files. **Setting a secret alone leaves the old public code running.** The new Worker blocks access if the secret is absent. For a brand-new Worker, deploy first, then add the secret. To rotate it later, edit the secret in Cloudflare and deploy that change. Existing sessions will need to log in again.
+
+In a private window, check the HTTPS URL shows only the login form. Before logging in, check that `/parcels.geojson`, `/api/soft-sites` and `/api/soft-sites.csv` each return 401. Log in on two computers. Confirm both views, the parcel count, Sync, Download CSV, the indexing header and the same missing private paths as in the preview. Record evidence in the [roadmap](docs/roadmap.md).
+
+Sessions last 12 hours. If a session ends while editing, open the app in a second tab, log in and retry in the original tab to keep the draft.
 
 ### Initialize and recover Soft Sites
 
@@ -81,7 +91,7 @@ Save edits and close the layer in QGIS. Keep a dated copy of the previous GeoPac
 
 - Keep the internal layer name `mappluto_26v3_lcpa_clip__mappluto_26v3_clipped`, MultiPolygon geometry and current CRS (EPSG:2263). Check the actual layer name when exporting to a new GeoPackage.
 - Preserve one unique ten-digit BBL per parcel and all [configured columns](src/config.json). Manually check identifiers for changed boundaries, splits and mergers. A reused BBL could attach annotations to the wrong parcel.
-- Existing attribute values and geometry update on preparation. For a new field, [configure its display](#configure-parcel-details) before preparing. Only configured attributes are included. Review all included values for public release, even hidden fields.
+- Existing attribute values and geometry update on preparation. For a new field, [configure its display](#configure-parcel-details) before preparing. Only configured attributes are included. Review all included values for sharing with planners, even hidden fields.
 
 ### 2. Prepare and preview
 
@@ -140,7 +150,7 @@ Run `python3 -m unittest discover -s tests -v` for the Python fixture checks. Ru
 
 For the [collaboration rehearsal](tests/collaboration-rehearsal.mjs), start a fresh `npm run host:preview` and run `node tests/collaboration-rehearsal.mjs` in another terminal. This writes six edits to the disposable copy at `127.0.0.1:8787` and ignores `APP_URL`. Two of 20 isolated Chrome sessions edit the same lots. All 20 Sync and download the result. Stop the preview after the run and start a fresh one before repeating or running other write tests.
 
-To rehearse a hosted release, set `APP_URL` to the full workshop URL in your shell. Run `node tests/hosted-rehearsal.mjs` when nobody is changing the CSV. It opens 20 isolated Chrome sessions in sequence, then syncs and downloads in parallel. Without `APP_URL` it targets the temporary Worker on port 8787. The two benchmarks below also honor `APP_URL` and otherwise use port 8000.
+To rehearse a hosted release, set `APP_URL` to the full HTTPS workshop URL and supply `WORKSHOP_PASSWORD` through your shell environment for the rehearsal or benchmarks. Use a hidden prompt or password manager. Run `node tests/hosted-rehearsal.mjs` when nobody is changing the CSV. It logs in with 20 isolated Chrome sessions in sequence, then syncs and downloads in parallel. Without `APP_URL` it targets the temporary Worker on port 8787. The two benchmarks below also honor `APP_URL` and otherwise use port 8000.
 
 Run `node tests/benchmark.mjs` separately with the same server, Chrome and internet access for the street tiles. Close other intensive workloads first. It prints the renderer, latencies in milliseconds and pan/zoom FPS for three browser contexts. Compare each run with the [Chunk 1.7 targets and results](docs/roadmap.md). The script checks the workflow and reports timings without failing on timing variance.
 

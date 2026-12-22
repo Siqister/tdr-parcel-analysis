@@ -27,6 +27,8 @@ class HostingTests(unittest.TestCase):
         self.assertEqual(config["name"], name)
         self.assertTrue(config["workers_dev"])
         self.assertFalse(config["preview_urls"])
+        self.assertIs(config["assets"]["run_worker_first"], True)
+        self.assertEqual(config["assets"]["binding"], "ASSETS")
         public = self.root / config["assets"]["directory"]
         self.assertEqual({p.name for p in public.iterdir()}, {*PUBLIC_FILES, "_headers"})
         self.assertIn("/*\n  X-Robots-Tag: noindex", (public / "_headers").read_text())

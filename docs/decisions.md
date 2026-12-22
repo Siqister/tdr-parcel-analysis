@@ -146,7 +146,7 @@ Preserve additional columns without exposing controls for them. Keep unmatched r
 
 ## D-028 — Allow public collaboration with private recovery (OQ-1)
 
-**Update.** D-031 limits public edits to Soft Sites annotations. D-032 keeps recovery for each replacement.
+**Update.** D-036 supersedes public access. D-031 limits edits to Soft Sites annotations. D-032 keeps recovery for each replacement.
 
 The owner accepts public read and write access for the current data and notes. Anyone who receives a forwarded URL has the same planner permissions. Revisit this decision before introducing sensitive data. Reduce accidental discovery and abuse, confirm upload replacements and keep 30 days of owner-only recovery copies. These copies support recovery from overwrites without adding user accounts or a planner-facing history (R-020, R-051, R-054, R-058, R-059).
 
@@ -160,11 +160,11 @@ The revised source resolves the earlier lack of 100-foot coverage. Revisit D-025
 
 ## D-031 — Use Soft Sites for the workshop (OQ-1, OQ-2)
 
-Planners expect to work in the app. The owner initializes one R2 object, `soft-sites.csv`. Offer **Download CSV** in the app so all planners can retrieve the latest saved file without storage credentials. Defer scenario creation, switching and planner uploads. Retain public link access, server validation and owner-only recovery from D-026 through D-028 ([R-051 through R-059, R-063](requirements.md)).
+Planners expect to work in the app. The owner initializes one R2 object, `soft-sites.csv`. Offer **Download CSV** in the app so all planners can retrieve the latest saved file without storage credentials. Defer scenario creation, switching and planner uploads. D-036 supersedes public link access. Retain server validation and owner-only recovery from D-026 through D-028 ([R-051 through R-059, R-063](requirements.md)).
 
 ## D-032 — Save individual changes and pull updates on demand (OQ-2)
 
-An older browser copy must not erase someone else’s unrelated work. Apply each committed edit to the latest saved CSV, coordinating concurrent writes. The last successful edit to the same field wins. Retain the displaced file for recovery. This supersedes D-004 and the manual Save and Reload portion of D-027. No login, live updates or author history.
+An older browser copy must not erase someone else’s unrelated work. Apply each committed edit to the latest saved CSV, coordinating concurrent writes. The last successful edit to the same field wins. Retain the displaced file for recovery. This supersedes D-004 and the manual Save and Reload portion of D-027. D-036 adds shared login. No live updates or author history.
 
 Sync pulls saved data while planners keep their place, filters, selection and drafts. A refreshed group can change which lots match. D-003 concerns only a future scenario switch ([R-007 through R-009, R-065, R-066, R-072](requirements.md)).
 
@@ -179,3 +179,9 @@ Use one JavaScript CSV reader and writer for local validation and the Worker. Th
 ## D-035 — Coordinate Soft Sites edits in the Worker (OQ-1, OQ-2)
 
 Use one private R2 bucket and a fixed current key. Save the read version under a unique recovery key before a conditional write using its ETag. On contention reread and reapply the requested fields. An unsuccessful attempt may leave a redundant recovery file. Bound retries and report failure so a planner can retry. This keeps the complete CSV downloadable and supports one or two active editors. [R2 limits concurrent writes to one key](https://developers.cloudflare.com/r2/platform/limits/). Revisit this approach if the workshop requires sustained simultaneous editing (R-058, R-059, R-065, R-072).
+
+## D-036 — Require one workshop password before Milestone 5 (OQ-1)
+
+The extract now includes proprietary information. A forwarded link used to grant full access. The owner will give all 20 planners one password because everyone has the same permissions and the workshop needs no attribution. This supersedes the public access portions of D-028, D-031 and D-032 (R-002 and R-051 replaced by R-074 and R-075). Owner recovery and the loopback development workflow stay unchanged.
+
+Run the [Worker before every asset](https://developers.cloudflare.com/workers/static-assets/binding/#run_worker_first) so a direct GeoJSON request requires the same session as the workspace and Soft Sites. A signed cookie lasts 12 hours to cover a workshop day without adding a session database. Use a unique, randomly generated [Worker secret](https://developers.cloudflare.com/workers/configuration/secrets/). Rotating it ends access on subsequent requests for everyone. It cannot recall downloaded files or data already in an open tab.

@@ -169,7 +169,9 @@ async function start() {
     if (!tree) {
       treeButton.disabled = true
       try {
-        const rules = await fetch("./zoning-tree-config.json").then(r => r.json())
+        const response = await fetch("./zoning-tree-config.json")
+        if (response.status === 401) return showNotice((await response.json()).error)
+        const rules = await response.json()
         tree = renderTree(panel, districts(rules, data.features), selection.click)
       } catch (error) {
         console.error(error)

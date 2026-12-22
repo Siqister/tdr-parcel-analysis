@@ -1,3 +1,4 @@
+import { requireLogin } from "./login.js"
 import { MAX_COLUMNS, parseScenario, serializeScenario, downloadCsv } from "./scenario.js"
 
 const current = "soft-sites.csv"
@@ -84,7 +85,16 @@ async function persist(bucket, edit, keys) {
 }
 
 async function handle(request, env, keys) {
+  const denied = await requireLogin(request, env)
+  if (denied) return denied
   const path = new URL(request.url).pathname
+  if (!path.startsWith("/api/")) {
+    if (!["GET", "HEAD"].includes(request.method)) return error("Not found.", 404)
+    const asset = await env.ASSETS.fetch(request)
+    const response = new Response(asset.body, asset)
+    response.headers.set("Cache-Control", "no-store")
+    return response
+  }
   const download = path === "/api/soft-sites.csv"
   if (!download && path !== "/api/soft-sites") return error("Not found.", 404)
   const writing = request.method === "POST" && !download

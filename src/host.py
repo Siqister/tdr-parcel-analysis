@@ -1,4 +1,4 @@
-"""Run Wrangler against an isolated copy of the public parcel app."""
+"""Run Wrangler against an isolated copy of the workshop parcel app."""
 
 import argparse
 import json
@@ -45,7 +45,8 @@ def stage(source, directory, name):
         "compatibility_date": "2026-06-01",
         "workers_dev": True,
         "preview_urls": False,
-        "assets": {"directory": "./public"},
+        "compatibility_flags": ["nodejs_compat"],
+        "assets": {"directory": "./public", "binding": "ASSETS", "run_worker_first": True},
     }))
     return config
 
@@ -65,7 +66,8 @@ def bind_scenario(config):
         "r2_buckets": [{"binding": "SCENARIOS", "bucket_name": settings["name"] + "-sites"}],
         "ratelimits": [
             {"name": name, "namespace_id": namespace, "simple": {"limit": limit, "period": 60}}
-            for name, namespace, limit in [("READS", "34701", 240), ("WRITES", "34702", 60)]
+            for name, namespace, limit in [("READS", "34701", 240), ("WRITES", "34702", 60),
+                                           ("LOGINS", "34703", 60)]
         ],
     })
     config.write_text(json.dumps(settings))
@@ -85,6 +87,7 @@ if __name__ == "__main__":
         config = stage(Path("data/prepared"), Path(tmp), worker_name(Path("worker-name.local")))
         bind_scenario(config)
         if args.action == "preview":
+            (config.parent / ".dev.vars").write_text("WORKSHOP_PASSWORD=preview\n")
             subprocess.run(["node", "src/check-scenario.js"], check=True)
             state = str(Path(tmp).resolve() / "state")
             bucket = worker_name(Path("worker-name.local")) + "-sites"

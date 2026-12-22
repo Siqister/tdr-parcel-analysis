@@ -1,4 +1,5 @@
 // Writes to a freshly seeded, disposable loopback Worker. Never use APP_URL here.
+import { openApp } from "./login.mjs"
 import assert from "node:assert/strict"
 import { readFile } from "node:fs/promises"
 import { chromium } from "playwright-core"
@@ -71,7 +72,7 @@ try {
     page.setDefaultTimeout(20000)
     await page.route("https://tiles.openfreemap.org/**", route => route.fulfill({ status: 503 }))
     if (i < 2) await observeMap(page)
-    await page.goto(url)
+    await openApp(page, url)
     await page.getByText("7,792 parcels").waitFor()
     await open(page)
     await page.getByText(/Synced at/).waitFor()

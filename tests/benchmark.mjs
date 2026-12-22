@@ -1,4 +1,5 @@
 // Run separately from the test suite to avoid competing for GPU time.
+import { openApp } from "./login.mjs"
 import assert from "node:assert/strict"
 import { observeMap } from "./map-probe.mjs"
 import { chromium } from "playwright-core"
@@ -10,7 +11,7 @@ async function run() {
   const errors = []
   page.on("pageerror", error => errors.push(error.message))
   await observeMap(page)
-  await page.goto(process.env.APP_URL || "http://127.0.0.1:8000/")
+  await openApp(page, process.env.APP_URL || "http://127.0.0.1:8000/")
   await page.waitForFunction(() => window.mapProbe?.loaded() && !document.querySelector("#select-area").disabled)
   const times = { load: Math.round(await page.evaluate(() => performance.now())) }
   const renderer = await page.evaluate(() => {

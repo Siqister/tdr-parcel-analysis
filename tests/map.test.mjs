@@ -1,31 +1,72 @@
+import { openApp } from "./login.mjs"
 import { observeMap } from "./map-probe.mjs"
 import assert from "node:assert/strict"
 import { before, after, test } from "node:test"
 import { chromium } from "playwright-core"
 
 const url = process.env.WORKER_PREVIEW ? "http://127.0.0.1:8787/" : "http://127.0.0.1:8000/"
-let browser
+let browser, storageState
 before(async () => {
   browser = await chromium.launch({ channel: "chrome", args: ["--enable-unsafe-swiftshader"] })
+  if (process.env.WORKER_PREVIEW) {
+    const page = await browser.newPage()
+    await page.route(/^https:/, route => route.abort())
+    await openApp(page, url)
+    storageState = await page.context().storageState()
+    await page.close()
+  }
 })
 after(async () => browser?.close())
 
+function authenticatedFetch(path, options = {}) {
+  const cookie = storageState.cookies.map(c => c.name + "=" + c.value).join("; ")
+  return fetch(path, { ...options, headers: { ...options.headers, cookie } })
+}
+
 if (process.env.WORKER_PREVIEW) {
+  test("only the login form is public, including after an incorrect password", async t => {
+    for (const path of ["parcels.geojson", "config.json", "map.js", "api/soft-sites", "api/soft-sites.csv"]) {
+      const response = await fetch(url + path)
+      assert.equal(response.status, 401, path)
+      assert.match(response.headers.get("cache-control"), /no-store/)
+    }
+    const page = await browser.newPage()
+    t.after(() => page.close())
+    await page.route(/^https:/, route => route.abort())
+    await page.goto(url)
+    assert.equal(await page.locator("input, button, a, img, svg, script").count(), 2)
+    const field = page.getByLabel("Password")
+    assert.equal(await field.getAttribute("type"), "password")
+    await field.fill("wrong")
+    await page.getByRole("button", { name: "log in", exact: true }).click()
+    await page.getByRole("alert").getByText(/Incorrect password/).waitFor()
+    assert.equal(await field.inputValue(), "")
+    assert.equal((await page.context().cookies()).length, 0)
+    await field.fill("preview")
+    await field.press("Enter")
+    await page.getByText("7,792 parcels").waitFor()
+    await page.reload()
+    await page.getByText("7,792 parcels").waitFor()
+    assert.equal(await page.evaluate(() => document.cookie), "")
+  })
+
   test("Cloudflare excludes local files and discourages indexing", async () => {
     for (const resource of ["", "parcels.geojson", "config.json"]) {
-      const response = await fetch(url + resource, { method: "HEAD" })
+      const response = await authenticatedFetch(url + resource, { method: "HEAD" })
       assert.equal(response.status, 200, resource)
+      assert.match(response.headers.get("cache-control"), /no-store/)
       assert.match(response.headers.get("x-robots-tag"), /\bnoindex\b/, resource)
     }
     for (const resource of ["parcel_v1.gpkg", "scenario_1.csv", ".env", "wrangler.json", "_headers"]) {
-      assert.equal((await fetch(url + resource, { method: "HEAD" })).status, 404, resource)
+      assert.equal((await authenticatedFetch(url + resource, { method: "HEAD" })).status, 404, resource)
     }
   })
 }
 
 async function openPage(t) {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1024 } })
-  t.after(() => page.close())
+  const context = await browser.newContext({ storageState, viewport: { width: 1440, height: 1024 } })
+  t.after(() => context.close())
+  const page = await context.newPage()
   page.setDefaultTimeout(10000)
   // Exercise the real local renderer without depending on the tile service.
   await page.route(/^https:/, route => route.fulfill({ status: 503 }))
@@ -881,7 +922,7 @@ test("classic scrollbar gutter stays fixed when drawing starts and stops", async
     channel:"chrome", args:["--enable-unsafe-swiftshader"], ignoreDefaultArgs:["--hide-scrollbars"],
   })
   t.after(() => chrome.close())
-  const page = await chrome.newPage({viewport:{width:1440, height:1024}})
+  const page = await chrome.newPage({storageState, viewport:{width:1440, height:1024}})
   await page.route(/^https:/, route => route.fulfill({status:503}))
   await page.goto(url)
   await page.addStyleTag({content:"#tree::-webkit-scrollbar { width: 15px }"})
@@ -1034,7 +1075,7 @@ if (process.env.WORKER_PREVIEW) {
     const before = await state()
     const position = await lot.boundingBox()
     const name = "Preview " + Date.now()
-    const result = await fetch(url + "api/soft-sites", { method: "POST",
+    const result = await authenticatedFetch(url + "api/soft-sites", { method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ type: "groups", bbls: [], create: { name } }) })
     assert.equal(result.status, 200)
@@ -1171,12 +1212,12 @@ if (process.env.WORKER_PREVIEW) {
 function restoreAfter(t, edit) {
   t.after(async () => {
     if (edit.memberships) {
-      const { columns } = await (await fetch(url + "api/soft-sites")).json()
+      const { columns } = await (await authenticatedFetch(url + "api/soft-sites")).json()
       for (const name of Object.keys(edit.memberships)) {
         if (!columns.includes("group:" + name)) delete edit.memberships[name]
       }
     }
-    const response = await fetch(url + "api/soft-sites", { method: "POST",
+    const response = await authenticatedFetch(url + "api/soft-sites", { method: "POST",
       headers: { "Content-Type": "application/json" }, body: JSON.stringify(edit) })
     assert.ok(response.ok, await response.text())
   })
@@ -1186,7 +1227,7 @@ if (process.env.WORKER_PREVIEW) {
   // These edits target only the disposable, loopback Worker started by host:preview.
   const saved = async () => {
     const { parseScenario } = await import("../src/scenario.js")
-    return parseScenario(await (await fetch(url + "api/soft-sites.csv")).text())
+    return parseScenario(await (await authenticatedFetch(url + "api/soft-sites.csv")).text())
   }
   const openEditor = async t => {
     const page = await openPage(t)
@@ -1198,6 +1239,23 @@ if (process.env.WORKER_PREVIEW) {
   const lot = (page, key) => page.locator(`#tree [data-bbl="${key}"]`)
   const failOnce = page => page.route("**/api/soft-sites", route =>
     route.fulfill({ status: 503, json: { error: "Please retry." } }), { times: 1 })
+
+  test("session loss preserves a draft while the planner logs in in another tab", async t => {
+    const page = await openEditor(t)
+    await lot(page, "1006700001").click()
+    await page.fill("#comment", "Keep this draft")
+    await page.context().clearCookies()
+    await page.click("#scenario-title")
+    await page.click("#sync")
+    await page.locator("#scenario-status").getByText(/Log in again/).waitFor()
+    const other = await page.context().newPage()
+    await other.route(/^https:/, route => route.abort())
+    await openApp(other, url)
+    await other.close()
+    await page.click("#sync")
+    await page.getByText(/Synced at/).waitFor()
+    assert.equal(await page.inputValue("#comment"), "Keep this draft")
+  })
 
   test("blocked selection shows feedback during a save and during Sync with a draft", async t => {
     const page = await openEditor(t)
@@ -1353,7 +1411,7 @@ if (process.env.WORKER_PREVIEW) {
     await page.getByText("Saved", { exact: true }).waitFor()
     assert.equal((await saved()).lots.get(p).comments, text)
     await box.fill("unfinished")
-    const result = await fetch(url + "api/soft-sites", { method: "POST",
+    const result = await authenticatedFetch(url + "api/soft-sites", { method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ type: "comment", bbls: [p], comment: "Another planner" }) })
     assert.equal(result.status, 200)
@@ -1416,7 +1474,7 @@ if (process.env.WORKER_PREVIEW) {
     await page.click("#cancel-comment")
     await page.getByRole("button", { name: "Remove from CB4" }).click()
     await page.getByText("No groups", { exact: true }).waitFor()
-    const data = await (await fetch(url + "api/soft-sites")).json()
+    const data = await (await authenticatedFetch(url + "api/soft-sites")).json()
     assert.ok(!data.lots["1011300001"])
   })
 }
@@ -1429,7 +1487,7 @@ if (process.env.WORKER_PREVIEW) {
     page.on("request", req => {
       if (req.method() === "POST" && req.url().endsWith("/api/soft-sites")) writes.push(req.postDataJSON())
     })
-    const saved = async () => (await (await fetch(url + "api/soft-sites")).json())
+    const saved = async () => (await (await authenticatedFetch(url + "api/soft-sites")).json())
     const p = "1006700001", q = "1010390038"
     const one = "Visit " + Date.now(), both = "Review " + Date.now()
     restoreAfter(t, { type: "groups", bbls: [p,q], memberships: {

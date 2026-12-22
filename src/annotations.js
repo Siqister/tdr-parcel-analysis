@@ -11,6 +11,10 @@ export function hostedScenario(features, setScenario) {
     download.disabled = true
     try {
       const response = await fetch("/api/soft-sites.csv", { cache: "no-store" })
+      if (response.status === 401) {
+        status.textContent = (await response.json()).error
+        return
+      }
       if (!response.ok || !response.headers.get("Content-Type")?.startsWith("text/csv")) throw new Error()
       const link = document.createElement("a")
       link.href = URL.createObjectURL(await response.blob())
@@ -175,6 +179,10 @@ export function hostedScenario(features, setScenario) {
     status.textContent = "Syncing…"
     try {
       const response = await fetch("/api/soft-sites", { cache: "no-store" })
+      if (response.status === 401) {
+        status.textContent = (await response.json()).error
+        return
+      }
       if (!response.ok) throw new Error()
       const next = await response.json()
       const keepDraft = dirty()

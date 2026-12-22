@@ -1,4 +1,5 @@
 // Run alone with the prepared app on port 8000, as for the Chrome tests.
+import { openApp } from "./login.mjs"
 import assert from "node:assert/strict"
 import { chromium } from "playwright-core"
 import { observeMap } from "./map-probe.mjs"
@@ -10,7 +11,7 @@ async function run(browser, viewport) {
   page.setDefaultTimeout(10000)
   await page.route("https://tiles.openfreemap.org/**", route => route.fulfill({ status: 503 }))
   await observeMap(page)
-  await page.goto(process.env.APP_URL || "http://127.0.0.1:8000/")
+  await openApp(page, process.env.APP_URL || "http://127.0.0.1:8000/")
   await page.waitForFunction(() => window.mapProbe?.loaded() && !document.querySelector("#tree-view").disabled)
   const times = {}
   // Start at input dispatch. Allow one paint opportunity after the app's frame
