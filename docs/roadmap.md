@@ -1,6 +1,6 @@
 # Roadmap
 
-**Milestone 3 · In progress.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Chunk 3.3 is verified locally. Chunks 3.4 and 3.5 are live. Finish workshop verification in 3.6. Next implementation is 4.1, private group filtering. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 3 · In progress.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Chunk 3.3 is verified locally. Chunks 3.4 and 3.5 are live. The second-computer check passed. Only workshop network verification remains in 3.6. Next implementation is 4.1, private group filtering. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -239,12 +239,13 @@ Chunk 2.5 is committed in `251962a`. Review regressions cover classic scrollbars
 
 ### Chunk 3.6 — Rehearse hosted access and recovery
 
-**Workshop confirmation pending** on `codex/3-6-hosted-rehearsal`. Live version `38fa93c5-35aa-4f71-9540-abd40493eb2e`. [Rehearsal commands](../README.md#tests).
+**Workshop network confirmation pending** on `codex/3-6-hosted-rehearsal`. Live version `38fa93c5-35aa-4f71-9540-abd40493eb2e`. [Rehearsal commands](../README.md#tests).
 
 - [x] R-002, R-028, R-051, R-055 through R-059, R-063 — On one Mac, 20 independent Chrome sessions opened the deployed app with staggered page loads. All 20 synced and downloaded matching CSVs in a parallel burst lasting 483 ms. Checked tree and map at 1024 and 1440 px. Verified owner recovery in 3.4.
 - [x] R-042, R-058, OQ-5 — Hosted Chrome 159 on Apple M4. Across three map runs median load was 1,278 ms, pan and zoom 59 FPS, selection 46 ms, full-area selection 96 ms. Filter and color changes took at most 147 ms. Tree median open was 134 ms at both widths, scroll 59 FPS at 1024 px and 60 FPS at 1440 px. Tree runs blocked street tiles. Measurements preceded the download-only correction.
 - [x] R-052, R-057 — After redeployment the remote CSV still matched the original. In the local Worker browser test, removing CB4 lot 1006700001 from the parcel response increased unmatched lots from one to two with its membership intact. Restoring the full response returned the count to one. Final checks passed, 67 Worker preview tests and 11 Python tests.
-- [ ] R-028, R-042, OQ-5 — Confirm Sync and Download CSV on a second computer and verify the workshop network. Repeat with interactive edits in 4.4.
+- [x] R-028 — The project owner confirmed checking Soft Sites Sync and Download CSV on a second computer.
+- [ ] R-042, OQ-5 — Verify hosted performance on the workshop network. Repeat with interactive edits in 4.4.
 
 ## Milestone 4 — Collaborative scenarios
 
