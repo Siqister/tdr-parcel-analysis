@@ -201,3 +201,9 @@ main:has(#map[inert]) [role=alert].basemap { display: none }
 #tags button { @apply flex min-w-0 items-center gap-1.5 rounded-full bg-surface px-2.5 py-1 text-left text-xs font-medium hover:bg-[#e5e6ed]; overflow-wrap: anywhere }
 #tags button::after { content: "×"; @apply text-base leading-4 text-muted }
 #new-group [role=status]:not(:empty) { @apply mt-3 }
+
+#bulk-tools .menu { @apply left-0 mt-2 }
+#memberships .member-count { @apply ml-auto shrink-0 text-xs text-muted tabular-nums }
+#memberships label.changed { @apply bg-surface font-semibold }
+#memberships label.changed .member-count { @apply text-ink }
+#pending-group span { max-height: 4rem; overflow-y: auto }

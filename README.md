@@ -14,6 +14,8 @@ The first workshop is targeted for mid-January 2027.
 
 - **Soft Sites → Create new group** saves an empty group with a unique name and optional description, even when parcels are selected.
 - Select one parcel in the map or tree. Use **Add to…** to check or uncheck groups. The × on a **Current scenario** tag also removes membership. Each change is shared immediately. The checkboxes in the upper-left menu only filter your own view.
+- With multiple parcels selected, **Add to…** shows the member count for each group. A dash means some of the selected lots belong. Click once to include all, again to remove all, and a third time to restore the original mix. Counts preview the result, including dimmed lots. **Apply** saves the changed groups together. **Cancel**, Escape or closing the menu discards the changes.
+- **Add to… → Create new group** uses the current selection. For one lot, **Create group** saves immediately. For multiple lots, **Stage group** adds the proposed group to the menu. You can edit or remove it before **Apply**.
 - Edit **Comments** and choose **Save** to replace the shared text. Save an empty field to clear it. **Sync** preserves unfinished text. **Cancel** restores the most recently loaded or saved comment. Changing selection with a draft offers Save, Discard or Stay.
 - If a write fails, check the error and retry. Practice with `npm run host:preview` to keep test edits out of the workshop file.
 

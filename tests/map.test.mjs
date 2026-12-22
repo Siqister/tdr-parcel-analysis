@@ -1345,3 +1345,104 @@ if (process.env.WORKER_PREVIEW) {
     assert.ok(!data.lots["1011300001"])
   })
 }
+
+if (process.env.WORKER_PREVIEW) {
+  test("Add to creates a group immediately for one lot and stages changes for a mixed selection", async t => {
+    const page = await openPage(t)
+    await page.setViewportSize({ width: 1024, height: 700 })
+    const writes = []
+    page.on("request", req => {
+      if (req.method() === "POST" && req.url().endsWith("/api/soft-sites")) writes.push(req.postDataJSON())
+    })
+    const saved = async () => (await (await fetch(url + "api/soft-sites")).json())
+    const p = "1006700001", q = "1010390038"
+    const one = "Visit " + Date.now(), both = "Review " + Date.now()
+    const open = () => page.click("#add-to summary")
+    const member = name => page.locator("#memberships").getByRole("checkbox", { name, exact: true })
+    const createGroup = async name => {
+      await page.click("#create-selected")
+      await page.fill("#new-group input", name)
+      await page.fill("#new-group textarea", "Walkthrough")
+      await page.click("#new-group [type=submit]")
+      await page.locator("#new-group").waitFor({ state: "hidden" })
+    }
+    await page.goto(url)
+    await page.click("#tree-view")
+    await page.locator(`[data-bbl="${p}"]`).click()
+    await open()
+    await createGroup(one)
+    assert.equal(writes.length, 1)
+    assert.deepEqual(writes[0].bbls, [p])
+    await page.getByRole("button", { name: "Remove from " + one }).waitFor()
+    await page.click("#scenario-title")
+    await page.locator("#group-options").getByLabel(one, { exact: true }).check()
+    await page.keyboard.press("Escape")
+    await page.locator(`[data-bbl="${q}"]`).click({ modifiers: ["Shift"] })
+    assert.equal(await page.locator("#tree .selected.dim").count(), 1)
+    assert.equal(await page.locator("#bulk-tools #add-to + #clear-selection").count(), 1)
+    await open()
+    for (const [name, checked, mixed, count] of [
+      ["CB4", true, false, "2/2"], [one, false, true, "1/2"], ["CB7", false, false, "0/2"],
+    ]) {
+      assert.deepEqual(await member(name).evaluate(el => [el.checked, el.indeterminate,
+        el.parentElement.querySelector(".member-count").textContent]), [checked, mixed, count])
+    }
+    await member(one).click()
+    assert.ok(await member(one).isChecked())
+    await member(one).click()
+    assert.ok(!await member(one).isChecked())
+    await member(one).click()
+    assert.ok(await member(one).evaluate(el => el.indeterminate))
+    assert.ok(await page.isDisabled("#apply-bulk"))
+    await member(one).click()
+    await createGroup(both)
+    await page.click("#cancel-bulk")
+    await open()
+    assert.ok(await page.isHidden("#pending-group"))
+    assert.ok(await member(one).evaluate(el => el.indeterminate))
+    await member("CB7").check()
+    await page.keyboard.press("Escape")
+    await open()
+    assert.ok(!await member("CB7").isChecked())
+    assert.equal(writes.length, 1)
+    const before = await saved()
+    await member(one).click()
+    await member("CB4").uncheck()
+    await member("CB7").check()
+    await createGroup(both)
+    assert.equal(writes.length, 1)
+    await page.route("**/api/soft-sites", route => route.fulfill({ status: 503, json: { error: "Retry this edit" } }), { times: 1 })
+    await page.click("#apply-bulk")
+    await page.getByText("Retry this edit").waitFor()
+    assert.deepEqual(await saved(), before)
+    assert.ok((await page.innerText("#pending-group")).includes(both))
+    assert.ok(await member(one).isChecked())
+    assert.deepEqual(await treeSelection(page), [p,q])
+    await page.click("#apply-bulk")
+    await page.locator("#bulk-status").getByText("Saved").waitFor()
+    assert.equal(writes.length, 3)
+    assert.deepEqual(writes[1], writes[2])
+    assert.deepEqual(writes[2].memberships, { [one]: true, CB4: false, CB7: true })
+    assert.deepEqual(writes[2].bbls, [p,q])
+    assert.deepEqual(await treeSelection(page), [p,q])
+    assert.equal(await page.locator("#tree .selected.dim").count(), 0)
+    const after = await saved()
+    assert.equal(after.notes["group:" + both], "Walkthrough")
+    for (const [key, row] of Object.entries(before.lots)) {
+      const included = key === p || key === q
+      assert.deepEqual(after.lots[key], {
+        ...row, ["group:" + both]: included ? "Y" : "",
+        ...(included ? { "group:CB4": "", "group:CB7": "Y", ["group:" + one]: "Y" } : {}),
+      })
+    }
+    // Restore the sample memberships for subsequent checks in this disposable preview.
+    for (const key of [p,q]) {
+      const restore = await fetch(url + "api/soft-sites", { method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "groups", bbls: [key], memberships: {
+          CB4: true, CB7: false, [one]: false, [both]: false,
+        } }) })
+      assert.ok(restore.ok)
+    }
+  })
+}

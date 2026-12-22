@@ -1,6 +1,6 @@
 # Roadmap
 
-**Milestone 4 · In progress.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Chunk 3.3 is verified locally. Chunks 3.4 and 3.5 are live. The second-computer check passed. Only workshop network verification remains in 3.6. Chunk 4.2 is live. Next is 4.3, multi-parcel membership edits and creating groups from a selection. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 4 · In progress.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Chunk 3.3 is verified locally. Chunks 3.4 and 3.5 are live. The second-computer check passed. Only workshop network verification remains in 3.6. Chunks 4.1–4.3 are live. Next is 4.4, the independent-planner rehearsal. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -268,8 +268,10 @@ Build on the verified storage operations and menu from Milestone 3. Use the [des
 
 ### Chunk 4.3 — Edit multiple lots and create groups from selection
 
-- [ ] R-010, R-016, R-018, R-040, R-065, R-068, R-070 — Create a group from one or many selected lots using **Add to…**. For multiple lots, verify placement before **Clear selection**, counts and unchecked, mixed and checked states. Apply additions and removals to the selection including dimmed lots. Leave other groups and unselected members intact.
-- [ ] R-065, R-070, R-072 — Cancel staged changes including group creation without writing. Fail a bulk edit, verify no partial change and retry without losing the intended selection.
+**Live and verified** on `codex/4-3-bulk-memberships`. Worker version `341bfe5c-9418-4132-9e7c-37071c506526`. All 11 Python, 65 static app and 74 Worker preview checks passed. Also ran the [Worker tests](../tests/worker.test.mjs) with the added name conflict case. All five passed.
+
+- [x] R-010, R-016, R-018, R-040, R-065, R-068, R-070 — [Chrome](../tests/map.test.mjs) created a group from one lot, selected a second dimmed lot and verified Add to… before Clear selection. Checked 0/2, 1/2 and 2/2 and the cycle back to mixed. One Apply created a described group and changed three memberships across both lots. Compared every row, including unselected lots and untouched columns. The filter recomputed without losing the selection.
+- [x] R-065, R-070, R-072 — Cancel and Escape discarded staged edits without a write. A simulated 503 preserved the proposed group and selected BBLs. Retry sent the same batch. The Worker rejected a conflicting name before any write and accepted the corrected batch with one recovery copy. All write tests used disposable data. Live Chrome sessions at 1024 and 1440 px verified the dialog, mixed state, staging and Cancel in the tree and map with writes blocked.
 
 ### Chunk 4.4 — Rehearse with independent planners
 

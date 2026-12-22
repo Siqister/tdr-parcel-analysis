@@ -62,7 +62,9 @@ For multiple parcels, put **Add to…** before **Clear selection**. Show each gr
 | 5/12 | Mixed | Include all 12 |
 | 12/12 | Checked | Remove all 12 |
 
-**Apply** commits just the groups changed by the planner. **Cancel** closes without writing. Include selected dimmed lots and leave unselected members untouched. Both versions of **Add to…** offer **Create new group** with the same fields as the scenario menu. The selected lots become the initial members. Show pending writes and actionable failures near the affected control.
+Show the proposed member counts as the planner makes changes. For a mixed group the second click stages removal from all selected lots and the third restores the original mix. **Apply** stays disabled until a group changes or a new group is staged. A failed request keeps the proposed changes and shows **Retry**.
+
+**Apply** commits just the groups changed by the planner. **Cancel** closes without writing. Include selected dimmed lots and leave unselected members untouched. Both versions of **Add to…** offer **Create new group** with the same fields as the scenario menu. The selected lots become the initial members. For one lot, **Create group** saves immediately. For many, **Stage group** returns to the menu with the new name and options to edit or remove the proposed group before Apply. Show pending writes and actionable failures near the affected control.
 
 ## Attribute dropdowns (R-008, R-014, R-034, R-035)
 

@@ -75,7 +75,7 @@ export function enableSelection(map, features, sections, getMatches, onSelection
     })
     selected = next
     show(selected)
-    editor?.select(id)
+    editor?.select(id, selected)
     onSelection(selected)
   }
   function hit(event) {

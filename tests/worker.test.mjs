@@ -97,3 +97,22 @@ test("private backups, uncached reads and protected download only", async () => 
   assert.match(download.headers.get("Content-Disposition"), /soft-sites.csv/)
   assert.equal(parseScenario(await download.text()).lots.get(p).comments, "\t'=1+2")
 })
+
+test("a conflicting group name rejects the whole selection edit before any writes", async () => {
+  const { send, read, copies } = fixture()
+  const batch = { ...create("A", [p,q]), memberships: { A: false } }
+  const before = read()
+  assert.equal((await send(batch)).status, 400)
+  assert.equal(copies.size, 0)
+  assert.deepEqual(read(), before)
+  batch.create.name = "New group"
+  assert.equal((await send(batch)).status, 200)
+  assert.equal(copies.size, 1)
+  const after = read()
+  for (const id of [p,q]) {
+    assert.equal(after.lots.get(id)["group:A"], "")
+    assert.equal(after.lots.get(id)["group:New group"], "Y")
+  }
+  assert.equal(after.lots.get(p).score, "007")
+  assert.equal(after.lots.get("9999999999")["group:A"], "Y")
+})

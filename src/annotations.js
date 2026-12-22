@@ -38,6 +38,16 @@ export function hostedScenario(features, setScenario) {
   const message = document.querySelector("#edit-status")
   const failure = document.querySelector("#edit-error")
   const retry = document.querySelector("#retry-membership")
+  const createSelected = document.querySelector("#create-selected")
+  const bulkTools = document.querySelector("#bulk-tools")
+  const singleTools = document.querySelector("#single-tools")
+  const bulkActions = document.querySelector("#bulk-actions")
+  const bulkStatus = document.querySelector("#bulk-status")
+  const bulkError = document.querySelector("#bulk-error")
+  const pending = document.querySelector("#pending-group")
+  const apply = document.querySelector("#apply-bulk")
+  const changes = new Map()
+  let selected = [], stagedGroup = null, fromSelection = false
   let scenario, id = null, saving = false, syncing = false
   const current = () => scenario?.lots[id] ?? {}
   const savedText = () => (current().comments ?? "").replace(/\r\n?/g, "\n")
@@ -47,9 +57,10 @@ export function hostedScenario(features, setScenario) {
     sync.disabled = saving || syncing
     create.disabled = !scenario || saving || syncing
     for (const control of form.elements) control.disabled = saving
-    for (const control of document.querySelectorAll("#memberships input, #annotations button")) {
+    for (const control of document.querySelectorAll("#memberships input, #add-to button, #annotations button")) {
       control.disabled = saving || syncing
     }
+    apply.disabled = saving || syncing || (!changes.size && !stagedGroup)
     comment.readOnly = saving
     actions.hidden = !dirty()
   }
@@ -61,10 +72,56 @@ export function hostedScenario(features, setScenario) {
     retry.onclick = retryAction
   }
 
+  function stageGroup(group) {
+    stagedGroup = group
+    pending.hidden = !group
+    pending.querySelector("span").textContent = group ? "New group · " + group.name : ""
+    createSelected.querySelector("span").textContent = group ? "Edit new group" : "Create new group"
+    bulkError.textContent = ""
+    apply.textContent = "Apply"
+    controls()
+  }
+
+  function resetBulk() {
+    changes.clear()
+    stageGroup(null)
+  }
+
+  function bulkOption(label, input, name, count) {
+    const total = selected.length
+    const initial = count === 0 ? false : count === total ? true : null
+    const badge = document.createElement("span")
+    badge.className = "member-count"
+    label.append(badge)
+    input.setAttribute("aria-label", name)
+    function display(state) {
+      input.checked = state === true
+      input.indeterminate = state === null
+      const members = state === null ? count : state ? total : 0
+      badge.textContent = members + "/" + total
+      input.setAttribute("aria-description", members + " of " + total + " selected parcels")
+      label.classList.toggle("changed", state !== initial)
+    }
+    display(initial)
+    input.onchange = () => {
+      // A mixed group cycles through all, none, then its original membership.
+      const state = initial === null && changes.get(name) === false ? null : input.checked
+      if (state === initial) changes.delete(name)
+      else changes.set(name, state)
+      display(state)
+      bulkError.textContent = ""
+      apply.textContent = "Apply"
+      controls()
+    }
+  }
+
   function renderParcel() {
-    add.hidden = section.hidden = !id || !scenario
-    if (section.hidden) return
-    const row = current()
+    section.hidden = !id || !scenario
+    add.hidden = !selected.length || !scenario
+    if (add.hidden) return
+    if (id && add.parentElement !== singleTools) singleTools.append(add)
+    if (!id && add.parentElement !== bulkTools) bulkTools.prepend(add)
+    bulkActions.hidden = !!id
     list.replaceChildren()
     tags.replaceChildren()
     for (const field of scenario.columns) {
@@ -74,10 +131,15 @@ export function hostedScenario(features, setScenario) {
       const input = document.createElement("input")
       input.type = "checkbox"
       input.value = field
-      input.checked = row[field] === "Y"
-      input.onchange = () => membership(name, input.checked)
       label.append(input, name)
       list.append(label)
+      if (!id) {
+        const count = selected.reduce((n, key) => n + (scenario.lots[key]?.[field] === "Y" ? 1 : 0), 0)
+        bulkOption(label, input, name, count)
+        continue
+      }
+      input.checked = current()[field] === "Y"
+      input.onchange = () => membership(name, input.checked)
       if (input.checked) {
         const tag = document.createElement("button")
         tag.textContent = name
@@ -87,7 +149,7 @@ export function hostedScenario(features, setScenario) {
       }
     }
     if (!tags.childElementCount) tags.textContent = "No groups"
-    if (!list.childElementCount) list.textContent = "Create a group in Soft Sites first."
+    if (!list.childElementCount) list.textContent = "No groups yet."
   }
 
   function publish() {
@@ -126,8 +188,9 @@ export function hostedScenario(features, setScenario) {
   async function save(edit, patch) {
     if (saving || syncing) return false
     const focus = list.contains(document.activeElement) ? document.activeElement.value : null
-    const creating = !!edit.create
-    const progress = creating ? problem : message
+    const bulk = edit.bbls.length > 1
+    const creating = !!edit.create && !bulk
+    const progress = bulk ? bulkStatus : creating ? problem : message
     if (!creating) showError()
     saving = true
     controls()
@@ -141,7 +204,11 @@ export function hostedScenario(features, setScenario) {
     } catch (error) {
       const reason = error.message || "Save failed."
       progress.textContent = creating ? reason : "Not saved"
-      if (!creating) {
+      if (bulk) {
+        bulkError.textContent = reason
+        apply.textContent = "Retry"
+        add.open = true
+      } else if (!creating) {
         add.open = false
         renderParcel()
         showError(reason, () => save(edit, patch))
@@ -162,20 +229,18 @@ export function hostedScenario(features, setScenario) {
     return true
   }
 
-  function editLot(edit, changes) {
-    const key = id
-    return save({ ...edit, bbls: [key] }, () => {
-      const row = { ...scenario.lots[key], ...changes }
-      if (Object.values(row).some(Boolean)) scenario.lots[key] = row
-      else delete scenario.lots[key]
-    })
+  function patchLot(key, values) {
+    const row = { ...scenario.lots[key], ...values }
+    if (Object.values(row).some(Boolean)) scenario.lots[key] = row
+    else delete scenario.lots[key]
   }
   function membership(name, include) {
-    return editLot({ type: "groups", memberships: { [name]: include } }, { ["group:" + name]: include ? "Y" : "" })
+    return saveGroups(selected, { [name]: include })
   }
   function saveComment() {
     const value = comment.value
-    return editLot({ type: "comment", comment: value }, { comments: value })
+    const key = id
+    return save({ type: "comment", bbls: [key], comment: value }, () => patchLot(key, { comments: value }))
   }
   comment.oninput = () => {
     showError()
@@ -188,10 +253,59 @@ export function hostedScenario(features, setScenario) {
     comment.oninput()
   }
 
-  create.onclick = () => {
+  function openGroup(useSelection) {
+    fromSelection = useSelection
     form.reset()
     problem.textContent = ""
+    const bulk = useSelection && !id
+    form.querySelector("p").textContent = !useSelection ? "Start an empty group in Soft Sites."
+      : bulk ? "Apply to add all " + selected.length + " selected parcels to this new group."
+      : "Create a group with this parcel as its first member."
+    form.querySelector("[type=submit]").textContent = bulk ? "Stage group" : "Create group"
+    if (bulk && stagedGroup) {
+      form.elements.namedItem("name").value = stagedGroup.name
+      form.elements.namedItem("description").value = stagedGroup.description
+    }
     dialog.showModal()
+  }
+  create.onclick = () => openGroup(false)
+  createSelected.onclick = () => openGroup(true)
+
+  function saveGroups(bbls, memberships, group) {
+    return save({ type: "groups", bbls, memberships, create: group }, () => {
+      const values = Object.fromEntries(Object.entries(memberships).map(([name, include]) =>
+        ["group:" + name, include ? "Y" : ""]))
+      if (group) {
+        const field = "group:" + group.name
+        scenario.columns.push(field)
+        scenario.notes ??= {}
+        scenario.notes[field] = group.description
+        values[field] = "Y"
+      }
+      for (const key of bbls) patchLot(key, values)
+    })
+  }
+
+  pending.querySelector("button").onclick = () => stageGroup(null)
+  document.querySelector("#cancel-bulk").onclick = () => { add.open = false }
+  add.ontoggle = () => {
+    if (saving || id || !selected.length) return
+    if (add.open) {
+      bulkStatus.textContent = ""
+      return
+    }
+    if (!changes.size && !stagedGroup) return
+    bulkStatus.textContent = ""
+    resetBulk()
+    renderParcel()
+  }
+  apply.onclick = async () => {
+    bulkError.textContent = ""
+    apply.textContent = "Saving…"
+    if (await saveGroups(selected, Object.fromEntries(changes), stagedGroup ?? undefined)) {
+      resetBulk()
+      add.open = false
+    }
   }
   dialog.oncancel = event => { if (saving) event.preventDefault() }
   form.querySelector('[type="button"]').onclick = () => dialog.close()
@@ -204,13 +318,15 @@ export function hostedScenario(features, setScenario) {
       problem.textContent = "Choose a unique, nonempty group name."
       return
     }
-    const ok = await save({ type: "groups", bbls: [], create: { name, description } }, () => {
-      scenario.columns.push(field)
-      scenario.notes ??= {}
-      scenario.notes[field] = description
-    })
-    if (ok) {
+    const group = { name, description }
+    if (fromSelection && !id) {
+      stageGroup(group)
       dialog.close()
+      return
+    }
+    if (await saveGroups(fromSelection ? selected : [], {}, group)) {
+      dialog.close()
+      add.open = false
       status.textContent = "Created " + name
     }
   }
@@ -230,8 +346,11 @@ export function hostedScenario(features, setScenario) {
       draft.showModal()
       return false
     },
-    select(next) {
-      if (id === next) return
+    select(next, selection) {
+      if (id && id === next) return
+      selected = [...selection]
+      bulkStatus.textContent = ""
+      resetBulk()
       id = next
       add.open = false
       showError()

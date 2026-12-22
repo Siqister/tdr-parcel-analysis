@@ -19,6 +19,8 @@ for (const number of scenarios.dataset.scenarios.split(",").filter(Boolean)) {
 }
 
 document.addEventListener("click", event => {
+  // The creation dialog belongs to the open membership menu until Apply or Cancel.
+  if (event.target.closest("#new-group") && document.querySelector("#add-to[open]")) return
   for (const menu of document.querySelectorAll("header details[open], #add-to[open]")) {
     if (!menu.contains(event.target)) menu.open = false
   }
