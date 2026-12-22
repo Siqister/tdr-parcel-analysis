@@ -52,6 +52,8 @@ def stage(source, directory, name):
 
 def bind_scenario(config):
     settings = json.loads(config.read_text())
+    page = config.parent / "public/index.html"
+    page.write_text(page.read_text().replace('<html lang="en">', '<html lang="en" data-hosted>'))
     features = json.loads((config.parent / "public/parcels.geojson").read_text())["features"]
     keys = [feature["properties"]["BBL"] for feature in features]
     (config.parent / "entry.js").write_text(

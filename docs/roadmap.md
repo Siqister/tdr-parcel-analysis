@@ -232,9 +232,9 @@ Chunk 2.5 is committed in `251962a`. Review regressions cover classic scrollbars
 
 ### Chunk 3.5 — Open, sync and download Soft Sites
 
-Depends on 3.4. Replace the hosted preview with the [scenario menu](specs/visual.md). Filtering and group creation follow in Milestone 4.
+**Verified in the local Worker** on `codex/3-5-scenario-menu`. All 66 JS/Chrome checks passed. [Browser tests](../tests/map.test.mjs) downloaded a new group before Sync, forced a 503 and retried. The selected R8 lot, filtered count, coloring, tree scroll, lot position, map center and zoom were unchanged. Group controls follow in Milestone 4.
 
-- [ ] R-001, R-007, R-008, R-027, R-030, R-055, R-057, R-063 — Open **Soft Sites** by default, show unmatched counts and offer **Sync** and **Download CSV** without planner uploads, switching or R2 credentials. Verify the local map still works without hosted data.
+- [x] R-001, R-007, R-008, R-027, R-030, R-055, R-057, R-063 — Open **Soft Sites** by default, show unmatched counts and offer **Sync** and **Download CSV** without planner uploads, switching or R2 credentials. Verify the local map still works without hosted data.
 - [ ] R-055, R-066, R-072, R-073 — Verify the download in a workshop spreadsheet app with harmless formula-like text and signed numbers. Change the hosted data in another session. Verify the first session stays unchanged, downloads the latest CSV without refreshing, then sees the change on Sync. Preserve map camera, tree position, view, selection, coloring and filters. Simulate a failed refresh and retry.
 
 ### Chunk 3.6 — Rehearse hosted access and recovery

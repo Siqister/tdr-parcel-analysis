@@ -6,7 +6,7 @@ TDR Parcel Analysis helps 20 urban planners shortlist parcels in Uptown and Midt
 
 In the tree, **Select by area** includes visible matching parcel centers inside or on the polygon. Click corners and double-click to finish. Hold Shift to add to your selection or press Escape to cancel. You can still click a dimmed parcel to inspect it.
 
-The planned [Soft Sites workflow](docs/specs/hosted-scenarios.md) saves each confirmed comment or group change immediately. **Sync** fetches other planners’ edits while preserving your view, filters and selection. **Download CSV** retrieves the latest saved file. The current scenario menu is still a preview.
+The [Soft Sites menu](docs/specs/hosted-scenarios.md) in the Worker shows annotation, group and unmatched counts. In-app editing follows in Milestone 4. **Sync** fetches other planners’ edits while preserving your view, filters and selection. **Download CSV** retrieves the latest saved file. The static localhost menu remains a disabled preview.
 
 The first workshop is targeted for mid-January 2027.
 

@@ -9,6 +9,56 @@ const fit = document.querySelector("#fit")
 const plus = document.querySelector("#plus")
 const minus = document.querySelector("#minus")
 
+function hostedScenario(features) {
+  const keys = new Set(features.map(feature => feature.properties.BBL))
+  document.querySelector("#scenario-title").textContent = "Soft Sites"
+  document.querySelector("header details .menu").replaceWith(
+    document.querySelector("#hosted-scenario").content.cloneNode(true))
+  const sync = document.querySelector("#sync")
+  const download = document.querySelector("#download")
+  const summary = document.querySelector("#scenario-count")
+  const status = document.querySelector("#scenario-status")
+  let scenario
+
+  async function refresh() {
+    sync.disabled = true
+    status.textContent = "Syncing…"
+    try {
+      const response = await fetch("/api/soft-sites", { cache: "no-store" })
+      if (!response.ok) throw new Error()
+      const next = await response.json()
+      const ids = Object.keys(next.lots)
+      const missing = ids.filter(id => !keys.has(id)).length
+      const groups = next.columns.filter(field => field.startsWith("group:")).length
+      scenario = next
+      summary.textContent = [ids.length + " annotated lots", groups + " groups", missing + " unmatched"].join(" · ")
+      status.textContent = "Synced at " + new Date().toLocaleTimeString()
+    } catch {
+      status.textContent = scenario ? "Sync failed. Previous data retained. Try again." : "Could not load Soft Sites. Retry Sync."
+    } finally {
+      sync.disabled = false
+    }
+  }
+  sync.onclick = refresh
+  download.onclick = async () => {
+    download.disabled = true
+    try {
+      const response = await fetch("/api/soft-sites.csv", { cache: "no-store" })
+      if (!response.ok || !response.headers.get("Content-Type")?.startsWith("text/csv")) throw new Error()
+      const link = document.createElement("a")
+      link.href = URL.createObjectURL(await response.blob())
+      link.download = "soft-sites.csv"
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(link.href), 30000)
+    } catch {
+      status.textContent = "Download failed. Try again."
+    } finally {
+      download.disabled = false
+    }
+  }
+  refresh()
+}
+
 const scenarios = document.querySelector("[data-scenarios]")
 const rowTemplate = document.querySelector("#scenario-row")
 for (const number of scenarios.dataset.scenarios.split(",").filter(Boolean)) {
@@ -84,6 +134,7 @@ async function start() {
   const data = await response.json()
   if (!data.features?.length) throw new Error("Empty parcel extract")
   const config = await fetch("./config.json", { cache: "no-store" }).then(r => r.json())
+  if (document.documentElement.hasAttribute("data-hosted")) hostedScenario(data.features)
   const panel = document.querySelector("#tree")
   let map, tree, fill
   let matches = null

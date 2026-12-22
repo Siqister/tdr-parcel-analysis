@@ -101,17 +101,24 @@ test("scenario and attribute menus open independently and preserve the map", asy
   await page.getByText("7,792 parcels").waitFor()
   const menus = page.locator("header details[open]")
   const trigger = name => page.locator("header summary", { hasText: name })
-  await trigger("Scenarios").click()
-  const list = page.getByRole("list", { name: "Available scenarios" })
-  const rows = list.getByRole("listitem")
-  const numbers = (await list.getAttribute("data-scenarios")).split(",").filter(Boolean)
-  assert.deepEqual(await rows.locator("span").allTextContents(), numbers.map(n => "Scenario " + n))
-  const summary = await trigger("Scenarios").boundingBox()
-  assert.ok((await list.boundingBox()).y > summary.y + summary.height)
-  for (const row of await rows.all()) {
-    assert.ok(await row.getByRole("button", { name: "Sync" }).isDisabled())
+  if (process.env.WORKER_PREVIEW) {
+    await trigger("Soft Sites").click()
+    await page.locator("#scenario-count").getByText(/annotated lots/).waitFor()
+    assert.ok(await page.locator("#sync").isEnabled())
+    assert.ok(await page.locator("#download").isEnabled())
+  } else {
+    await trigger("Scenarios").click()
+    const list = page.getByRole("list", { name: "Available scenarios" })
+    const rows = list.getByRole("listitem")
+    const numbers = (await list.getAttribute("data-scenarios")).split(",").filter(Boolean)
+    assert.deepEqual(await rows.locator("span").allTextContents(), numbers.map(n => "Scenario " + n))
+    const summary = await trigger("Scenarios").boundingBox()
+    assert.ok((await list.boundingBox()).y > summary.y + summary.height)
+    for (const row of await rows.all()) {
+      assert.ok(await row.getByRole("button", { name: "Sync" }).isDisabled())
+    }
+    assert.ok(await page.getByRole("button", { name: "Create new scenario" }).isDisabled())
   }
-  assert.ok(await page.getByRole("button", { name: "Create new scenario" }).isDisabled())
   await trigger("Land use").click()
   assert.equal(await menus.count(), 1)
   const colors = await menus.locator(".swatch").evaluateAll(items =>
@@ -999,3 +1006,51 @@ test("underbuilt values and street groups share filters, selection and color acr
   assert.equal(await page.locator("#bbl").innerText(), "1007230015")
   assert.equal(await page.locator(".color-active summary").innerText(), "% Underbuilt")
 })
+
+if (process.env.WORKER_PREVIEW) {
+  test("Soft Sites download is fresh while Sync preserves the filtered tree and map camera", async t => {
+    const page = await openPage(t)
+    await page.goto(url)
+    await page.click("#tree-view")
+    await page.selectOption("#district", "R8A")
+    const lot = page.locator('[data-bbl="1010770001"]')
+    await lot.click()
+    await page.locator('[data-key="ZoneDist1"] summary').click()
+    const menu = page.locator("#attributes details[open]")
+    await menu.getByRole("searchbox").fill("r8")
+    await menu.getByRole("checkbox", { name: "R8", exact: true }).check()
+    await menu.locator(".color-toggle").click()
+    await page.keyboard.press("Escape")
+    await page.locator("header summary").getByText("Soft Sites").click()
+    await page.getByText(/Synced at/).waitFor()
+    const count = page.locator("#scenario-count")
+    const previous = await count.innerText()
+    assert.match(previous, /264 annotated lots.*1 unmatched/)
+    const state = () => page.evaluate(() => [
+      mapProbe.getCenter(), mapProbe.getZoom(), document.querySelector("#tree").scrollTop,
+      document.querySelector("#bbl").innerText, document.querySelector("#count").innerText,
+      document.querySelector(".color-active summary").innerText,
+    ])
+    const before = await state()
+    const position = await lot.boundingBox()
+    const name = "Preview " + Date.now()
+    const result = await fetch(url + "api/soft-sites", { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type: "groups", bbls: [], create: { name } }) })
+    assert.equal(result.status, 200)
+    const [file] = await Promise.all([page.waitForEvent("download"), page.click("#download")])
+    assert.equal(file.suggestedFilename(), "soft-sites.csv")
+    const { readFile } = await import("node:fs/promises")
+    assert.ok((await readFile(await file.path(), "utf8")).includes("group:" + name))
+    assert.equal(await count.innerText(), previous)
+    await page.route("**/api/soft-sites", route => route.fulfill({ status: 503 }), { times: 1 })
+    await page.click("#sync")
+    await page.getByText(/Previous data retained/).waitFor()
+    assert.equal(await count.innerText(), previous)
+    await page.click("#sync")
+    await page.getByText(/Synced at/).waitFor()
+    assert.notEqual(await count.innerText(), previous)
+    assert.deepEqual(await state(), before)
+    assert.deepEqual(await lot.boundingBox(), position)
+  })
+}

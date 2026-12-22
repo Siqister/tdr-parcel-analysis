@@ -10,9 +10,30 @@
   <header class="relative z-10 flex items-center border-b border-rule">
     <details class="relative h-full w-[clamp(212px,16.667vw,300px)] border-r border-rule px-6 pt-[22px]">
       <summary class="flex h-9 w-full items-center justify-between rounded-md font-semibold">
-        Scenarios
+        <span id="scenario-title">Scenarios</span>
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
       </summary>
+      <template id="hosted-scenario">
+        <div class="menu left-4 top-[58px] w-72">
+          <div class="flex items-center justify-between gap-3 px-3 pt-2">
+            <strong class="font-semibold">Soft Sites</strong>
+            <button id="sync" class="flex items-center gap-1.5 rounded-lg border border-rule px-2.5 py-1.5 text-xs enabled:hover:bg-surface">
+              <svg aria-hidden="true" class="size-3.5" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 15-6l3 3m0-5v5h-5M21 13a9 9 0 0 1-15 6l-3-3m0 5v-5h5"/></svg>
+              Sync
+            </button>
+          </div>
+          <div class="px-3 pb-3 pt-2 text-xs leading-5 text-muted" aria-live="polite">
+            <p id="scenario-count"></p>
+            <p id="scenario-status"></p>
+          </div>
+          <div class="border-t border-rule pt-1">
+            <button id="download" class="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 enabled:hover:bg-surface">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+              Download CSV
+            </button>
+          </div>
+        </div>
+      </template>
       <div class="menu left-4 top-[58px] w-64">
         <ul aria-label="Available scenarios" data-scenarios="{{scenario_numbers}}" class="max-h-[50vh] overflow-auto"></ul>
         <template id="scenario-row">
