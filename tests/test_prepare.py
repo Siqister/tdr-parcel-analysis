@@ -25,6 +25,16 @@ class ParcelTests(unittest.TestCase):
         self.assertEqual(props["LandUse"], "01")
         self.assertEqual(bbl("0000010001"), "0000010001")
 
+    def test_underbuilt_roundoff_only(self):
+        self.rows[0][FIELDS.index("UnderFAR")] = 2.0 - 1.79
+        props = self.features[0]["properties"]
+        props["UnderFAR"] = 0.21
+        validate(self.features, self.rows)
+        for value in [None, 0.210001, "0.21"]:
+            props["UnderFAR"] = value
+            with self.assertRaisesRegex(ValueError, "UnderFAR"):
+                validate(self.features, self.rows)
+
     def test_invalid_ids(self):
         for value in (None, "", 1000010001.5, "1000010001.0", "123"):
             with self.subTest(value=value), self.assertRaises(ValueError):

@@ -4,7 +4,7 @@
 
 A planner follows a path from the base district to one parcel to see how overlapping rules change floor area ratio (FAR), permitted uses and building form. The tree explains regulations. It does not calculate a site's development rights, unused floor area or eligibility for a particular project.
 
-Part A defines behavior and gives a worked R8 example. Part B extends the [R8 pilot](r8-pilot.md) to [residential](residential-zoning.md), [commercial](commercial-zoning.md), [manufacturing, paired districts and PARK](manufacturing-parks.md). Use the eight R8 rows for implementation checks. Counts below describe the [current extract](parcel-data.md). Recompute them when the data changes.
+Part A defines behavior and gives a worked R8 example. Part B extends the [R8 pilot](r8-pilot.md) to [residential](residential-zoning.md), [commercial](commercial-zoning.md), [manufacturing, paired districts and PARK](manufacturing-parks.md). Use the eight R8 rows for implementation checks. Milestone 2 examples and batch counts describe the original extract. See the refresh below for the current rules.
 
 ## Read a path (R-012, R-043, R-044)
 
@@ -17,7 +17,7 @@ Keep the [desktop workspace](visual.md) with its header and sidebar. In the visu
 | Row label | Description and count of parcels remaining on the row | Clarify which parcels enter no child |
 | Parcel attribute | Existing details, filters or thematic coloring where configured | The condition needs no separate group |
 
-[Sketch 1](zoning-tree-sketch-1.png) shows parent and child rows. [Sketch 2](zoning-tree-sketch-2.png) illustrates variation within a row. [Sketch 3](zoning-tree-sketch-3.png) shows the deferred subgroup design. Subheadings and short annotations can be revisited when a district needs them ([D-025](../decisions.md)). Keep fill available for the planner's active coloring.
+[Sketch 1](zoning-tree-sketch-1.png) shows parent and child rows. [Sketch 2](zoning-tree-sketch-2.png) illustrates variation within a row. [Sketch 3](zoning-tree-sketch-3.png) illustrates subgroups, first used for wide streets (R-062). Keep fill available for the planner's active coloring.
 
 Choose the hierarchy separately for each district. Only branch for effects on FAR, permitted uses or form (height, setbacks and envelope). An affordable housing provision, for example, can warrant a group when it changes FAR. Parking requirements alone do not. Judge a rule by its effect even if only one parcel qualifies. Test up to two nested branch levels below a root in the first prototype.
 
@@ -68,7 +68,17 @@ The original example considered C1 (87) and C2 (16) subgroups. Q18 combined them
 | Special Clinton District | Clinton modifies the underlying rules by subarea, including a lower standard residential FAR of 4.2 in the Preservation Area. | [§96-03, district map](https://zr.planning.nyc.gov/article-ix/chapter-6), [§96-101](https://zr.planning.nyc.gov/article-ix/chapter-6/96-101) |
 | C1/C2 overlay under Clinton | In the Preservation Area, C1-5 and C2-5 allow up to 2.0 commercial FAR within the applicable mixed-building limit. | [§96-101](https://zr.planning.nyc.gov/article-ix/chapter-6/96-101) |
 
-The extract lacks Clinton subareas and wide-street coverage. Keep these conditions in the text. Do not assign all 927 Clinton parcels to the Preservation Area or split R8 by street proximity yet. All 451 primary R8 parcels with overlays report `CommFAR = 0`. Use the overlay fields for placement and preserve the source values in details.
+The original extract lacked Clinton subareas and wide-street coverage. The refresh adds coverage only. Keep Preservation Area conditions explicit. All 451 primary R8 parcels with overlays report `CommFAR = 0`. Use the overlay fields for placement and preserve the source values in details.
+
+## Wide streets and revised coverage (OQ-3, R-043 through R-049, R-060 through R-062)
+
+The 7,792-parcel extract has 43 primary codes and 104 populated nodes. Keep the reviewed configuration for absent codes and hide empty paths. Add C1-6A (108) and C2-6A (29) with R7A equivalency under [§34-112](https://zr.planning.nyc.gov/article-iii/chapter-4/34-112), [§33-122](https://zr.planning.nyc.gov/article-iii/chapter-3/33-122) and [§23-22](https://zr.planning.nyc.gov/article-ii/chapter-3/23-22). Preserve the C1-5 overlay on 1007460079 in details even though it has no secondary district. Two R8 lots with C2-5 and 26 C6-2 lots have West Chelsea paths. Check subareas under [§98-21](https://zr.planning.nyc.gov/article-ix/chapter-8/98-21) and [§98-22](https://zr.planning.nyc.gov/article-ix/chapter-8/98-22).
+
+After branch placement, split only the remaining lots of a node with an explicit `wideStreet` entry. Label the strips “Beyond 100 ft of a wide street” and “Within 100ft of a wide street (full or partial)”. Each label has its own filtered and total counts. Keep ascending BBL order within each strip. A uniform row or one with incomplete status stays together. Include both strips in the overview and parent totals. R8 has 1,463 parcels. Its residual row has 276 outside and 188 wholly or partly within 100 feet.
+
+- [§23-22](https://zr.planning.nyc.gov/article-ii/chapter-3/23-22) and [§23-432](https://zr.planning.nyc.gov/article-ii/chapter-3/23-432) distinguish R7-2 and R8 for residential FAR and height. R9, R9A, R9X, R10, R10A and R10X have height differences. Apply relevant residential equivalents for commercial districts under [§34-112](https://zr.planning.nyc.gov/article-iii/chapter-4/34-112) and [§35-632](https://zr.planning.nyc.gov/article-iii/chapter-5/35-632).
+- Review special rows individually. Clinton Preservation Area height is conditional under [§96-103](https://zr.planning.nyc.gov/article-ix/chapter-6/96-103). Its [FAR limits](https://zr.planning.nyc.gov/article-ix/chapter-6/96-101) can override the base rule. See also [Western Subarea C2](https://zr.planning.nyc.gov/article-ix/chapter-6/96-32) and [Lincoln Square](https://zr.planning.nyc.gov/article-viii/chapter-2/82-32). Keep rows together when the data cannot distinguish overriding regimes or a rule needs specific frontage or intersection information, as in [Hudson Yards](https://zr.planning.nyc.gov/article-ix/chapter-3/93-42).
+- Full and Partial share a strip. A partial lot can span both conditions. Preserve the individual status in details, coloring and filters. No adjustment to GIS underbuilt values follows from placement.
 
 ## Part B configuration (R-043, R-044, R-046)
 
@@ -78,7 +88,7 @@ Use the separate, human-readable [zoning tree configuration](../../src/zoning-tr
 | --- | --- |
 | Districts | Use exact primary codes as keys in display order. Include title, baseline sentence and section references. |
 | Branches | Ordered children, labels, field conditions, explicit overlap resolution where needed, incremental summaries and optional section links |
-| Own rows | Residual label where helpful. Subgroups and annotations are deferred under D-025. |
+| Own rows | Residual label where helpful. Use the explicit `wideStreet` rule below for eligible rows. |
 | Evidence | For each rule, retain the source section and applicability limits for review even if a link is omitted in the UI |
 
 Use [prepared fields](parcel-data.md) and verify coverage against the extract. If future extracts introduce new codes, keep them accessible by primary code pending review. Follow the [Part B tracker](../roadmap.md#part-b-tracker) for research and handoff.

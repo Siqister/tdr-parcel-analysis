@@ -33,6 +33,7 @@ function display(field, parcel) {
   if (description) return value + " · " + description
   if (typeof value === "number" && field.key !== "YearBuilt") {
     const format = field.key.endsWith("FAR") ? ratio : number
+    if (field.unit === "%") return format.format(value) + "%"
     return format.format(value) + (field.unit ? " " + field.unit : "")
   }
   return values.join(", ")

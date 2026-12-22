@@ -34,7 +34,7 @@ def configured_fields(config):
             key = attr["key"]
             if key not in fields or key in keys:
                 raise ValueError(f"Unknown or repeated coloring attribute: {key}")
-            if attr["scale"] not in ("categories", "distinct", "presence", "quantile", "continuous"):
+            if attr["scale"] not in ("categories", "distinct", "presence", "quantile", "continuous", "diverging"):
                 raise ValueError(f"Unknown color scale for {key}")
             keys.add(key)
         if coloring["default"] is not None and coloring["default"] not in keys:
@@ -50,7 +50,7 @@ def configured_fields(config):
             raise ValueError(f"Filter-only attribute needs a label: {key}")
         if spec["type"] not in ("range", "choices") or spec.get("step", 1) <= 0:
             raise ValueError(f"Invalid filter type or step: {key}")
-        if key in colors and (spec["type"] == "range") != (colors[key]["scale"] in ("continuous", "quantile")):
+        if key in colors and (spec["type"] == "range") != (colors[key]["scale"] in ("continuous", "quantile", "diverging")):
             raise ValueError(f"Filter type conflicts with color scale: {key}")
     return tuple(fields)
 
@@ -101,8 +101,15 @@ def validate(features, rows):
             raise ValueError(f"Duplicate output BBL: {key}")
         seen.add(key)
         props["BBL"] = key
-        if key in source and [props[f] for f in FIELDS[1:]] != source[key]:
-            raise ValueError(f"Changed attributes: {key}")
+        for field, original in zip(FIELDS[1:], source.get(key, ())):
+            value = props[field]
+            if value == original:
+                continue
+            # GDAL serializes computed differences such as 0.20999999999999996 as 0.21.
+            if (field == "UnderFAR" and isinstance(original, float)
+                    and isinstance(value, (float, int)) and abs(value - original) <= 1e-12):
+                continue
+            raise ValueError(f"Changed attributes: {key} ({field})")
         geometry = feature["geometry"]
         if not geometry or not geometry["coordinates"]:
             raise ValueError(f"Missing geometry: {key}")

@@ -42,7 +42,8 @@ export function scaleFor(attr, values, { ramp, missing }) {
 
   const sorted = values.filter(v => Number.isFinite(v) && !(attr.zeroIsMissing && v === 0)).sort((a, b) => a - b)
   const n = sorted.length
-  const low = sorted[0], high = sorted.at(-1)
+  let low = sorted[0], high = sorted.at(-1)
+  const diverging = attr.scale === "diverging"
   const numeric = ["number", get]
   const valid = ["==", ["typeof", get], "number"]
   const hasValue = attr.zeroIsMissing ? ["all", valid, ["!=", get, 0]] : valid
@@ -52,7 +53,15 @@ export function scaleFor(attr, values, { ramp, missing }) {
     addMissing(values.length)
     return result
   }
-  if (low === high) {
+  if (diverging) {
+    // Each side uses half the palette even when the observed extremes differ.
+    ramp = ["#b54414", "#f5a65b", "#fff9e9", "#51b7aa", "#00565a"]
+    low = low < 0 ? low : -high || -1
+    high = high > 0 ? high : -low
+    paint = ["interpolate", ["linear"], numeric,
+      low, ramp[0], low / 2, ramp[1], 0, ramp[2], high / 2, ramp[3], high, ramp[4]]
+    result.gradient = { ramp, low, high, count: n }
+  } else if (low === high) {
     paint = ramp[0]
     rows.push({ color: paint, label: format(low), count: n, end: high })
   } else if (attr.scale === "continuous") {
@@ -82,7 +91,8 @@ export function scaleFor(attr, values, { ramp, missing }) {
     const v = p[attr.key]
     if (!Number.isFinite(v) || (attr.zeroIsMissing && !v)) return missing
     if (!result.gradient) return rows.find(row => v <= row.end).color
-    const position = (v - low) / (high - low) * (ramp.length - 1)
+    const position = diverging ? 2 + 2 * v / (v < 0 ? -low : high)
+      : (v - low) / (high - low) * (ramp.length - 1)
     const i = Math.floor(position)
     if (i === position) return ramp[i]
     return "#" + channels[i].map((start, j) =>
@@ -95,26 +105,35 @@ export function scaleFor(attr, values, { ramp, missing }) {
 }
 
 function renderLegend(body, attr, scale) {
-  const heading = document.createElement("div")
-  heading.className = "legend-caption"
-  heading.textContent = (scale.caption ?? "Status") + (attr.unit ? " (" + attr.unit + ")" : "")
-  const count = document.createElement("span")
-  count.textContent = "Parcels"
-  heading.append(count)
-  body.append(heading)
+  if (attr.scale !== "diverging") {
+    const heading = document.createElement("div")
+    heading.className = "legend-caption"
+    heading.textContent = (scale.caption ?? "Status") + (attr.unit ? " (" + attr.unit + ")" : "")
+    const count = document.createElement("span")
+    count.textContent = "Parcels"
+    heading.append(count)
+    body.append(heading)
+  }
   if (scale.gradient) {
     const { low, high, ramp, count } = scale.gradient
     const bar = document.createElement("div")
     bar.className = "gradient"
     bar.style.background = "linear-gradient(to right," + ramp.join(",") + ")"
-    body.append(bar)
     const ends = document.createElement("div")
     ends.className = "legend-caption"
     const tick = attr.key === "YearBuilt" ? String : format
     const end = document.createElement("span")
     end.textContent = tick(high)
     ends.append(tick(low), end)
-    body.append(ends)
+    if (attr.scale === "diverging") {
+      ends.classList.add("diverging-ticks")
+      const zero = document.createElement("span")
+      zero.textContent = "0"
+      ends.insertBefore(zero, end)
+      body.append(ends, bar)
+    } else {
+      body.append(bar, ends)
+    }
     const amount = document.createElement("div")
     amount.className = "legend-row"
     const total = document.createElement("span")
@@ -215,7 +234,7 @@ export function setupAttributes({ coloring: config, filters = [] }, features, ap
       active = null
       update()
     }
-    if (scale && (["quantile", "continuous"].includes(attr.scale) || !filterKeys.has(attr.key))) {
+    if (scale && (["quantile", "continuous", "diverging"].includes(attr.scale) || !filterKeys.has(attr.key))) {
       renderLegend(menu.querySelector(".legend-body"), attr, scale)
     }
     menu.addEventListener("toggle", () => {

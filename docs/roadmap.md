@@ -1,6 +1,6 @@
 # Roadmap
 
-**Milestone 3 · In progress.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Next is 3.2, refreshing the parcel extract. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 3 · In progress.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Next is 3.3, CSV validation. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -206,7 +206,13 @@ Chunk 2.5 is committed in `251962a`. Review regressions cover classic scrollbars
 
 ### Chunk 3.2 — Refresh the parcel extract
 
-- [ ] R-003, R-027, R-052 — Document and repeat local preparation and deployment with changed values, a new configured field, revised geometry and added and removed BBLs. Verify the refreshed views and continued local development. Repeat with saved scenarios in 3.6.
+**Closed** on `codex/3-2-refresh-parcels`. See the [refresh walkthrough](../README.md#refresh-the-parcel-extract).
+
+- [x] R-003, R-027, R-052 — Rehearsed on an isolated GeoPackage copy. Changed an address and geometry, configured a new TestRank field, added one BBL and removed two. Two preparations produced identical GeoJSON for 16,587 parcels. Both Wrangler dry runs passed. Chrome selected the revised parcel at its new location, displayed the changed address and rank, retained the rank in the tree and verified the added BBL, both removals and 16,587 unique tree IDs.
+- [x] 3.2a · R-003, R-052, R-060, R-061 — Verified the revised GeoPackage, 7,792 unique BBLs, 45 attributes and all four sample CSV matches. Checked Full, Partial and None, both signed scales, midpoint labels, zero and 39 missing percentages. Confirmed the three excluded columns are absent.
+- [x] 3.2b · R-043 through R-049, R-062 — [Revised tree rules](specs/zoning-tree.md) cover 43 districts and 104 populated nodes. Verified one rectangle per BBL, 23 rows with wide-street subgroups, both new commercial codes, West Chelsea paths and conditional Clinton height text.
+- [x] 3.2c · R-027, R-042, R-060 through R-062 — 11 Python and 52 JS/Chrome checks passed, including signed range filtering, map/tree fills, ordering and selection. Wrangler dry run passed. Chrome 159 on M4 gave median map load 446 ms, pan and zoom 59 FPS, full selection 94 ms. Median tree open was 102 ms at 1024 px and 114 ms at 1440 px, scroll 59 and 60 FPS.
+- [x] 3.2d · R-052, R-060 through R-062 — Deployed version `73d6fe63-f866-4b27-8ded-5bfb9b591644` to the same Worker after all 63 local checks passed. All seven changed assets matched the tested build byte for byte. Fresh Chrome sessions at 1440 and 1024 px on one Mac confirmed 7,792 parcels, 43 districts, both updated R8 labels, numbers above both diverging bars without the old headings, and selection retained on return to the map. Repeat with saved scenarios on separate computers in 3.6.
 
 ### Chunk 3.3 — Define and validate CSV files
 

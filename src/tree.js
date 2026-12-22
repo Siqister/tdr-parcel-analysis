@@ -43,6 +43,23 @@ export function districts(config, features) {
       roots.get(code).sort((a, b) => a.BBL.localeCompare(b.BBL))) }))
 }
 
+// A status describes coverage of a tax lot, not a lot-wide entitlement.
+export function streetGroups(rule, own) {
+  if (rule.wideStreet) {
+    const near = [], outside = []
+    for (const p of own) {
+      if (p.wide_streets_status === "None") outside.push(p)
+      else if (["Full", "Partial"].includes(p.wide_streets_status)) near.push(p)
+      else return [{ lots: own }]
+    }
+    if (near.length && outside.length) return [
+      { label: "Beyond 100 ft of a wide street", lots: outside },
+      { label: "Within 100ft of a wide street (full or partial)", lots: near },
+    ]
+  }
+  return [{ lots: own }]
+}
+
 export function width(area) {
   const base = Math.max(8, Math.min(82, Math.round(Math.sqrt(area || 0) / 4)))
   return Math.round(base * 0.8)
@@ -88,14 +105,24 @@ export function renderTree(panel, roots, click) {
     }
     const body = append(row, "div", "")
     if (rule.row) count(append(body, "div", "row-label", rule.row), own)
-    const strip = append(body, "div", "lots")
-    for (const p of own) {
-      const cell = append(strip, "span", p.SplitZone === "Y" ? "split" : "")
-      cell.dataset.bbl = p.BBL
-      cell.style.width = width(p.LotArea) + "px"
-      cell.title = [p.Address, p.BBL, p.LotArea ? number(p.LotArea) + " ft²" : "Area unknown",
-        p.SplitZone === "Y" && "Split zoning"].filter(Boolean).join(" · ")
-      cells.set(p.BBL, cell)
+    const groups = streetGroups(rule, own)
+    if (groups.length > 1) {
+      const note = rule.wideStreet === "Preservation Area height"
+        ? "Where Clinton Preservation Area rules apply, height follows R7A within 100 ft and modified R8B beyond."
+        : rule.wideStreet + " limits can change within 100 ft. Partial coverage applies only to the affected portion."
+      append(info, "p", "street-note", note)
+    }
+    for (const group of groups) {
+      if (group.label) count(append(body, "div", "row-label street-label", group.label), group.lots)
+      const strip = append(body, "div", "lots")
+      for (const p of group.lots) {
+        const cell = append(strip, "span", p.SplitZone === "Y" ? "split" : "")
+        cell.dataset.bbl = p.BBL
+        cell.style.width = width(p.LotArea) + "px"
+        cell.title = [p.Address, p.BBL, p.LotArea ? number(p.LotArea) + " ft²" : "Area unknown",
+          p.SplitZone === "Y" && "Split zoning"].filter(Boolean).join(" · ")
+        cells.set(p.BBL, cell)
+      }
     }
     for (const child of children) branch(node, child, label)
   }
@@ -173,18 +200,20 @@ function setupOverview(panel, cells, destinations) {
     rows = []
     points = new Map()
     for (const [label, node] of destinations) {
-      const strip = node.querySelector(".lots")
-      const box = strip.getBoundingClientRect()
-      const sx = (track.clientWidth - 44) / box.width
+      const strips = node.querySelectorAll(":scope > .tree-row .lots")
       const ids = []
-      for (const el of strip.children) {
-        const rect = el.getBoundingClientRect()
-        const id = el.dataset.bbl
-        ids.push(id)
-        points.set(id, { x: 34 + (rect.left - box.left) * sx,
-          y: (rect.top - origin) * scale, w: Math.max(1, rect.width * sx) })
+      for (const strip of strips) {
+        const box = strip.getBoundingClientRect()
+        const sx = (track.clientWidth - 44) / box.width
+        for (const el of strip.children) {
+          const rect = el.getBoundingClientRect()
+          const id = el.dataset.bbl
+          ids.push(id)
+          points.set(id, { x: 34 + (rect.left - box.left) * sx,
+            y: (rect.top - origin) * scale, w: Math.max(1, rect.width * sx) })
+        }
       }
-      rows.push({label, ids, name: node.querySelector(":scope > .tree-row .row-label")?.firstChild.textContent, top: (node.getBoundingClientRect().top - origin) * scale})
+      rows.push({label, ids, name: node.querySelector(":scope > .tree-row .row-label:not(.street-label)")?.firstChild.textContent, top: (node.getBoundingClientRect().top - origin) * scale})
     }
     dirty = false
     scroll()

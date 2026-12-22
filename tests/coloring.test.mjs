@@ -68,7 +68,7 @@ test("tree fills follow map scales including missing data and numeric edges", ()
       : ["presence","distinct"].includes(attr.scale) ? ["A","B",null]
       : [null, 0, 1, 2, 3, 4, 5, 6, 7, 8]
     const {fill, expression} = scale(key, values)
-    if (attr.scale === "continuous") {
+    if (["continuous", "diverging"].includes(attr.scale)) {
       const compiled = createExpression(expression, {type: "color"})
       assert.equal(compiled.result, "success")
       for (const value of values) {
@@ -87,5 +87,22 @@ test("tree fills follow map scales including missing data and numeric edges", ()
       const color = fill({[key]: value})
       assert.equal(color, mapped[i])
     })
+  }
+})
+
+test("underbuilt colors anchor zero between unequal extremes and keep null distinct", () => {
+  for (const key of ["UnderFAR", "UnderPct"]) {
+    for (const values of [[-378.2, -12, 0, 35, 100, null], [-2,0], [0,0], [0,5]]) {
+      const {fill, expression, gradient} = scale(key, values)
+      const compiled = createExpression(expression, {type:"color"})
+      assert.equal(compiled.result, "success")
+      assert.equal(fill({[key]:0}), gradient.ramp[2])
+      for (const v of values) {
+        const properties = {[key]:v}
+        const c = compiled.value.evaluate({zoom:0}, {properties})
+        const rgb = fill(properties).slice(1).match(/../g).map(hex => parseInt(hex,16))
+        for (const [i, x] of [c.r,c.g,c.b].entries()) assert.ok(Math.abs(x * 255 - rgb[i]) <= 0.500001)
+      }
+    }
   }
 })

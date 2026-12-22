@@ -2,7 +2,9 @@
 
 For [parcel inspection (R-017, R-032)](../requirements.md) · [Prepared field definitions](parcel-data.md)
 
-The single layer in `parcel_v1.gpkg` has 16,588 rows and 105 columns. The tables list all 104 non-geometry columns, including the primary key `fid`. The remaining column, `geom` (MULTIPOLYGON), supplies the map shapes. The browser receives 42 attributes plus geometry. The **App** column describes the current extract, not a decision on sidebar fields.
+This baseline is now archived as `parcel_v0.gpkg`. See [revised coverage](parcel-data.md) for the current source and three added app fields.
+
+The single layer in the original file has 16,588 rows and 105 columns. The tables list all 104 non-geometry columns, including the primary key `fid`. The remaining column, `geom` (MULTIPOLYGON), supplies the map shapes. The browser receives 42 attributes plus geometry. The **App** column describes the original extract, not a decision on sidebar fields.
 
 **Present** counts rows with a non-null value after excluding empty and space-only strings. Zero counts as present. **Distinct** counts different populated values as stored. These are coverage counts, not a judgment about data quality. Groups are for browsing. Field names and types come directly from the layer schema.
 

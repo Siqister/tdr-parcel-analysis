@@ -1,7 +1,7 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
-import { districts, width } from "../src/tree.js"
+import { districts, width, streetGroups } from "../src/tree.js"
 
 const rules = JSON.parse(readFileSync("src/zoning-tree-config.json"))
 const lot = (BBL, attrs) => ({ properties: { BBL, ZoneDist1: "R8", ...attrs } })
@@ -55,7 +55,7 @@ test("commercial coverage reconciles every source designation and parcel", () =>
   const { features } = JSON.parse(readFileSync("data/prepared/parcels.geojson"))
   const commercial = features.filter(f => f.properties.ZoneDist1.startsWith("C"))
   const roots = districts(rules, commercial)
-  assert.equal(roots.length, 42)
+  assert.equal(roots.length, 25)
   const seen = new Set()
   let limited = 0, splitOverlays = 0
   function verify(node, path = []) {
@@ -64,7 +64,7 @@ test("commercial coverage reconciles every source designation and parcel", () =>
     assert.ok(rule.title && rule.summary, node.code ?? rule.title)
     const sources = Object.values(rule.sources)
     assert.ok(sources.length && sources.every(url => new URL(url).origin === "https://zr.planning.nyc.gov"))
-    assert.equal(children.length, rule.branches?.length ?? 0, rule.title)
+    assert.ok(children.every(child => rule.branches.includes(child.rule) && child.lots.length))
     assert.equal(lots.length, own.length + children.reduce((sum, child) => sum + child.lots.length, 0))
     const special = new Set(steps.flatMap(step => step.special ?? []))
     const height = steps.find(step => step.limitedHeight)?.limitedHeight
@@ -77,29 +77,34 @@ test("commercial coverage reconciles every source designation and parcel", () =>
       assert.equal(height ?? null, p.LtdHeight, p.BBL)
       if (height) limited++
       if (p.Overlay1) {
+        assert.ok(!steps.some(step => step.overlay))
+        if (p.BBL === "1007460079") {
+          assert.equal(p.ZoneDist1, "C1-6A")
+          assert.equal(p.ZoneDist2, null)
+          continue
+        }
         assert.equal(p.SplitZone, "Y")
         assert.ok(p.ZoneDist2.startsWith("R"))
-        assert.ok(!steps.some(step => step.overlay))
         splitOverlays++
       }
     }
     for (const child of children) verify(child, steps)
   }
   for (const root of roots) verify(root)
-  assert.equal(seen.size, 4915)
-  assert.equal(limited, 38)
-  assert.equal(splitOverlays, 21)
+  assert.equal(seen.size, 1875)
+  assert.equal(limited, 0)
+  assert.equal(splitOverlays, 18)
 })
 
 test("Part B covers every primary code with sourced paths and one placement per BBL", () => {
   const { features } = JSON.parse(readFileSync("data/prepared/parcels.geojson"))
   const roots = districts(rules, features)
-  assert.equal(roots.length, 68)
-  assert.deepEqual(new Set(roots.map(root => root.code)), new Set(Object.keys(rules)))
+  assert.equal(roots.length, 43)
+  assert.deepEqual(new Set(roots.map(root => root.code)), new Set(features.map(f => f.properties.ZoneDist1)))
   const seen = new Set()
   function visit({ rule, children, own, lots }, code, path = []) {
     assert.ok(rule.title && rule.summary && Object.keys(rule.sources).length, code)
-    assert.equal(children.length, rule.branches?.length ?? 0, code)
+    assert.ok(children.every(child => rule.branches.includes(child.rule) && child.lots.length), code)
     assert.equal(lots.length, own.length + children.reduce((sum, child) => sum + child.lots.length, 0))
     const steps = [...path, rule]
     for (const p of own) {
@@ -115,7 +120,7 @@ test("Part B covers every primary code with sourced paths and one placement per 
     for (const child of children) visit(child, code, steps)
   }
   for (const root of roots) visit(root, root.code)
-  assert.equal(seen.size, 16588)
+  assert.equal(seen.size, 7792)
   assert.equal(seen.size, features.length)
 })
 
@@ -123,4 +128,17 @@ test("districts follow configuration order before naturally sorted unknown codes
   const config = {R8: {}, C1: {}, R7: {}}
   const features = ["Z10", "C1", "Z2", "R8"].map((ZoneDist1,i) => lot(String(i), {ZoneDist1}))
   assert.deepEqual(districts(config, features).map(root => root.code), ["R8", "C1", "Z2", "Z10"])
+})
+
+test("wide street subgroups are ordered, conditional and never duplicate a BBL", () => {
+  const parcels = ["Partial", "None", "Full"].map((wide_streets_status, i) =>
+    lot(String(i), {wide_streets_status}).properties)
+  for (const rule of [rules.R8, rules.R9A, rules["C4-6A"], rules.R8.branches.find(b => b.special === "CL")]) {
+    assert.deepEqual(streetGroups(rule, parcels).map(g => g.lots.map(p => p.BBL)), [["1"], ["0","2"]])
+  }
+  for (const rule of [rules.R7B, rules.R8A, rules.R8B, rules["C1-6A"], rules.PARK]) {
+    assert.deepEqual(streetGroups(rule, parcels), [{lots:parcels}])
+  }
+  assert.equal(streetGroups(rules.R8, parcels.slice(0,1)).length, 1)
+  assert.equal(streetGroups(rules.R8, [...parcels, {}]).length, 1)
 })

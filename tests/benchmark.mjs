@@ -36,8 +36,13 @@ async function run() {
     await page.waitForFunction(() => window.elapsed !== null)
     times[name] = Math.round(await page.evaluate(() => window.elapsed))
   }
-  await measure("click", "click", () => page.mouse.click(800, 440))
-  assert.equal(await page.locator("#bbl").innerText(), "1011110001")
+  const point = await page.evaluate(() => {
+    const { x, y } = mapProbe.project([-73.99429, 40.76819])
+    const { left, top } = mapProbe.getCanvas().getBoundingClientRect()
+    return [x + left, y + top]
+  })
+  await measure("click", "click", () => page.mouse.click(...point))
+  assert.equal(await page.locator("#bbl").innerText(), "1011000001")
   await page.locator('[data-key="LandUse"] summary').click()
   await measure("commercial", "click", () => page.getByRole("checkbox", { name: "Commercial", exact: true }).check())
   const far = page.locator('[data-key="BuiltFAR"]')
@@ -51,7 +56,7 @@ async function run() {
     await measure(name, "dblclick", () => page.mouse.dblclick(370, 755))
   }
   await polygon("filteredArea")
-  assert.equal(await page.locator("#selected-count").innerText(), "719 parcels selected")
+  assert.equal(await page.locator("#selected-count").innerText(), "255 parcels selected")
   for (const motion of ["pan", "zoom"]) {
     times[motion + "FPS"] = await page.evaluate(kind => new Promise(resolve => {
       const map = mapProbe
@@ -71,15 +76,15 @@ async function run() {
   await page.waitForFunction(() => !mapProbe.isMoving() && mapProbe.loaded())
   await measure("reset", "click", () => page.locator("#clear-all").click())
   await polygon("all")
-  assert.equal(await page.locator("#selected-count").innerText(), "16,588 parcels selected")
+  assert.equal(await page.locator("#selected-count").innerText(), "7,792 parcels selected")
   await far.locator("summary").click()
   await measure("broad", "input", () => far.getByLabel("Max", { exact: true }).fill("20"))
   await measure("zero", "input", () => far.getByLabel("Max", { exact: true }).fill("-1"))
-  assert.equal(await page.locator("#count").innerText(), "0 of 16,588 parcels")
-  assert.equal(await page.locator("#selected-count").innerText(), "16,588 parcels selected")
+  assert.equal(await page.locator("#count").innerText(), "0 of 7,792 parcels")
+  assert.equal(await page.locator("#selected-count").innerText(), "7,792 parcels selected")
   await page.keyboard.press("Escape")
-  await measure("replaceAll", "click", () => page.mouse.click(800, 440))
-  assert.equal(await page.locator("#bbl").innerText(), "1011110001")
+  await measure("replaceAll", "click", () => page.mouse.click(...point))
+  assert.equal(await page.locator("#bbl").innerText(), "1011000001")
   assert.ok(await page.getByRole("alert").isHidden(), "Check street tile availability")
   assert.deepEqual(errors, [])
   await page.close()

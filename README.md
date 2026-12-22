@@ -2,7 +2,7 @@
 
 TDR Parcel Analysis helps 20 urban planners shortlist parcels in Uptown and Midtown Manhattan for further investigation. This short-lived desktop web app supports a single planning decision process.
 
-**Zoning tree.** Choose Zoning tree beside Map. Use Jump to for R8 › Clinton › Commercial overlay. Both views share coloring, filters and selection across 16,588 parcels. All 68 primary codes have sourced summaries across [residential](docs/specs/residential-zoning.md), [commercial](docs/specs/commercial-zoning.md), [manufacturing, paired districts and PARK](docs/specs/manufacturing-parks.md).
+**Zoning tree.** Choose Zoning tree beside Map. Use Jump to for R8 › Clinton › Commercial overlay. Both views share coloring, filters and selection across 7,792 parcels. All 43 current primary codes have sourced summaries across [residential](docs/specs/residential-zoning.md), [commercial](docs/specs/commercial-zoning.md), [manufacturing, paired districts and PARK](docs/specs/manufacturing-parks.md).
 
 In the tree, **Select by area** includes visible matching parcel centers inside or on the polygon. Click corners and double-click to finish. Hold Shift to add to your selection or press Escape to cancel. You can still click a dimmed parcel to inspect it.
 
@@ -44,6 +44,38 @@ The [hosting script](src/host.py) copies only the listed public files into a fre
 2. From the project root run `npx wrangler login --scopes account:read user:read workers_scripts:write`. Review the [browser authorization](https://developers.cloudflare.com/workers/wrangler/commands/general/) and confirm the account locally with `npx wrangler whoami`. Keep credentials out of the project and chat.
 3. Once the workshop benchmarks pass and the intended account is confirmed, `npm run host:deploy` publishes the prepared files. Use the printed HTTPS URL on two computers. Confirm both views, the parcel count, the indexing header and the same missing private paths as in the preview. Record evidence in the [roadmap](docs/roadmap.md).
 
+## Refresh the parcel extract
+
+For an existing deployment, use the same project checkout and keep `worker-name.local`. The name identifies the live Worker. If the file is missing, recover the existing name before running any hosting command. Otherwise the script generates a new name and the URL changes.
+
+### 1. Save the GIS revision
+
+Save edits and close the layer in QGIS. Keep a dated copy of the previous GeoPackage and any configuration you plan to change. Put the revised file at `data/raw/parcel_v1.gpkg`. The filename stays fixed across revisions.
+
+- Keep the internal layer name `mappluto_26v3_lcpa_clip__mappluto_26v3_clipped`, MultiPolygon geometry and current CRS (EPSG:2263). Check the actual layer name when exporting to a new GeoPackage.
+- Preserve one unique ten-digit BBL per parcel and all [configured columns](src/config.json). Manually check identifiers for changed boundaries, splits and mergers. A reused BBL could attach annotations to the wrong parcel.
+- Existing attribute values and geometry update on preparation. For a new field, [configure its display](#configure-parcel-details) before preparing. Only configured attributes are included. Review all included values for public release, even hidden fields.
+
+### 2. Prepare and preview
+
+Run from the project root. The commands stop at the first failure.
+
+```sh
+python3 src/prepare.py && npm run host:check && npm run host:preview
+```
+
+Check the verified count against the revised GIS layer. Open [the preview](http://127.0.0.1:8787/), inspect a known changed parcel on the map and switch to the zoning tree. Check new fields, additions and removals where applicable. Stop the preview with Ctrl+C. If anything fails, correct the source or configuration and repeat this step. Each preview uses a fresh copy of the prepared assets.
+
+### 3. Publish and verify
+
+```sh
+npm run host:deploy
+```
+
+This publishes the last prepared app and extract together. It does not run preparation. Check the printed URL against the existing address. Refresh the hosted app on both computers and repeat the count and parcel checks. Record the deployment version and results. A data-only update requires no Git push. Keep any configuration changes in version control.
+
+To roll back the data, restore the previous GeoPackage and matching configuration, then repeat steps 2 and 3 using the same Worker name.
+
 ## Configure parcel details
 
 Edit [src/config.json](src/config.json), run `python3 src/prepare.py` and refresh the browser. The prepared copy is overwritten. Use [source field names](docs/specs/geopackage-fields.md) exactly.
@@ -52,11 +84,17 @@ Edit [src/config.json](src/config.json), run `python3 src/prepare.py` and refres
 - Each field has a `key` and a `label`. Optional `unit` adds a suffix to numeric values. Use `also` for related fields shown together, such as additional zoning districts.
 - Add `"hidden": true` to keep a field in the extract without displaying it. To exclude it from the browser entirely, remove its entry and any matching coloring or filter entry. BBL and Address are always included. Hiding fields is not access control.
 
+## Wide streets and underbuilt measures
+
+Wide street status distinguishes Full, Partial and None for coverage within 100 feet. The [tree](docs/specs/zoning-tree.md) combines Full and Partial on rows where the distinction affects FAR or height. Inspect a parcel for its exact status.
+
+Underbuilt FAR and % Underbuilt are exploratory GIS estimates using the largest use-specific FAR without adjustments for wide streets. Negative values appear orange, zero cream and positive values teal. Missing percentages appear gray. Use these measures for initial comparisons only.
+
 ## Configure coloring
 
 In [src/config.json](src/config.json), `coloring.attributes` sets dropdown order, labels and scales. Reference an existing field key. For a color-only attribute, keep the corresponding field in a section with `"hidden": true`. Set `coloring.default` to a key or `null` for uniform fill. Run preparation again and refresh after edits.
 
-Use `categories` for explicit groups, `distinct` for one swatch per code, `presence` for recorded status, and `continuous` or `quantile` for numeric properties. The ramp sets the gradient stops or number of quantile classes. Set `zeroIsMissing` only for fields where zero means unknown. See the [visual rules](docs/specs/visual.md).
+Use `diverging` for signed underbuilt measures, `categories` for explicit groups, `distinct` for one swatch per code, `presence` for recorded status, and `continuous` or `quantile` for numeric properties. The ramp sets the gradient stops or number of quantile classes. Set `zeroIsMissing` only for fields where zero means unknown. See the [visual rules](docs/specs/visual.md).
 
 ## Filter parcels
 
@@ -69,7 +107,7 @@ Edit `filters` in [src/config.json](src/config.json), rerun preparation and refr
 
 ## Tests
 
-Run `python3 -m unittest discover -s tests -v` for the fixture checks. With Google Chrome installed and the map server running on port 8000, run `npm test` in a second terminal for the desktop checks against the 16,588-parcel extract. The tests simulate a basemap outage and a missing local file.
+Run `python3 -m unittest discover -s tests -v` for the fixture checks. With Google Chrome installed and the map server running on port 8000, run `npm test` in a second terminal for the desktop checks against the 7,792-parcel extract. The tests simulate a basemap outage and a missing local file.
 
 Run `node tests/benchmark.mjs` separately with the same server, Chrome and internet access for the street tiles. Close other intensive workloads first. It prints the renderer, latencies in milliseconds and pan/zoom FPS for three browser contexts. Compare each run with the [Chunk 1.7 targets and results](docs/roadmap.md). The script checks the workflow and reports timings without failing on timing variance.
 

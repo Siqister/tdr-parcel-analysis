@@ -67,6 +67,7 @@ Land use is the default. Activate one attribute at a time. Switch it off or choo
 | 11 | Vacant land | `#f5f5f5` |
 | Missing or unmapped | Missing | `#e5e7eb` |
 
+- R-060, R-061 — Show Wide street status in Overview and both underbuilt fields beside Built FAR. Offer all three immediately after Zoning district. Interpolate negative values from burnt orange to cream at zero and positive values from cream to teal. Give each side half the legend, spanning its own observed extreme. Place the end values and centered zero above the color bar. Omit the Diverging and Parcels headings on these two scales. Filter directly on the signed numbers, retaining the missing-value option.
 - Zoning uses the primary district (ZoneDist1), with one swatch per distinct code. Consult parcel details for additional districts.
 - Landmark and Historic district distinguish recorded and unrecorded values. An absent value makes no claim about a parcel’s legal status.
 - Built FAR, lot area and building area use five quantiles. Take lower bounds at sorted indices floor(n × i / 5) for i from 0 through 4. Merge duplicate boundaries and keep ties together. Display observed ranges and counts.

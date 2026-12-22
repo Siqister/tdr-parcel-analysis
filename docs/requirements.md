@@ -6,7 +6,7 @@
 
 ## Users and constraints
 
-A distributed team of 20 urban planners meets to shortlist parcels for further investigation. The brief estimated roughly 10,000 parcels. The local extract contains 16,588. Each planner can use a separate computer. Typically only one or two planners record notes and decisions, though everyone has edit access. Prioritize analysis and visualization while keeping collaboration simple (see the [decision log](decisions.md)).
+A distributed team of 20 urban planners meets to shortlist parcels for further investigation. The brief estimated roughly 10,000 parcels. The revised local extract contains 7,792. Each planner can use a separate computer. Typically only one or two planners record notes and decisions, though everyone has edit access. Prioritize analysis and visualization while keeping collaboration simple (see the [decision log](decisions.md)).
 
 - R-001 — Planners can complete the workflow in a desktop web browser. Mobile and tablet support are out of scope.
 - R-002 — The MVP workflow can be completed without an in-app login.
@@ -81,7 +81,7 @@ An optional warning may alert a planner before overwriting a newer saved copy if
 - R-041 — Provide area selection in the zoning tree and clusters using parcel positions in the active view. Share the private selection by unique BBL across all three views (R-016, R-039).
 - R-042 — For the local 16,588-parcel map, target a load under 3 seconds, at least 30 FPS during pan and zoom, filter and color updates under 200 ms, single selection under 100 ms and polygon selection under 500 ms. These targets are provisional. See the [benchmark method and results](roadmap.md).
 - R-043 — Organize the study area by primary district, then district-specific branches. Show each BBL once, retaining parcels that enter no child on their parent row. Show the complete hierarchy without collapse controls.
-- R-044 — Explain FAR, permitted uses and building form with one sentence per district and branch. Describe changes from the parent, including overrides. Support links to zoning sections. Subgroups within a row and short subheading annotations are deferred until a district needs them ([D-025](decisions.md)).
+- R-044 — Explain FAR, permitted uses and building form with one sentence per district and branch. Describe changes from the parent, including overrides. Support links to zoning sections. The first within-row grouping covers wide streets (R-062).
 - R-045 — Within each group, arrange constant-height rectangles by ascending BBL. Scale width with the square root of lot area. Keep a visible split marker independent of fill, hover and selection.
 - R-046 — Keep parcels in place while filtering, coloring and selecting. Show each branch’s inclusive total and, when filtered, the matching count. District filters still match secondary districts.
 - R-047 — Carry map interactions and private exploration state into the tree. Use rectangle centers for area selection and preserve coloring, filters and selected BBLs when switching views.
@@ -89,10 +89,16 @@ An optional warning may alert a planner before overwriting a newer saved copy if
 - R-049 — See filter matches and selections across the entire tree in a linked overview. Click or drag to move the detail window. Zoom the detail rectangles without changing the working set.
 - R-050 — Clicking or selecting text in tree headings, row labels, counts and regulatory summaries preserves parcel selection and sidebar contents. Following a source link also preserves selection.
 
+## Refreshed parcel analysis (R-052, OQ-3)
+
+- R-060 — Inspect, filter and color by Wide street status, Underbuilt FAR and % Underbuilt. Keep Full, Partial and None individually selectable. Use signed GIS values, with missing percentages distinct from zero. See [parcel data](specs/parcel-data.md).
+- R-061 — Use a [diverging scale](specs/visual.md) centered at zero for each underbuilt measure. Keep map and tree colors consistent when switching views or filtering.
+- R-062 — Split a [zoning row](specs/zoning-tree.md) only where coverage within 100 feet of a wide street materially affects FAR or height and both groups occur. Show None separately from Full and Partial together, count matches in each and retain one rectangle per BBL. Keep the existing zoning path and distinguish partial coverage from whole-lot applicability.
+
 ## Brief questions and resolutions
 
 - OQ-1 — Resolved for the MVP. Cloudflare Workers, Static Assets and R2 with public URL access and owner-only administration (D-026, D-028).
 - OQ-2 — Storage and exchange resolved. One CSV per scenario, edited externally by download and re-upload (D-027). Settle column conventions before chunk 3.3.
-- OQ-3 — Which zoning rules define the tree, and where does a parcel that fits multiple branches appear? [Part A](specs/zoning-tree.md) settles organization and placement (R-043 through R-047). Resolved for all 68 current primary codes in [Part B](roadmap.md#part-b-tracker).
+- OQ-3 — Which zoning rules define the tree, and where does a parcel that fits multiple branches appear? [Part A](specs/zoning-tree.md) settles organization and placement (R-043 through R-047). The [original review](roadmap.md#part-b-tracker) covered 68 primary codes. The [refresh](specs/zoning-tree.md) covers all 43 currently present, including two new codes.
 - OQ-4 — What makes parcels similar? Which attributes matter, and should filtering recompute clusters?
 - OQ-5 — Which rendering tools meet the interaction needs at the estimated parcel count? The local map uses MapLibre GL JS ([D-016](decisions.md)). The full tree uses HTML rectangles with a canvas overview ([D-023](decisions.md)). Verify both on workshop hardware before deployment. Evaluate clusters in Milestone 5.

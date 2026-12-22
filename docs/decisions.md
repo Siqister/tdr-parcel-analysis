@@ -141,3 +141,11 @@ Preserve additional columns without exposing controls for them. Keep unmatched r
 ## D-028 — Allow public collaboration with private recovery (OQ-1)
 
 The owner accepts public read and write access for the current data and notes. Anyone who receives a forwarded URL has the same planner permissions. Revisit this decision before introducing sensitive data. Reduce accidental discovery and abuse, confirm upload replacements and keep 30 days of owner-only recovery copies. These copies support recovery from overwrites without adding user accounts or a planner-facing history (R-020, R-051, R-054, R-058, R-059).
+
+## D-029 — Use the supplied underbuilt estimates for screening (R-052, R-060, R-061)
+
+The owner's quick calculation takes the highest use-specific FAR without street adjustments. Keep the supplied signed differences and percentage points. Center each color legend at zero and scale the two sides independently to retain contrast across unequal ranges. Leave out the source maximum, raw coverage percentage and incorrectly calculated floor area. See the [refresh details](specs/parcel-data.md).
+
+## D-030 — Divide selected rows by wide-street coverage (OQ-3, R-044 through R-046, R-062)
+
+The revised source resolves the earlier lack of 100-foot coverage. Revisit D-025 only for mixed rows with a documented change in FAR or height. Split the existing row after branch assignment to preserve priority, navigation and totals. Combine Full and Partial in the tree and keep them distinct in the filters and sidebar. Preserve conditional language where subarea boundaries are unknown. See the [rule review](specs/zoning-tree.md).

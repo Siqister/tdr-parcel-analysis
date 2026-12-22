@@ -16,6 +16,13 @@
         {"values": ["11"], "label": "Vacant land", "color": "#f5f5f5"}
       ]},
       {"key": "ZoneDist1", "label": "Zoning district", "scale": "distinct"},
+      {"key": "wide_streets_status", "label": "Wide street status", "scale": "categories", "categories": [
+        {"values": ["Full"], "label": "Full", "color": "#255283"},
+        {"values": ["Partial"], "label": "Partial", "color": "#6ab9be"},
+        {"values": ["None"], "label": "None", "color": "#dfd4bc"}
+      ]},
+      {"key": "UnderFAR", "label": "Underbuilt FAR", "scale": "diverging"},
+      {"key": "UnderPct", "label": "% Underbuilt", "scale": "diverging", "unit": "%"},
       {"key": "BuiltFAR", "label": "Built FAR", "scale": "quantile"},
       {"key": "ResidFAR", "label": "Residential FAR", "scale": "continuous"},
       {"key": "CommFAR", "label": "Commercial FAR", "scale": "continuous"},
@@ -29,6 +36,9 @@
   "filters": [
     {"key": "LandUse", "type": "choices"},
     {"key": "ZoneDist1", "type": "choices", "search": true, "also": ["ZoneDist2", "ZoneDist3", "ZoneDist4"]},
+    {"key": "wide_streets_status", "type": "choices"},
+    {"key": "UnderFAR", "type": "range", "step": 0.01},
+    {"key": "UnderPct", "type": "range", "step": 0.01},
     {"key": "BuiltFAR", "type": "range", "step": 0.01, "log": true},
     {"key": "ResidFAR", "type": "range", "step": 0.01},
     {"key": "CommFAR", "type": "range", "step": 0.01},
@@ -48,6 +58,7 @@
       "open": true,
       "fields": [
         {"key": "ZoneDist1", "label": "Zoning", "also": ["ZoneDist2", "ZoneDist3", "ZoneDist4"]},
+        {"key": "wide_streets_status", "label": "Wide street status"},
         {"key": "LandUse", "label": "Land use"},
         {"key": "LotArea", "label": "Lot area", "unit": "ft²"},
         {"key": "BldgArea", "label": "Building area", "unit": "ft²"}
@@ -58,6 +69,8 @@
       "open": true,
       "fields": [
         {"key": "BuiltFAR", "label": "Built"},
+        {"key": "UnderFAR", "label": "Underbuilt FAR"},
+        {"key": "UnderPct", "label": "% Underbuilt", "unit": "%"},
         {"key": "ResidFAR", "label": "Residential"},
         {"key": "CommFAR", "label": "Commercial"},
         {"key": "FacilFAR", "label": "Community facility"},
