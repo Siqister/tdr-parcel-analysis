@@ -118,6 +118,8 @@ Use `diverging` for signed underbuilt measures, `categories` for explicit groups
 
 Check categories or set a minimum or maximum in the attribute menus. Use the arrows to reach the filter-only menus at the end of the row. Each menu shows counts after all other filters. The header shows the combined result. Use Clear filter for one menu or Clear all filters for the whole map.
 
+In the Worker, open **Soft Sites** and check groups. **ANY (OR)** matches at least one checked group. **ALL (AND)** requires every checked group. Hover over a name or focus a checkbox to read its description. The map and tree combine this private filter with your parcel filters. **Clear** inside Soft Sites removes only the group restriction. **Clear all filters** removes both. **Sync** keeps your choices and updates matches from the latest memberships.
+
 Edit `filters` in [src/config.json](src/config.json), rerun preparation and refresh. A filter refers to a prepared field by `key`. A shared key inherits the coloring label, units, grouping and missing-value rule. Removing a filter leaves its coloring available. To add a filter-only field, include its `label`. Such menus follow the colorable attributes in filter order.
 
 - `"type": "choices"` supports `search`, optional `labels` by raw code and `also` for additional fields to match. Presence color scales use Yes and No.

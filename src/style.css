@@ -23,7 +23,7 @@
   button:disabled { cursor: not-allowed; color: var(--color-muted) }
   :focus-visible { outline: 2px solid #5356a5; outline-offset: -2px }
   summary::-webkit-details-marker { display: none }
-  details[open] > summary svg:last-child { transform: rotate(180deg) }
+  details[open] > summary > svg:last-child { transform: rotate(180deg) }
 }
 
 @layer components {
@@ -184,3 +184,10 @@ main:has(#map[inert]) [role=alert].basemap { display: none }
 #detail-zoom button { flex: 1; height: 30px }
 #detail-zoom button:first-child, #detail-zoom button:last-child { font-size: 17px }
 #detail-zoom button:enabled:hover { background: var(--color-surface) }
+
+#group-filter label span { @apply block cursor-pointer rounded-md px-2 py-1 text-xs font-medium text-muted }
+#group-filter input:checked + span { @apply bg-white text-ink shadow-xs }
+#group-filter input:focus-visible + span { outline: 2px solid #5356a5 }
+#group-options label { @apply flex cursor-pointer items-center gap-2.5 rounded-md px-3 py-2 hover:bg-surface; overflow-wrap: anywhere }
+#group-options input { @apply size-3.5 shrink-0 cursor-pointer accent-ink }
+#group-tip { overflow-wrap: anywhere; @apply pointer-events-none fixed z-30 max-w-80 rounded-lg bg-ink px-3 py-2 text-xs leading-5 text-white shadow-md }

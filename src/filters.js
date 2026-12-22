@@ -242,6 +242,82 @@ function rangeControl(menu, spec, parcels, scale, change) {
   return control
 }
 
+// Unchecked groups impose no restriction, even on lots absent from the CSV.
+export function groupMatches(lots, fields, all) {
+  if (!fields.length) return null
+  const matches = new Set()
+  for (const [id, row] of Object.entries(lots)) {
+    const member = field => row[field] === "Y"
+    if (all ? fields.every(member) : fields.some(member)) matches.add(id)
+  }
+  return matches
+}
+
+function groupControl(parcels, update) {
+  const panel = document.querySelector("#group-filter")
+  const options = panel.querySelector("#group-options")
+  const all = panel.querySelector('[value="all"]')
+  const button = panel.querySelector("#clear-groups")
+  const menu = panel.closest("details")
+  const trigger = menu.querySelector("summary")
+  const tip = panel.querySelector("#group-tip")
+  const hide = () => { tip.hidden = true }
+  menu.addEventListener("toggle", hide)
+  options.onscroll = hide
+  let lots, matches = null
+  const checked = () => [...options.querySelectorAll("input:checked")].map(input => input.value)
+  function change() {
+    matches = groupMatches(lots, checked(), all.checked)
+    trigger.classList.toggle("filter-active", matches !== null)
+    button.disabled = !matches
+    update()
+  }
+  function reset() {
+    for (const input of options.querySelectorAll("input")) input.checked = false
+    matches = null
+    trigger.classList.remove("filter-active")
+    button.disabled = true
+  }
+  panel.onchange = change
+  button.onclick = () => { reset(); update() }
+  return {
+    get active() { return matches !== null },
+    matches: i => matches.has(parcels[i].BBL),
+    reset,
+    load(scenario) {
+      lots = scenario.lots
+      const keep = new Set(checked())
+      hide()
+      options.replaceChildren()
+      for (const field of scenario.columns) {
+        if (!field.startsWith("group:")) continue
+        const label = document.createElement("label")
+        const input = document.createElement("input")
+        input.type = "checkbox"
+        input.value = field
+        input.checked = keep.has(field)
+        label.append(input, field.slice(6))
+        options.append(label)
+        const description = scenario.notes?.[field]
+        if (description) {
+          input.setAttribute("aria-description", description)
+          const show = () => {
+            tip.textContent = description
+            const box = label.getBoundingClientRect()
+            tip.hidden = false
+            tip.style.left = box.right + 12 + "px"
+            tip.style.top = Math.max(8, Math.min(box.top, innerHeight - tip.offsetHeight - 8)) + "px"
+          }
+          label.onmouseenter = input.onfocus = show
+          label.onmouseleave = input.onblur = hide
+        }
+      }
+      panel.hidden = !options.childElementCount
+      if (keep.size) change()
+    },
+  }
+}
+
 export function bindFilters(specs, menus, scales, features, apply) {
   const parcels = features.map(f => f.properties)
   const clear = document.querySelector("#clear-all")
@@ -253,8 +329,9 @@ export function bindFilters(specs, menus, scales, features, apply) {
     button.onclick = () => { filter.reset(); update() }
     return Object.assign(filter, { menu, button })
   })
+  let groups
   function update() {
-    const { matches, active, excludedBy } = evaluate(filters, parcels)
+    const { matches, active, excludedBy } = evaluate(groups ? [...filters, groups] : filters, parcels)
     clear.hidden = !active
     for (const filter of filters) {
       filter.menu.classList.toggle("filter-active", filter.active)
@@ -264,8 +341,13 @@ export function bindFilters(specs, menus, scales, features, apply) {
     apply(active ? matches : null)
   }
   clear.onclick = () => {
+    groups?.reset()
     for (const filter of filters) filter.reset()
     update()
   }
   if (filters.length) update()
+  return scenario => {
+    groups ??= groupControl(parcels, update)
+    groups.load(scenario)
+  }
 }

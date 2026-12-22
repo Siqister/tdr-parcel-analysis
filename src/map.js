@@ -9,7 +9,7 @@ const fit = document.querySelector("#fit")
 const plus = document.querySelector("#plus")
 const minus = document.querySelector("#minus")
 
-function hostedScenario(features) {
+function hostedScenario(features, setScenario) {
   const keys = new Set(features.map(feature => feature.properties.BBL))
   document.querySelector("#scenario-title").textContent = "Soft Sites"
   document.querySelector("header details .menu").replaceWith(
@@ -30,6 +30,7 @@ function hostedScenario(features) {
       const ids = Object.keys(next.lots)
       const missing = ids.filter(id => !keys.has(id)).length
       const groups = next.columns.filter(field => field.startsWith("group:")).length
+      setScenario(next)
       scenario = next
       summary.textContent = [ids.length + " annotated lots", groups + " groups", missing + " unmatched"].join(" · ")
       status.textContent = "Synced at " + new Date().toLocaleTimeString()
@@ -134,7 +135,6 @@ async function start() {
   const data = await response.json()
   if (!data.features?.length) throw new Error("Empty parcel extract")
   const config = await fetch("./config.json", { cache: "no-store" }).then(r => r.json())
-  if (document.documentElement.hasAttribute("data-hosted")) hostedScenario(data.features)
   const panel = document.querySelector("#tree")
   let map, tree, fill
   let matches = null
@@ -145,7 +145,7 @@ async function start() {
     if (map) map.setPaintProperty("parcels", "fill-opacity", value)
     else lots[0].paint["fill-opacity"] = value
   }
-  setupAttributes(config, data.features, (expression, colorFor) => {
+  const setScenario = setupAttributes(config, data.features, (expression, colorFor) => {
     fill = colorFor
     if (!panel.hidden) tree.color(fill)
     uniform = !expression
@@ -164,6 +164,7 @@ async function start() {
     count.textContent = (next ? next.size.toLocaleString("en-US") + " of " : "")
       + data.features.length.toLocaleString("en-US") + " parcels"
   })
+  if (document.documentElement.hasAttribute("data-hosted")) hostedScenario(data.features, setScenario)
   const bounds = new maplibregl.LngLatBounds()
   for (const { geometry } of data.features) {
     const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates

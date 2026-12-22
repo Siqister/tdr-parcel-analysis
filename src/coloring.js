@@ -250,7 +250,7 @@ export function setupAttributes({ coloring: config, filters = [] }, features, ap
     strip.querySelector("details[open] summary")?.scrollIntoView({ block: "nearest", inline: "nearest" })
     syncScroll()
   }
-  bindFilters(specs, menus, scales, features, matches => {
+  const setScenario = bindFilters(specs, menus, scales, features, matches => {
     updateLabels()
     applyFilters(matches)
     requestAnimationFrame(revealOpenMenu)
@@ -274,4 +274,5 @@ export function setupAttributes({ coloring: config, filters = [] }, features, ap
   new ResizeObserver(syncScroll).observe(strip)
   document.fonts.ready.then(syncScroll)
   update()
+  return setScenario
 }

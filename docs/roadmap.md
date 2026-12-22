@@ -1,6 +1,6 @@
 # Roadmap
 
-**Milestone 3 · In progress.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Chunk 3.3 is verified locally. Chunks 3.4 and 3.5 are live. The second-computer check passed. Only workshop network verification remains in 3.6. Next implementation is 4.1, private group filtering. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 4 · In progress.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Chunk 3.3 is verified locally. Chunks 3.4 and 3.5 are live. The second-computer check passed. Only workshop network verification remains in 3.6. Next is 4.2, single-parcel editing and empty group creation. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -253,8 +253,10 @@ Build on the verified storage operations and menu from Milestone 3. Use the [des
 
 ### Chunk 4.1 — Filter by group
 
-- [ ] R-008, R-015, R-016, R-022, R-023, R-036, R-037, R-039, R-046, R-047, R-067 — Check tooltips, active indicator, ANY default, ALL, Clear and Clear all filters. On the unchanged 3.2 extract with no attribute filters, BKREA and Crystal’s list yield 221 matches for ANY and 72 for ALL. CB7 and CB4 yield 65 and zero. No groups checked restores all 7,792 parcels.
-- [ ] R-014, R-022, R-041, R-049, R-066, R-067 — Combine with attribute filters. Check map, tree, counts, overview, dimming, polygon eligibility and selection persistence. Sync a membership change and recompute matches while preserving filters and color. No group coloring.
+**Live and verified** on `codex/4-1-group-filtering`. Worker version `65c75e92-6c08-44b6-8e78-caccbf010688`. All 11 Python and 69 Worker preview checks passed, including [group matching](../tests/filters.test.mjs) and [cross-view checks](../tests/map.test.mjs).
+
+- [x] R-008, R-015, R-016, R-022, R-023, R-036, R-037, R-039, R-046, R-047, R-067 — Verified descriptions on hover and focus, active funnel, ANY default, ALL, group Clear and Clear all filters. BKREA and Crystal’s list matched 221 for ANY and 72 for ALL. CB7 and CB4 matched 65 and zero. Clearing restored all 7,792 parcels. No filter action wrote to the scenario. Two independent live Chrome sessions at 1024 and 1440 px kept different group choices and counts (72 and 65) across Sync and the tree switch.
+- [x] R-014, R-022, R-041, R-049, R-066, R-067 — CB7 and Community facilities matched 16 lots. Verified attribute count, map opacity, area selection, tree and overview. Simulated a membership removal on Sync. The result dropped to 15 while all 16 stayed selected, including one dimmed lot. Land use coloring, group choices and ALL persisted. With no matches, tree area selection skipped the dimmed lot.
 
 ### Chunk 4.2 — Edit one parcel and create empty groups
 

@@ -10,7 +10,10 @@
   <header class="relative z-10 flex items-center border-b border-rule">
     <details class="relative h-full w-[clamp(212px,16.667vw,300px)] border-r border-rule px-6 pt-[22px]">
       <summary class="flex h-9 w-full items-center justify-between rounded-md font-semibold">
-        <span id="scenario-title">Scenarios</span>
+        <span class="flex items-center gap-2">
+          <span id="scenario-title">Scenarios</span>
+          <svg class="filter-icon" aria-label="Group filter active" viewBox="0 0 24 24"><path d="M3 4h18l-7 8v7l-4 2v-9z"/></svg>
+        </span>
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
       </summary>
       <template id="hosted-scenario">
@@ -26,6 +29,21 @@
             <p id="scenario-count"></p>
             <p id="scenario-status"></p>
           </div>
+          <fieldset id="group-filter" hidden class="border-t border-rule py-2">
+            <legend class="sr-only">Filter by group</legend>
+            <div class="flex items-center justify-between gap-2 px-3 py-1">
+              <strong class="font-semibold">Groups</strong>
+              <div class="flex rounded-lg bg-surface p-0.5" role="group" aria-label="Match groups">
+                <label><input class="sr-only" type="radio" name="match" value="any" checked><span>ANY (OR)</span></label>
+                <label><input class="sr-only" type="radio" name="match" value="all"><span>ALL (AND)</span></label>
+              </div>
+            </div>
+            <div id="group-options" class="mt-1 max-h-[min(38dvh,320px)] overflow-y-auto"></div>
+            <div id="group-tip" role="tooltip" hidden></div>
+            <div class="filter-actions">
+              <button id="clear-groups" class="ml-auto font-semibold" disabled>Clear</button>
+            </div>
+          </fieldset>
           <div class="border-t border-rule pt-1">
             <button id="download" class="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 enabled:hover:bg-surface">
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
