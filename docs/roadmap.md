@@ -282,7 +282,7 @@ Build on the verified storage operations and menu from Milestone 3. Use the [des
 
 Workshop network performance remains open in 3.6. The rehearsal tested two simultaneous editors per D-035. For 5.1, obtain a likely candidate and a parcel the planners would skip, with reasons for each choice.
 
-**Independent review follow-up** on `codex/milestone-4-review`, verified locally. Failed bulk submissions survive dismissal and Sync for the same selection. Cancel and changing selection clear them. Blocked selection attempts now explain when to try again. Enforced the 128-column limit on seed files and first comments. Checked request guards and preview cleanup. All 11 Python, 70 static and 81 Worker preview tests passed, along with the Worker dry run. These fixes await deployment. The workshop network check remains open in 3.6.
+**Independent review follow-up** on `codex/milestone-4-review`, verified locally. Failed bulk submissions survive dismissal and Sync for the same selection. Cancel and changing selection clear them. Blocked selection attempts now explain when to try again. Enforced the 128-column limit on seed files and first comments. Checked request guards and preview cleanup. All 11 Python, 70 static and 81 Worker preview tests passed, along with the Worker dry run. Deployed `bf161ca` from main as Worker version `52f9c0d5-45b4-4596-94a6-ff993c0b9080`. After an initial asset mismatch, two fresh Chrome sessions at 1280 and 1024 px matched the deployed HTML and annotation script. Verified noindex, 7,792 parcels, tree and map, live Sync and identical bulk retries with both POSTs intercepted locally. The production CSV checksum stayed unchanged. The workshop network check remains open in 3.6.
 
 ## Milestone 5 — Clusters and MVP rehearsal
 
