@@ -46,7 +46,9 @@ export function hostedScenario(features, setScenario) {
   const bulkError = document.querySelector("#bulk-error")
   const pending = document.querySelector("#pending-group")
   const apply = document.querySelector("#apply-bulk")
+  const selectionStatus = document.querySelector("#selection-status")
   const changes = new Map()
+  let bulkFailed = false
   let selected = [], stagedGroup = null, fromSelection = false
   let scenario, id = null, saving = false, syncing = false
   const current = () => scenario?.lots[id] ?? {}
@@ -54,6 +56,7 @@ export function hostedScenario(features, setScenario) {
   const dirty = () => comment.value !== savedText()
 
   function controls() {
+    if (!saving && !syncing) selectionStatus.textContent = ""
     sync.disabled = saving || syncing
     create.disabled = !scenario || saving || syncing
     for (const control of form.elements) control.disabled = saving
@@ -72,13 +75,19 @@ export function hostedScenario(features, setScenario) {
     retry.onclick = retryAction
   }
 
+  function clearBulkFailure() {
+    if (bulkFailed) bulkStatus.textContent = ""
+    bulkFailed = false
+    bulkError.textContent = ""
+    apply.textContent = "Apply"
+  }
+
   function stageGroup(group) {
     stagedGroup = group
     pending.hidden = !group
     pending.querySelector("span").textContent = group ? "New group · " + group.name : ""
     createSelected.querySelector("span").textContent = group ? "Edit new group" : "Create new group"
-    bulkError.textContent = ""
-    apply.textContent = "Apply"
+    clearBulkFailure()
     controls()
   }
 
@@ -102,15 +111,14 @@ export function hostedScenario(features, setScenario) {
       input.setAttribute("aria-description", members + " of " + total + " selected parcels")
       label.classList.toggle("changed", state !== initial)
     }
-    display(initial)
+    display(changes.get(name) ?? initial)
     input.onchange = () => {
       // A mixed group cycles through all, none, then its original membership.
       const state = initial === null && changes.get(name) === false ? null : input.checked
       if (state === initial) changes.delete(name)
       else changes.set(name, state)
       display(state)
-      bulkError.textContent = ""
-      apply.textContent = "Apply"
+      clearBulkFailure()
       controls()
     }
   }
@@ -205,6 +213,7 @@ export function hostedScenario(features, setScenario) {
       const reason = error.message || "Save failed."
       progress.textContent = creating ? reason : "Not saved"
       if (bulk) {
+        bulkFailed = true
         bulkError.textContent = reason
         apply.textContent = "Retry"
         add.open = true
@@ -287,9 +296,13 @@ export function hostedScenario(features, setScenario) {
   }
 
   pending.querySelector("button").onclick = () => stageGroup(null)
-  document.querySelector("#cancel-bulk").onclick = () => { add.open = false }
+  document.querySelector("#cancel-bulk").onclick = () => {
+    clearBulkFailure()
+    add.open = false
+  }
   add.ontoggle = () => {
-    if (saving || id || !selected.length) return
+    // Keep a failed submission for Retry on these BBLs, even across Sync.
+    if (saving || bulkFailed || id || !selected.length) return
     if (add.open) {
       bulkStatus.textContent = ""
       return
@@ -300,7 +313,7 @@ export function hostedScenario(features, setScenario) {
     renderParcel()
   }
   apply.onclick = async () => {
-    bulkError.textContent = ""
+    clearBulkFailure()
     apply.textContent = "Saving…"
     if (await saveGroups(selected, Object.fromEntries(changes), stagedGroup ?? undefined)) {
       resetBulk()
@@ -334,9 +347,14 @@ export function hostedScenario(features, setScenario) {
   refresh()
   return {
     canLeave(next, proceed) {
-      if (saving) return false
-      if (!id || id === next || !dirty()) return true
-      if (syncing) return false
+      const leavingDraft = id && id !== next && dirty()
+      if (saving || (syncing && leavingDraft)) {
+        selectionStatus.textContent = saving
+          ? "Saving… Select again when the save finishes."
+          : "Syncing… Select again when Sync finishes."
+        return false
+      }
+      if (!leavingDraft) return true
       draft.returnValue = "stay"
       draft.onclose = async () => {
         if (draft.returnValue === "discard") comment.value = savedText()

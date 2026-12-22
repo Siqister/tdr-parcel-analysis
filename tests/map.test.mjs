@@ -1167,6 +1167,21 @@ if (process.env.WORKER_PREVIEW) {
   })
 }
 
+// Restore only fields touched by a test, even when it fails partway through.
+function restoreAfter(t, edit) {
+  t.after(async () => {
+    if (edit.memberships) {
+      const { columns } = await (await fetch(url + "api/soft-sites")).json()
+      for (const name of Object.keys(edit.memberships)) {
+        if (!columns.includes("group:" + name)) delete edit.memberships[name]
+      }
+    }
+    const response = await fetch(url + "api/soft-sites", { method: "POST",
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify(edit) })
+    assert.ok(response.ok, await response.text())
+  })
+}
+
 if (process.env.WORKER_PREVIEW) {
   // These edits target only the disposable, loopback Worker started by host:preview.
   const saved = async () => {
@@ -1183,6 +1198,63 @@ if (process.env.WORKER_PREVIEW) {
   const lot = (page, key) => page.locator(`#tree [data-bbl="${key}"]`)
   const failOnce = page => page.route("**/api/soft-sites", route =>
     route.fulfill({ status: 503, json: { error: "Please retry." } }), { times: 1 })
+
+  test("blocked selection shows feedback during a save and during Sync with a draft", async t => {
+    const page = await openEditor(t)
+    const p = "1006700001", q = "1006740001"
+    await lot(page, p).click()
+    for (const saving of [true, false]) {
+      const hold = Promise.withResolvers()
+      await page.route("**/api/soft-sites", async route => {
+        await hold.promise
+        if (saving) await route.fulfill({ json: { saved: true } })
+        else await route.continue()
+      }, { times: 1 })
+      try {
+        if (saving) {
+          await page.click("#add-to summary")
+          await page.locator("#memberships").getByLabel("CB7").check()
+        } else {
+          await page.fill("#comment", "Keep this draft")
+          await page.click("#scenario-title")
+          await page.click("#sync")
+        }
+        await page.locator("#sync:disabled").waitFor({ state: "attached" })
+        await lot(page, q).click()
+        assert.deepEqual(await treeSelection(page), [p])
+        assert.match(await page.innerText("#selection-status"), saving ? /Saving.*Select again/ : /Syncing.*Select again/)
+      } finally {
+        hold.resolve()
+      }
+      await page.locator("#sync:enabled").waitFor({ state: "attached" })
+      assert.equal(await page.innerText("#selection-status"), "")
+      assert.deepEqual(await treeSelection(page), [p])
+    }
+    assert.equal(await page.inputValue("#comment"), "Keep this draft")
+    await lot(page, q).click()
+    await page.click("#draft [value=discard]")
+    await page.locator("#bbl").getByText(q).waitFor()
+  })
+
+  test("Cancel drops a failed batch and changing selection cannot retarget it", async t => {
+    const page = await openEditor(t)
+    await lot(page, "1006700001").click()
+    await lot(page, "1006740001").click({ modifiers: ["Shift"] })
+    const member = page.locator("#memberships").getByLabel("CB7", { exact: true })
+    for (const cancel of [true, false]) {
+      await page.click("#add-to summary")
+      await member.check()
+      await failOnce(page)
+      await page.click("#apply-bulk")
+      await page.getByText("Please retry.").waitFor()
+      if (cancel) await page.click("#cancel-bulk")
+      else await lot(page, "1010390038").click({ modifiers: ["Shift"] })
+      await page.click("#add-to summary")
+      assert.ok(!await member.isChecked())
+      assert.ok(await page.isDisabled("#apply-bulk"))
+      await page.keyboard.press("Escape")
+    }
+  })
 
   test("scenario menu creates empty groups even with a selected lot, and preserves failed input", async t => {
     const page = await openEditor(t)
@@ -1230,6 +1302,7 @@ if (process.env.WORKER_PREVIEW) {
   test("checkboxes and tags save individual memberships, retry and dim in place", async t => {
     const page = await openEditor(t)
     const id = "1011000001"
+    restoreAfter(t, { type: "groups", bbls: [id], memberships: { CB7: false, CB4: false } })
     const parcel = lot(page, id)
     await parcel.click()
     await page.getByText("No groups", { exact: true }).waitFor()
@@ -1266,6 +1339,7 @@ if (process.env.WORKER_PREVIEW) {
   test("comment drafts survive Sync and failed writes, with save, discard and stay before leaving", async t => {
     const page = await openEditor(t)
     const p = "1006700001", q = "1006740001"
+    restoreAfter(t, { type: "comment", bbls: [p], comment: "" })
     const box = page.locator("#comment")
     const text = 'Check "site",\nsecond line'
     await lot(page, p).click()
@@ -1319,6 +1393,7 @@ if (process.env.WORKER_PREVIEW) {
 if (process.env.WORKER_PREVIEW) {
   test("map draft stays with its parcel through a membership change, view switch and failed save on exit", async t => {
     const page = await openPage(t)
+    restoreAfter(t, { type: "groups", bbls: ["1011300001"], memberships: { CB4: false } })
     await page.goto(url)
     await page.getByText("7,792 parcels").waitFor()
     await page.mouse.click(...await parcelPoint(page, museum))
@@ -1357,6 +1432,9 @@ if (process.env.WORKER_PREVIEW) {
     const saved = async () => (await (await fetch(url + "api/soft-sites")).json())
     const p = "1006700001", q = "1010390038"
     const one = "Visit " + Date.now(), both = "Review " + Date.now()
+    restoreAfter(t, { type: "groups", bbls: [p,q], memberships: {
+      CB4: true, CB7: false, [one]: false, [both]: false,
+    } })
     const open = () => page.click("#add-to summary")
     const member = name => page.locator("#memberships").getByRole("checkbox", { name, exact: true })
     const createGroup = async name => {
@@ -1411,9 +1489,18 @@ if (process.env.WORKER_PREVIEW) {
     await member("CB7").check()
     await createGroup(both)
     assert.equal(writes.length, 1)
-    await page.route("**/api/soft-sites", route => route.fulfill({ status: 503, json: { error: "Retry this edit" } }), { times: 1 })
+    await page.route("**/api/soft-sites", route => route.fulfill({ status: 409, json: { error: "Another edit was saving. Try again." } }), { times: 1 })
     await page.click("#apply-bulk")
-    await page.getByText("Retry this edit").waitFor()
+    await page.getByText("Another edit was saving. Try again.").waitFor()
+    await page.click("#scenario-title")
+    await page.click("#sync")
+    await page.getByText(/Synced at/).waitFor()
+    await page.keyboard.press("Escape")
+    await open()
+    assert.equal(await page.innerText("#apply-bulk"), "Retry")
+    assert.ok(!await member("CB4").isChecked())
+    assert.ok(await member("CB7").isChecked())
+    assert.equal(await member(one).evaluate(el => el.parentElement.querySelector(".member-count").textContent), "2/2")
     assert.deepEqual(await saved(), before)
     assert.ok((await page.innerText("#pending-group")).includes(both))
     assert.ok(await member(one).isChecked())
@@ -1434,15 +1521,6 @@ if (process.env.WORKER_PREVIEW) {
         ...row, ["group:" + both]: included ? "Y" : "",
         ...(included ? { "group:CB4": "", "group:CB7": "Y", ["group:" + one]: "Y" } : {}),
       })
-    }
-    // Restore the sample memberships for subsequent checks in this disposable preview.
-    for (const key of [p,q]) {
-      const restore = await fetch(url + "api/soft-sites", { method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "groups", bbls: [key], memberships: {
-          CB4: true, CB7: false, [one]: false, [both]: false,
-        } }) })
-      assert.ok(restore.ok)
     }
   })
 }

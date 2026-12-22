@@ -1,4 +1,4 @@
-import { parseScenario, serializeScenario, downloadCsv } from "./scenario.js"
+import { MAX_COLUMNS, parseScenario, serializeScenario, downloadCsv } from "./scenario.js"
 
 const current = "soft-sites.csv"
 const headers = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" }
@@ -25,7 +25,10 @@ function apply(scenario, edit, keys) {
   let changes
   if (type === "comment") {
     requireValid(bbls.length === 1)
-    changes = [["comments", text(edit.comment, 8000)]]
+    const comment = text(edit.comment, 8000)
+    requireValid(!comment || columns.includes("comments") || columns.length < MAX_COLUMNS,
+      "Cannot add comments at the column limit.")
+    changes = [["comments", comment]]
   } else {
     requireValid(type === "groups")
     const memberships = edit.memberships ?? {}
@@ -39,7 +42,7 @@ function apply(scenario, edit, keys) {
       const name = text(edit.create?.name, 100).trim()
       const field = "group:" + name
       requireValid(name && !columns.includes(field), "Choose a unique, nonempty group name.")
-      requireValid(columns.length < 128, "Too many columns.")
+      requireValid(columns.length < MAX_COLUMNS, "Too many columns.")
       columns.push(field)
       const description = text(edit.create.description ?? "", 1000)
       if (description) {
@@ -77,7 +80,7 @@ async function persist(bucket, edit, keys) {
     }
     await new Promise(resolve => setTimeout(resolve, 1050 + Math.random() * 500))
   }
-  return error("Busy saving another edit. Sync and retry.", 409)
+  return error("Another edit was saving. Try again.", 409)
 }
 
 async function handle(request, env, keys) {

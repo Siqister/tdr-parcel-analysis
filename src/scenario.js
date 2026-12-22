@@ -1,6 +1,9 @@
 import { parse } from "csv-parse/browser/esm/sync"
 
+export const MAX_COLUMNS = 128
+
 function validateColumns(columns) {
+  if (columns.length > MAX_COLUMNS) throw new Error(`Header: maximum ${MAX_COLUMNS} columns`)
   const seen = new Set()
   for (const [index, field] of columns.entries()) {
     const where = `Header column ${index + 1}`

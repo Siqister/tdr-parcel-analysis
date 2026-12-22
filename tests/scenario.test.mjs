@@ -125,3 +125,15 @@ test("ordinary signed numbers and text remain unchanged on download", () => {
     assert.equal(downloadCsv(scenario), serializeScenario(scenario))
   }
 })
+
+test("CSV header and implicit comments respect the 128-column limit", () => {
+  const header = ["BBL", ...Array.from({ length: 127 }, (_, i) => "custom" + i)].join(",")
+  const scenario = parseScenario(header)
+  assert.equal(scenario.columns.length, 128)
+  assert.throws(() => parseScenario(header + ",extra"), /128 columns/)
+  scenario.lots.set("1000000001", { comments: "First comment" })
+  assert.throws(() => serializeScenario(scenario), /128 columns/)
+  assert.throws(() => downloadCsv(scenario), /128 columns/)
+  scenario.columns.pop()
+  assert.equal(parseScenario(serializeScenario(scenario)).columns.length, 128)
+})
