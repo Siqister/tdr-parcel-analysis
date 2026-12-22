@@ -38,15 +38,29 @@ To rebuild parcels and check the CSV together, run `python3 src/prepare.py --che
 
 ## Cloudflare hosting
 
-Chunk 3.1 serves the existing map and tree. Scenario controls remain a preview. The raw GeoPackage and CSV files stay on the owner's computer. Anyone with the URL can download the prepared data.
+The Worker serves prepared parcels and one shared Soft Sites CSV. Anyone with the URL has planner access. Keep sensitive data out. The local Worker preview uses a temporary R2 copy of `data/raw/soft-sites.csv` and discards edits on exit. Real deployments reuse the hosted file.
 
 After local preparation, run `npm run host:check` for a Wrangler dry run. Run `npm run host:preview` and open [the local Worker](http://127.0.0.1:8787/). In another terminal run `WORKER_PREVIEW=1 npm test` to exercise the app, indexing headers and private file exclusions. Restart the preview after preparing new assets.
 
 The [hosting script](src/host.py) copies only the listed public files into a fresh temporary directory. It writes an indexing directive using [Cloudflare static headers](https://developers.cloudflare.com/workers/static-assets/headers/). It generates the random Worker name once in Git-ignored `worker-name.local`. Keep that file for repeat deployments. On a fresh checkout, restore the existing Worker name from the dashboard before deploying to keep the URL.
 
 1. Sign in to the [Cloudflare dashboard](https://dash.cloudflare.com/) and select the intended account under Workers & Pages. Keep the free plan. If prompted, choose an available [workers.dev subdomain](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/). Leave an existing subdomain unchanged.
-2. From the project root run `npx wrangler login --scopes account:read user:read workers_scripts:write`. Review the [browser authorization](https://developers.cloudflare.com/workers/wrangler/commands/general/) and confirm the account locally with `npx wrangler whoami`. Keep credentials out of the project and chat.
-3. Once the workshop benchmarks pass and the intended account is confirmed, `npm run host:deploy` publishes the prepared files. Use the printed HTTPS URL on two computers. Confirm both views, the parcel count, the indexing header and the same missing private paths as in the preview. Record evidence in the [roadmap](docs/roadmap.md).
+2. From the project root run `npx wrangler login --scopes account:read user:read workers_scripts:write workers:write`. Review the [browser authorization](https://developers.cloudflare.com/workers/wrangler/commands/general/) and confirm the account locally with `npx wrangler whoami`. Keep credentials out of the project and chat.
+3. Enable R2 and complete the one-time setup below before the first scenario release. Once the intended account is confirmed, `npm run host:deploy` publishes the prepared files. Use the printed HTTPS URL on two computers. Confirm both views, the parcel count, the indexing header and the same missing private paths as in the preview. Record evidence in the [roadmap](docs/roadmap.md).
+
+### Initialize and recover Soft Sites
+
+Once per new deployment, enable R2 in the intended account and use the existing Worker name with `-sites` appended for a private Standard bucket. Run the following together. Stop if the bucket already exists. Never repeat the initial upload to refresh parcels.
+
+```sh
+bucket="$(cat worker-name.local)-sites"
+node src/check-scenario.js &&
+npx wrangler r2 bucket create "$bucket" &&
+npx wrangler r2 bucket lifecycle add "$bucket" recover-30 recovery/ --expire-days 30 &&
+npx wrangler r2 object put "$bucket/soft-sites.csv" --remote --file data/raw/soft-sites.csv
+```
+
+For recovery, pause planner edits and use the owner’s R2 dashboard. Download the current file and keep it separately. Inspect the timestamped files under `recovery/`, download the desired version, and run `node src/check-scenario.js path/to/copy.csv`. Verify the relevant annotations. Upload that validated copy to the bucket root as `soft-sites.csv`, check Download CSV and have planners Sync before resuming. Recovery files expire after 30 days. Physical removal [can lag expiration](https://developers.cloudflare.com/r2/buckets/object-lifecycles/). Keep bucket public access disabled.
 
 ## Refresh the parcel extract
 

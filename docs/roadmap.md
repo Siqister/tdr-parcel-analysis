@@ -224,7 +224,7 @@ Chunk 2.5 is committed in `251962a`. Review regressions cover classic scrollbars
 
 ### Chunk 3.4 — Store and update Soft Sites in R2
 
-**Next.** Use the 3.3 CSV module. Implement and test the shared operations before exposing editing controls.
+**Implemented locally** on `codex/3-4-scenario-storage`. Wrangler dry run passed. The local R2 Worker returned 264 lots and accepted empty group creation. Four [Worker tests](../tests/worker.test.mjs) exercise concurrent changes, duplicate creation, unrelated fields, limits, recovery and private paths. Hosted evidence follows in 3.6.
 
 - [ ] R-051, R-052, R-055 through R-058, R-063, R-073 — Initialize the validated file once. Serve fresh reads and downloads via the Worker. Reject invalid and oversized edits, enforce tested request limits and exclude arbitrary file replacement. Measure representative traffic and storage against the free tier.
 - [ ] R-009, R-010, R-018, R-056, R-057, R-065, R-068 through R-072 — Test comment set/clear, empty and populated group creation, membership add/remove and bulk changes. Race two stale clients on different fields of one BBL, different lots, the same field and the same new group name. Verify unrelated edits survive, the last successful same-field write wins, duplicate creation fails safely and bulk changes succeed or fail together. Preserve extras and unmatched rows.

@@ -50,6 +50,25 @@ def stage(source, directory, name):
     return config
 
 
+def bind_scenario(config):
+    settings = json.loads(config.read_text())
+    features = json.loads((config.parent / "public/parcels.geojson").read_text())["features"]
+    keys = [feature["properties"]["BBL"] for feature in features]
+    (config.parent / "entry.js").write_text(
+        'import { worker } from "../../src/worker.js"\n'
+        f'export default worker(new Set({json.dumps(keys)}))\n'
+    )
+    settings.update({
+        "main": "entry.js",
+        "r2_buckets": [{"binding": "SCENARIOS", "bucket_name": settings["name"] + "-sites"}],
+        "ratelimits": [
+            {"name": name, "namespace_id": namespace, "simple": {"limit": limit, "period": 60}}
+            for name, namespace, limit in [("READS", "34701", 240), ("WRITES", "34702", 60)]
+        ],
+    })
+    config.write_text(json.dumps(settings))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["check", "preview", "deploy"])
@@ -59,6 +78,16 @@ if __name__ == "__main__":
         "preview": ["dev", "--local", "--ip", "127.0.0.1", "--port", "8787"],
         "deploy": ["deploy"],
     }
-    with tempfile.TemporaryDirectory() as tmp:
+    Path(".wrangler").mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=".wrangler") as tmp:
         config = stage(Path("data/prepared"), Path(tmp), worker_name(Path("worker-name.local")))
+        bind_scenario(config)
+        if args.action == "preview":
+            subprocess.run(["node", "src/check-scenario.js"], check=True)
+            state = str(Path(tmp).resolve() / "state")
+            bucket = worker_name(Path("worker-name.local")) + "-sites"
+            subprocess.run(["wrangler", "r2", "object", "put", bucket + "/soft-sites.csv",
+                            "--local", "--persist-to", state, "--file", "data/raw/soft-sites.csv",
+                            "--config", str(config)], check=True)
+            commands["preview"].extend(["--persist-to", state])
         subprocess.run(["wrangler", *commands[args.action], "--config", str(config)], check=True)

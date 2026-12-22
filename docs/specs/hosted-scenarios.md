@@ -56,6 +56,8 @@ Keep the active view, map camera, tree position and zoom, coloring, attribute fi
 
 Use a long random URL and discourage indexing. Enforce server-side validation, size limits and request rate limits. Reject invalid changes without altering stored data. Show actionable errors. Preserve the actual preceding file for each successful replacement, including rapid successive edits. Keep backups separate, owner-only and recoverable for 30 days with automatic expiration. Verify public requests cannot list, read or overwrite them. Document owner restoration.
 
-## Implementation checks still open
+### Worker contract (R-051, R-055, R-058, R-059, R-065, R-068 through R-073)
 
-- In 3.4, test write coordination and recovery under contention. Choose size and request limits with representative workshop traffic. Check [R2 lifecycle timing](https://developers.cloudflare.com/r2/buckets/object-lifecycles/) and free-tier usage for frequent edits (R-058, R-059, R-065).
+GET `/api/soft-sites` returns columns, notes and lots by BBL. GET `/api/soft-sites.csv` downloads the latest protected copy. POST JSON to `/api/soft-sites` with distinct current `bbls` and either `type: "comment"` with one lot and a `comment`, or `type: "groups"` with a `memberships` object of group names to booleans and/or `create` containing a name and optional description. An empty selection can create an empty group. No arbitrary storage keys or file replacements.
+
+Initial limits are 240 reads and 60 writes per minute per IP using [Cloudflare's local rate limiter](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/), 256 KiB per request and 1 MiB per stored CSV. Allow up to 128 columns, 100 UTF-16 units for a new group name, 1,000 for a description and 8,000 for a comment. Limits accommodate all 7,792 BBLs in one membership edit. Use [owner recovery](../../README.md#initialize-and-recover-soft-sites) and verify lifecycle configuration before production.

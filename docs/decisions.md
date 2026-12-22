@@ -175,3 +175,7 @@ Keep descriptions with their group columns in the [CSV](specs/hosted-scenarios.m
 ## D-034 — Preserve stored values and guard spreadsheet downloads (OQ-2)
 
 Use one JavaScript CSV reader and writer for local validation and the planned Worker. The hosted CSV is the source for future edits, so keep the original text there. Apply a protective tab only to formula-like fields in the planner download. Preserve signed decimal numbers. The tab is part of the downloaded cell for programmatic readers. Spreadsheet behavior varies, especially after saving and reopening. See [export rules](specs/hosted-scenarios.md) and [OWASP guidance](https://owasp.org/www-community/attacks/CSV_Injection) (R-055, R-056, R-058, R-064, R-073).
+
+## D-035 — Coordinate Soft Sites edits in the Worker (OQ-1, OQ-2)
+
+Use one private R2 bucket and a fixed current key. Save the read version under a unique recovery key before a conditional write using its ETag. On contention reread and reapply the requested fields. An unsuccessful attempt may leave a redundant recovery file. Bound retries and report failure so a planner can retry. This keeps the complete CSV downloadable and supports one or two active editors. [R2 limits concurrent writes to one key](https://developers.cloudflare.com/r2/platform/limits/). Revisit this approach if the workshop requires sustained simultaneous editing (R-058, R-059, R-065, R-072).
