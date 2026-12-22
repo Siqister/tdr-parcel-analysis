@@ -1,6 +1,6 @@
 # Roadmap
 
-**Milestone 3 · In progress.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Chunk 3.3 is verified locally. Next is 3.4, shared Soft Sites edits and recovery in R2. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 3 · In progress.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Chunk 3.3 is verified locally. Chunks 3.4 and 3.5 are live. Finish workshop verification in 3.6. Next implementation is 4.1, private group filtering. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -224,23 +224,27 @@ Chunk 2.5 is committed in `251962a`. Review regressions cover classic scrollbars
 
 ### Chunk 3.4 — Store and update Soft Sites in R2
 
-**Implemented locally** on `codex/3-4-scenario-storage`. Wrangler dry run passed. The local R2 Worker returned 264 lots and accepted empty group creation. Four [Worker tests](../tests/worker.test.mjs) exercise concurrent changes, duplicate creation, unrelated fields, limits, recovery and private paths. Hosted evidence follows in 3.6.
+**Live** on the existing Worker. Branch `codex/3-4-scenario-storage`. See the [Worker tests](../tests/worker.test.mjs), [limits](specs/hosted-scenarios.md) and [recovery procedure](../README.md#initialize-and-recover-soft-sites).
 
-- [ ] R-051, R-052, R-055 through R-058, R-063, R-073 — Initialize the validated file once. Serve fresh reads and downloads via the Worker. Reject invalid and oversized edits, enforce tested request limits and exclude arbitrary file replacement. Measure representative traffic and storage against the free tier.
-- [ ] R-009, R-010, R-018, R-056, R-057, R-065, R-068 through R-072 — Test comment set/clear, empty and populated group creation, membership add/remove and bulk changes. Race two stale clients on different fields of one BBL, different lots, the same field and the same new group name. Verify unrelated edits survive, the last successful same-field write wins, duplicate creation fails safely and bulk changes succeed or fail together. Preserve extras and unmatched rows.
-- [ ] R-059, R-065 — Verify private recovery of the actual preceding CSV after each replacement, including rapid simultaneous edits. Test isolation from public access, 30-day retention and expiration. Document owner restoration.
+- [x] R-051, R-052, R-055 through R-058, R-063, R-073 — Seeded one private Standard R2 bucket and confirmed the remote file matched the 5,034-byte source. Both deployments preserved it. Verified rejection of oversized and invalid requests, fixed keys and download protection. A local burst of 65 invalid writes returned 59 validation errors and six HTTP 429 responses. A normal write uses one read and two puts. At 1,000 uncontended edits of 10 KB each that is 2,000 Class A operations, 1,000 Class B and about 10 MB of recovery data, within the [R2 free allowance](https://developers.cloudflare.com/r2/pricing/). Retries cost extra. This is an estimate, not a bill or a sustained-load guarantee.
+- [x] R-009, R-010, R-018, R-056, R-057, R-065, R-068 through R-072 — Tested set/clear, add/remove, empty and populated groups, stale clients, duplicate creation, invalid batches, custom fields and unmatched lots. Two concurrent edits to one lot via a local Worker using remote R2 completed in 856 and 2,821 ms. Both survived. Only the isolated rehearsal copy was edited.
+- [x] R-059, R-065 — Confirmed the enabled 30-day rule for `recovery/`. A race created three backup objects, including the original and the intermediate state. All three known URLs returned 404. Restored the isolated copy from the original backup and compared both restored and workshop CSVs byte for byte to source. Expiry verified by configuration, without waiting 30 days.
 
 ### Chunk 3.5 — Open, sync and download Soft Sites
 
-**Verified in the local Worker** on `codex/3-5-scenario-menu`. All 66 JS/Chrome checks passed. [Browser tests](../tests/map.test.mjs) downloaded a new group before Sync, forced a 503 and retried. The selected R8 lot, filtered count, coloring, tree scroll, lot position, map center and zoom were unchanged. Group controls follow in Milestone 4.
+**Live** on `codex/3-5-scenario-menu` with the spreadsheet correction from 3.6. Group controls follow in Milestone 4.
 
-- [x] R-001, R-007, R-008, R-027, R-030, R-055, R-057, R-063 — Open **Soft Sites** by default, show unmatched counts and offer **Sync** and **Download CSV** without planner uploads, switching or R2 credentials. Verify the local map still works without hosted data.
-- [ ] R-055, R-066, R-072, R-073 — Verify the download in a workshop spreadsheet app with harmless formula-like text and signed numbers. Change the hosted data in another session. Verify the first session stays unchanged, downloads the latest CSV without refreshing, then sees the change on Sync. Preserve map camera, tree position, view, selection, coloring and filters. Simulate a failed refresh and retry.
+- [x] R-001, R-007, R-008, R-027, R-030, R-055, R-057, R-063 — Verified Soft Sites, 264 annotated lots, four groups, one unmatched, Sync and Download CSV in Chrome. All 64 static app tests passed without R2. The disabled localhost preview remains available.
+- [x] R-055, R-066, R-072, R-073 — [Preview tests](../tests/map.test.mjs) downloaded a newly created group while the browser still had its old counts. Forced HTTP 503 and retried Sync. The selected lot, R8 filter, coloring, tree scroll, lot position, map center and zoom stayed unchanged. Numbers evaluated a tab-prefixed formula. Retested the corrected download with tab and apostrophe. Both `=1+2` and `+3+4` imported as text and −8.25 stayed numeric.
 
 ### Chunk 3.6 — Rehearse hosted access and recovery
 
-- [ ] R-002, R-028, R-051, R-052, R-055 through R-059, R-063 — Open and download on separate computers. Redeploy assets and refreshed parcels without replacing the CSV. Remove and restore a BBL and check retained data, rejoined annotations and owner recovery using test data.
-- [ ] R-042, R-058, OQ-5 — Repeat hosted benchmarks on the workshop network. Check that 20 planners can open, sync and download under the configured limits. Repeat with interactive edits in 4.4.
+**Workshop confirmation pending** on `codex/3-6-hosted-rehearsal`. Live version `38fa93c5-35aa-4f71-9540-abd40493eb2e`. [Rehearsal commands](../README.md#tests).
+
+- [x] R-002, R-028, R-051, R-055 through R-059, R-063 — On one Mac, 20 independent Chrome sessions opened the deployed app with staggered page loads. All 20 synced and downloaded matching CSVs in a parallel burst lasting 483 ms. Checked tree and map at 1024 and 1440 px. Verified owner recovery in 3.4.
+- [x] R-042, R-058, OQ-5 — Hosted Chrome 159 on Apple M4. Across three map runs median load was 1,278 ms, pan and zoom 59 FPS, selection 46 ms, full-area selection 96 ms. Filter and color changes took at most 147 ms. Tree median open was 134 ms at both widths, scroll 59 FPS at 1024 px and 60 FPS at 1440 px. Tree runs blocked street tiles. Measurements preceded the download-only correction.
+- [x] R-052, R-057 — After redeployment the remote CSV still matched the original. In the local Worker browser test, removing CB4 lot 1006700001 from the parcel response increased unmatched lots from one to two with its membership intact. Restoring the full response returned the count to one. Final checks passed, 67 Worker preview tests and 11 Python tests.
+- [ ] R-028, R-042, OQ-5 — Confirm Sync and Download CSV on a second computer and verify the workshop network. Repeat with interactive edits in 4.4.
 
 ## Milestone 4 — Collaborative scenarios
 

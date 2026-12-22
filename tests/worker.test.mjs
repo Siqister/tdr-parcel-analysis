@@ -95,5 +95,5 @@ test("private backups, uncached reads and protected download only", async () => 
   assert.equal((await response.json()).lots[p].comments, "=1+2")
   const download = await send(undefined, "/api/soft-sites.csv")
   assert.match(download.headers.get("Content-Disposition"), /soft-sites.csv/)
-  assert.equal(parseScenario(await download.text()).lots.get(p).comments, "\t=1+2")
+  assert.equal(parseScenario(await download.text()).lots.get(p).comments, "\t'=1+2")
 })

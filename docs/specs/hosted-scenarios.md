@@ -31,8 +31,8 @@ notes,From CB7 Needs Assessment,From CB4 Needs Assessment,,
 The [local check](../../README.md#check-soft-sites-locally) reads UTF-8 with an optional byte order mark. Accept CRLF, LF or CR record endings. Header names are case-sensitive. Only `group:` marks a group. The [CSV module](../../src/scenario.js) quotes every output field, doubles embedded quotes and separates records with CRLF.
 
 - Use `serializeScenario` for storage. Keep text as supplied, including formula-like contents. Read those values as data.
-- Use `downloadCsv` for spreadsheet downloads. Prefix a tab inside the quotes for cells beginning with `=`, `+`, `-`, `@`, their full-width equivalents, or a tab or line break. Check past leading whitespace and control characters too. Apply this to headers, descriptions, comments and custom values. Exempt plain signed decimals, including scientific notation.
-- This follows [OWASP’s Excel guidance](https://owasp.org/www-community/attacks/CSV_Injection). A CSV reader sees the added tab. Spreadsheet behavior can vary across applications and after re-saving. Use the stored file for recovery.
+- Use `downloadCsv` for spreadsheet downloads. Prefix a tab and apostrophe inside the quotes for cells beginning with `=`, `+`, `-`, `@`, their full-width equivalents, or a tab or line break. Check past leading whitespace and control characters too. Apply this to headers, descriptions, comments and custom values. Exempt plain signed decimals, including scientific notation.
+- This extends [OWASP’s Excel guidance](https://owasp.org/www-community/attacks/CSV_Injection). A CSV reader sees both added characters. Spreadsheet behavior can vary across applications and after re-saving. Use the stored file for recovery.
 
 ## Shared edits and private state (R-007 through R-010, R-018, R-055, R-065 through R-072)
 

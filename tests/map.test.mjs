@@ -1054,3 +1054,22 @@ if (process.env.WORKER_PREVIEW) {
     assert.deepEqual(await lot.boundingBox(), position)
   })
 }
+
+if (process.env.WORKER_PREVIEW) {
+  test("a missing parcel rejoins its retained Soft Sites annotation on refresh", async t => {
+    const page = await openPage(t)
+    await page.route("**/parcels.geojson", async route => {
+      const response = await route.fetch()
+      const data = await response.json()
+      data.features = data.features.filter(f => f.properties.BBL !== "1006700001")
+      await route.fulfill({ response, json: data })
+    }, { times: 1 })
+    for (const missing of [2,1]) {
+      const [response] = await Promise.all([page.waitForResponse(r => r.url().endsWith("/api/soft-sites")), page.goto(url)])
+      assert.equal((await response.json()).lots["1006700001"]["group:CB4"], "Y")
+      await page.locator("#scenario-title").click()
+      await page.getByText(new RegExp(missing + " unmatched")).waitFor()
+      await page.getByText(missing === 2 ? "7,791 parcels" : "7,792 parcels", { exact: true }).waitFor()
+    }
+  })
+}

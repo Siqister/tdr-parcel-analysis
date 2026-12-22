@@ -174,7 +174,7 @@ Keep descriptions with their group columns in the [CSV](specs/hosted-scenarios.m
 
 ## D-034 — Preserve stored values and guard spreadsheet downloads (OQ-2)
 
-Use one JavaScript CSV reader and writer for local validation and the planned Worker. The hosted CSV is the source for future edits, so keep the original text there. Apply a protective tab only to formula-like fields in the planner download. Preserve signed decimal numbers. The tab is part of the downloaded cell for programmatic readers. Spreadsheet behavior varies, especially after saving and reopening. See [export rules](specs/hosted-scenarios.md) and [OWASP guidance](https://owasp.org/www-community/attacks/CSV_Injection) (R-055, R-056, R-058, R-064, R-073).
+Use one JavaScript CSV reader and writer for local validation and the Worker. The hosted CSV is the source for future edits, so keep the original text there. Apply a protective tab and apostrophe only to formula-like fields in the planner download. Preserve signed decimal numbers. In the 3.6 rehearsal Apple Numbers evaluated a tab-prefixed test formula. Adding an apostrophe kept it literal. The prefix is part of the downloaded cell for programmatic readers. Spreadsheet behavior varies, especially after saving and reopening. See [export rules](specs/hosted-scenarios.md) and [OWASP guidance](https://owasp.org/www-community/attacks/CSV_Injection) (R-055, R-056, R-058, R-064, R-073).
 
 ## D-035 — Coordinate Soft Sites edits in the Worker (OQ-1, OQ-2)
 

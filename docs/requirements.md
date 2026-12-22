@@ -2,7 +2,7 @@
 
 **MVP scope.** [Milestones 1–5](roadmap.md) include the interactive map, zoning tree, cluster view, hosting and shared scenarios. The workshop uses one shared scenario, **Soft Sites**, with in-app editing, manual Sync and CSV download. Scenario management, planner uploads, other exports and login are outside the MVP. The letters A–G refer to the original brief.
 
-**Delivery status.** Milestones 1 and 2 are complete locally. They deliver the local map and zoning tree with shared coloring, filters and selection. The local scenario menu previews numbered files. Chunk 3.3 validates the Soft Sites CSV locally. Milestone 3 is in progress. The zoning tree covers [residential](specs/residential-zoning.md), [commercial](specs/commercial-zoning.md), [manufacturing, paired districts and PARK](specs/manufacturing-parks.md). The hosted map and tree are verified on two computers. Clustering and shared annotations remain open.
+**Delivery status.** Milestones 1 and 2 are complete locally. They deliver the local map and zoning tree with shared coloring, filters and selection. The local scenario menu previews numbered files. The hosted app loads Soft Sites, syncs and downloads CSVs. Milestone 3 rehearsal is in progress. The zoning tree covers [residential](specs/residential-zoning.md), [commercial](specs/commercial-zoning.md), [manufacturing, paired districts and PARK](specs/manufacturing-parks.md). The hosted map and tree are verified on two computers. In-app editing, group filters and clustering remain open.
 
 ## Users and constraints
 
@@ -28,7 +28,7 @@ The base data is an augmented MapPLUTO extract covering Uptown and Midtown Manha
 
 ## Hosted access and scenario files (OQ-1, OQ-2)
 
-See the [hosted scenario specification](specs/hosted-scenarios.md) and [decisions D-026 through D-028 and D-031 through D-034](decisions.md).
+See the [hosted scenario specification](specs/hosted-scenarios.md) and [decisions D-026 through D-028 and D-031 through D-035](decisions.md).
 
 - R-051 — Anyone with the URL can view and download the prepared parcels and current scenario and edit annotations without signing in. Only the owner administers source data, hosted storage and recovery copies.
 - R-052 — The owner can refresh attributes, add fields, revise geometry and add or remove parcels by preparing a revised GeoPackage locally and redeploying. App and data deployments preserve the hosted CSV. Join annotations to the refreshed parcels by BBL.
@@ -39,7 +39,7 @@ See the [hosted scenario specification](specs/hosted-scenarios.md) and [decision
 - R-057 — Report the count of unmatched BBLs, omit them from the views and retain their annotations through saves so they reappear if those parcels return.
 - R-058 — Use a long random URL, discourage search indexing, validate scenario writes and enforce size and request rate limits.
 - R-059 — Automatically preserve the previous CSV for owner recovery for 30 days whenever a shared edit replaces it. Keep backups inaccessible through the public app.
-- R-073 — In the [spreadsheet download](specs/hosted-scenarios.md), protect formula-like cells with a leading tab inside quotes. Preserve ordinary signed numbers and keep the stored annotations unchanged.
+- R-073 — In the [spreadsheet download](specs/hosted-scenarios.md), protect formula-like cells with a leading tab and apostrophe inside quotes. Preserve ordinary signed numbers and keep the stored annotations unchanged.
 
 ## Shared work and private exploration (D, E)
 
@@ -110,7 +110,7 @@ See the [hosted scenario specification](specs/hosted-scenarios.md) and [decision
 ## Brief questions and resolutions
 
 - OQ-1 — Resolved for the MVP. Cloudflare Workers, Static Assets and R2 with public URL access and owner-only administration (D-026, D-028).
-- OQ-2 — Resolved for the MVP. Soft Sites uses one hosted CSV, immediate in-app edits, manual Sync and download (D-031 through D-034).
+- OQ-2 — Resolved for the MVP. Soft Sites uses one hosted CSV, immediate in-app edits, manual Sync and download (D-031 through D-035).
 - OQ-3 — Which zoning rules define the tree, and where does a parcel that fits multiple branches appear? [Part A](specs/zoning-tree.md) settles organization and placement (R-043 through R-047). The [original review](roadmap.md#part-b-tracker) covered 68 primary codes. The [refresh](specs/zoning-tree.md) covers all 43 currently present, including two new codes.
 - OQ-4 — What makes parcels similar? Which attributes matter, and should filtering recompute clusters?
-- OQ-5 — Which rendering tools meet the interaction needs at the estimated parcel count? The local map uses MapLibre GL JS ([D-016](decisions.md)). The full tree uses HTML rectangles with a canvas overview ([D-023](decisions.md)). Verify both on workshop hardware before deployment. Evaluate clusters in Milestone 5.
+- OQ-5 — Which rendering tools meet the interaction needs at the estimated parcel count? The local map uses MapLibre GL JS ([D-016](decisions.md)). The full tree uses HTML rectangles with a canvas overview ([D-023](decisions.md)). See the hosted map and tree measurements in [3.6](roadmap.md). Evaluate clusters in Milestone 5.

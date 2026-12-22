@@ -63,11 +63,11 @@ export function parseScenario(csv) {
   return { columns, notes, lots }
 }
 
-// Only the spreadsheet copy gets a tab inside a quoted field. A signed
+// Only the spreadsheet copy gets a tab and apostrophe. A signed
 // decimal is data, but an expression beginning with one is still guarded.
 function spreadsheetCell(value) {
   if (/^[+-](?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(value)) return value
-  return /^[\s\x00-\x1f]*[=+@＝＋－＠\t\r\n-]/u.test(value) ? "\t" + value : value
+  return /^[\s\x00-\x1f]*[=+@＝＋－＠\t\r\n-]/u.test(value) ? "\t'" + value : value
 }
 
 function serialize({ columns, notes, lots }, forDownload) {

@@ -110,11 +110,11 @@ test("protect formula-like cells only in the spreadsheet copy, including headers
   for (const text of ["=1+1", "+1+2", "-5+2", "@name", "  =1", "\tfoo", "\nfoo", "\rfoo", "＠x", "＝x", "＋x", "－x"]) {
     row.comments = text
     const download = downloadCsv(scenario)
-    assert.ok(download.includes('"\t=custom"'))
-    assert.ok(download.includes('"\t@name"'))
+    assert.ok(download.includes(`"\t'=custom"`))
+    assert.ok(download.includes(`"\t'@name"`))
     const copy = parseScenario(download).lots.get("1000000001")
-    assert.equal(copy.comments, "\t" + text)
-    assert.equal(copy["\t=custom"], 'a",=2+2')
+    assert.equal(copy.comments, "\t'" + text)
+    assert.equal(copy["\t'=custom"], 'a",=2+2')
     assert.equal(parseScenario(serializeScenario(scenario)).lots.get("1000000001").comments, text)
   }
 })
