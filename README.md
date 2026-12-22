@@ -61,7 +61,9 @@ The [hosting script](src/host.py) copies only the listed app files into a fresh 
 
 For the existing Worker, set `WORKSHOP_PASSWORD` as a [Cloudflare secret](https://developers.cloudflare.com/workers/configuration/secrets/) under **Settings → Variables and Secrets**. Use a unique, randomly generated password from a password manager. Keep it out of Git, chat and command history. Share it privately with the planners. Everyone who knows it can view and download data and edit Soft Sites.
 
-Run `npm run host:deploy` with the prepared files. **Setting a secret alone leaves the old public code running.** The new Worker blocks access if the secret is absent. For a brand-new Worker, deploy first, then add the secret. To rotate it later, edit the secret in Cloudflare and deploy that change. Existing sessions will need to log in again.
+Let the dashboard deployment finish before running `npm run host:deploy` with the prepared files. **A dashboard secret change can deploy an older code version if the two operations overlap.** Always deploy from a revision that includes the login checks. The Worker blocks access if the secret is absent. For a brand-new Worker, deploy first, then add the secret.
+
+To rotate the password, open the current Worker settings in a fresh tab, edit the secret and deploy that change. Existing sessions will need to log in again. Repeat the access checks below after any deployment or rotation.
 
 In a private window, check the HTTPS URL shows only the login form. Before logging in, check that `/parcels.geojson`, `/api/soft-sites` and `/api/soft-sites.csv` each return 401. Log in on two computers. Confirm both views, the parcel count, Sync, Download CSV, the indexing header and the same missing private paths as in the preview. Record evidence in the [roadmap](docs/roadmap.md).
 

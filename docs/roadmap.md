@@ -1,6 +1,6 @@
 # Roadmap
 
-**Chunk 4.5 verified locally · Deployment pending before Milestone 5.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Chunk 3.3 is verified locally. Chunks 3.4 and 3.5 are live. The second-computer check passed. Only workshop network verification remains in 3.6. Chunks 4.1–4.3 are live. The 4.4 collaboration rehearsal passed. After shared login, compare candidate and skip examples to define cluster similarity. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Chunk 4.5 live · Second-computer login check pending.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Chunk 3.3 is verified locally. Chunks 3.4 and 3.5 are live. The second-computer check passed before login was added. Recheck access on the workshop network in 3.6. Chunks 4.1–4.3 are live. The 4.4 collaboration rehearsal passed. Next, compare candidate and skip examples to define cluster similarity. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -286,12 +286,14 @@ Workshop network performance remains open in 3.6. The rehearsal tested two simul
 
 ### Chunk 4.5 — Protect workshop access
 
-**Verified locally** on `codex/4-5-workshop-login`. All 11 Python, 72 static and 85 Worker preview tests passed. The Wrangler dry run passed. [Shared login](requirements.md) supersedes the URL-only access tested in 3.1 and 3.6. See [D-036](decisions.md).
+**Live** from `5df7a25` on `codex/4-5-workshop-login`. Cloudflare version `3845355e-575c-4f52-94e0-c2507c5dbbb7` received 100% of traffic on 2026-12-22. All 11 Python, 72 static and 85 Worker preview tests passed. The Wrangler dry run passed. [Shared login](requirements.md) supersedes the URL-only access tested in 3.1 and 3.6. See [D-036](decisions.md).
 
 - [x] R-074 — [Chrome](../tests/map.test.mjs) verified a masked field and **log in** button, incorrect password, retry with Enter, 7,792 parcels and reload. Reviewed the screen at 1024 × 700.
 - [x] R-075, R-058 — Direct GeoJSON, config, script, scenario and CSV requests returned 401 without login. [Worker tests](../tests/worker.test.mjs) confirmed no asset or storage access for unauthorized requests, including edits. Verified rate limiting, expiry, changed password, altered cookies and missing secret.
 - [x] R-020, R-028, R-066, R-072 — A draft survived session loss, login in another tab and Sync. Both [read-only](../tests/hosted-rehearsal.mjs) and [collaboration](../tests/collaboration-rehearsal.mjs) rehearsals ran on a disposable local Worker with 20 independent Chrome logins on one Mac. Two simultaneous edits survived and all 20 sessions synced and downloaded the expected CSV.
-- [ ] R-074, R-075 — [Set the workshop secret and deploy](../README.md#workshop-password). Verify anonymous direct requests are denied and repeat the signed-in flow on two computers. Next is 5.1.
+- [x] R-074, R-075 — The initial deployment overlapped the dashboard secret change. That change left the scenario API public. Redeployed after confirming the [secret](../README.md#workshop-password) by name. Two live checks returned 401 for anonymous parcel files, scenario reads, downloads and an empty edit request. Chrome rejected a wrong password. R2 public access via r2.dev was disabled and no custom domains were connected.
+- [x] R-020, R-052, R-055, R-075 — After the owner signed in, Chrome loaded 7,792 parcels in the map and tree, synced, downloaded and reloaded successfully. The parcel file, map and annotation scripts and config matched the prepared build with no-store and noindex. The R2 checksum before and after deployment matched the signed-in CSV download. No live annotations were edited. Private files remained inaccessible and a second browser context on the same Mac still required login.
+- [ ] R-028, R-074, R-075 — Repeat login, map, tree, Sync and Download CSV on a second computer during the workshop network check in 3.6. Next is 5.1.
 
 ## Milestone 5 — Clusters and MVP rehearsal
 
