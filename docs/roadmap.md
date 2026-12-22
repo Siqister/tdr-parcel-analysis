@@ -1,6 +1,6 @@
 # Roadmap
 
-**Milestone 4 · In progress.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Chunk 3.3 is verified locally. Chunks 3.4 and 3.5 are live. The second-computer check passed. Only workshop network verification remains in 3.6. Chunks 4.1–4.3 are live. Next is 4.4, the independent-planner rehearsal. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 4 complete · Next is 5.1.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Chunk 3.3 is verified locally. Chunks 3.4 and 3.5 are live. The second-computer check passed. Only workshop network verification remains in 3.6. Chunks 4.1–4.3 are live. The 4.4 collaboration rehearsal passed. Next, compare candidate and skip examples to define cluster similarity. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -245,7 +245,7 @@ Chunk 2.5 is committed in `251962a`. Review regressions cover classic scrollbars
 - [x] R-042, R-058, OQ-5 — Hosted Chrome 159 on Apple M4. Across three map runs median load was 1,278 ms, pan and zoom 59 FPS, selection 46 ms, full-area selection 96 ms. Filter and color changes took at most 147 ms. Tree median open was 134 ms at both widths, scroll 59 FPS at 1024 px and 60 FPS at 1440 px. Tree runs blocked street tiles. Measurements preceded the download-only correction.
 - [x] R-052, R-057 — After redeployment the remote CSV still matched the original. In the local Worker browser test, removing CB4 lot 1006700001 from the parcel response increased unmatched lots from one to two with its membership intact. Restoring the full response returned the count to one. Final checks passed, 67 Worker preview tests and 11 Python tests.
 - [x] R-028 — The project owner confirmed checking Soft Sites Sync and Download CSV on a second computer.
-- [ ] R-042, OQ-5 — Verify hosted performance on the workshop network. Repeat with interactive edits in 4.4.
+- [ ] R-042, OQ-5 — Verify hosted performance on the workshop network. Include the interactive edits rehearsed in 4.4.
 
 ## Milestone 4 — Collaborative scenarios
 
@@ -275,8 +275,12 @@ Build on the verified storage operations and menu from Milestone 3. Use the [des
 
 ### Chunk 4.4 — Rehearse with independent planners
 
-- [ ] R-007 through R-010, R-020, R-028, R-055 through R-059, R-065, R-066 — Alice creates Shortlist from P and Q. Without syncing, Bob saves a comment on P. Verify both changes in a fresh download. Alice and Bob each Sync from a different view. Check both edits and each planner’s original position, filters, coloring and selection.
-- [ ] R-009, R-058, R-065 through R-072, OQ-5 — Have both planners save different comments on P. Confirm the last successful comment wins and both memberships survive. Exercise Sync during a draft, concurrent bulk edits, failure and recovery. Rehearse with 20 connected planners and representative editing traffic.
+**Verified** on `codex/4-4-collaboration-rehearsal`. Ran the [Chrome rehearsal](../tests/collaboration-rehearsal.mjs) with a local Worker, first with disposable local storage and then with an isolated R2 copy of the original CSV under the expiring recovery prefix. Two editors and 18 viewers shared one Mac with external tiles blocked. The live workshop CSV checksum stayed unchanged. All 11 Python and 66 npm tests passed. No deployment needed.
+
+- [x] R-007 through R-010, R-020, R-028, R-055 through R-059, R-065, R-066 — Alice created Shortlist from 1006700001 and 1006740001. Bob commented on the first lot without syncing. His download contained both changes while his open group list stayed unchanged. Sync brought both edits to Alice’s tree and Bob’s map. Compared position, zoom, coloring, attribute and group filters, ANY/ALL and selection before and after. Checked the entire CSV including descriptions and the unmatched BBL.
+- [x] R-009, R-058, R-059, R-065 through R-072, OQ-5 — Bob’s later save replaced Alice’s comment and both Shortlist memberships survived. A draft survived failed and successful Sync and stayed out of the download. Cancel revealed Bob’s text. A simulated 503 left the bulk edit staged and storage unchanged. Alice retried adding CB7 while Bob removed CB4 on the same two lots. Both changes persisted in 2.31 s with R2. All 20 sessions then synced and downloaded the expected data in 590 ms. Verified six distinct preceding states in seven recovery objects, including a byte-identical seed. A redundant copy is expected under contention (D-035).
+
+Workshop network performance remains open in 3.6. The rehearsal tested two simultaneous editors per D-035. For 5.1, obtain a likely candidate and a parcel the planners would skip, with reasons for each choice.
 
 ## Milestone 5 — Clusters and MVP rehearsal
 
