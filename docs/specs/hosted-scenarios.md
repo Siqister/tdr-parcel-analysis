@@ -1,48 +1,61 @@
 # Hosted scenarios
 
-[Requirements](../requirements.md) · [Milestones 3 and 4](../roadmap.md) · [Decisions D-026 through D-028](../decisions.md)
+[Requirements](../requirements.md) · [Milestones 3 and 4](../roadmap.md) · [Decisions D-031 through D-034](../decisions.md) · [Desktop controls](visual.md)
 
-## Access and deployment (OQ-1, R-002, R-020, R-027, R-028, R-051, R-052)
+## Soft Sites (OQ-1, OQ-2, R-002, R-003, R-006, R-020, R-027, R-028, R-051, R-052, R-063)
 
-The owner prepares the [parcel extract](parcel-data.md) locally. Deploy the browser assets and prepared GeoJSON through Cloudflare Workers Static Assets. Keep the raw GeoPackage, credentials and backups out of the deployment. The owner updates the field configuration when adding fields for display. Recheck BBL identity and geometry when parcel boundaries change.
+The workshop uses one scenario, **Soft Sites**. The owner validates `data/raw/soft-sites.csv` and initializes `soft-sites.csv` in R2 once. That hosted CSV holds the shared annotations. Keep it independent of app and [parcel extract](parcel-data.md) deployments. Never reseed it during deployment. The local map and tree still run without Cloudflare credentials or a scenario.
 
-Store current scenario CSVs in R2 independently of releases. Route scenario requests through the Worker. Anyone with the URL has all planner permissions. The prepared data, scenario names, notes and extra columns are public. Retain local development without Cloudflare credentials.
+Serve prepared assets with Cloudflare Workers Static Assets. Route reads, edits and downloads through the Worker. Anyone with the URL can read and edit annotations and download all scenario columns. Keep the GeoPackage, credentials and recovery copies private. No planner upload, storage credentials or second scenario is needed.
 
-## Planner workflow (OQ-2, R-004 through R-008, R-021, R-024 through R-026, R-053 through R-055)
+## CSV contents (R-003, R-006, R-009, R-018, R-055 through R-057, R-064, R-068)
 
-| Planner action | Saved result |
-| --- | --- |
-| Create `Baseline` | A new `Baseline.csv` with a header and no parcel rows. An existing name cannot be overwritten by Create. |
-| Upload `Alternative.csv` for the first time | A new scenario called Alternative, available in the [scenario menu](visual.md). |
-| Download Alternative | The latest saved `Alternative.csv`, independent of any unsaved edits in the browser. |
-| Edit the file externally and upload under the same name | After validation and confirmation naming Alternative, replace the entire file. Omitted rows and columns are removed. |
-| Upload a copy named `Workshop 1.csv` | A separate scenario. Alternative remains unchanged. |
-| Switch scenarios | Load the latest saved copy and reset the private view per R-021. |
-
-The owner handles renames and deletions directly in hosted storage. A spreadsheet is an external editor. Changes enter the app only through upload. Other open copies stay unchanged until their users load or reload. In Milestone 4, Save writes the whole local copy and the last successful write wins, including after another planner's upload. No automatic merge. Never store private selections, filters, view settings or coloring in the file.
-
-## CSV contents (R-003, R-006, R-009, R-018, R-052, R-055 through R-057)
-
-Example using the existing sample's group convention plus a note.
+This example includes a custom numeric column.
 
 ```csv
-BBL,Note,group_1,group_2
-1006650211,"Review ownership, then discuss",y,y
-1006690001,,y,
+BBL,group:CB7,group:CB4,comments,score
+notes,From CB7 Needs Assessment,From CB4 Needs Assessment,,
+1006700001,,Y,"Review ownership, then discuss",0
+1006740001,Y,Y,,5
 ```
 
-- Use one row per annotated BBL and the same ten-digit key as the base data. Accept the existing sample without a Note column. A blank note means no comment. Each group has its own column with `y` for membership and blank otherwise.
-- Retain additional scenario columns and their cell values by BBL, including rows whose only annotation is an extra value. Preserve zeroes, leading zeroes and quoted text. Omit rows with no note, memberships or other values. Never copy base fields into the CSV or apply CSV values to the base dataset.
-- Count valid BBLs absent from the current extract separately from invalid rows. Hide unmatched rows from parcel views but preserve them through ordinary saves and downloads. Rejoin them when the BBL returns. A confirmed whole-file replacement takes precedence over retention.
-- Milestone 3 supports external editing and file exchange. Milestone 4 exposes notes and groups in the app. Extra attributes remain for external use only.
+- Require a header with `BBL` and one row per annotated lot. Use unique ten-digit text keys. Reject malformed CSV, inconsistent widths, duplicate headers, malformed or repeated BBLs and invalid flags. Identify the offending row or field. Validate unmatched rows too.
+- Each `group:<name>` column defines a group, even with zero members. Require a nonblank, unique name. Display the suffix, including punctuation. Read `Y` or `y` as membership and blank as absence. Write `Y` or blank. Preserve independent memberships.
+- Allow one optional metadata row marked `notes` in the BBL column. Recognize it anywhere after the header, write it directly below the header when present and exclude it from parcel counts. Group cells hold optional plain-text descriptions. Preserve these across edits, including when a group loses its last lot.
+- The optional `comments` column holds a single multiline text block per BBL. Blank means no comment. Add the column when first needed. Support quoted commas, quotes and line breaks.
+- Preserve all additional columns and values by BBL, including leading zeroes, negative numbers and zero. Keep rows with only a custom value. Omit a lot only when it has no memberships, comment or custom values. Never add base attributes or apply custom values to the base extract.
+- Retain valid unmatched BBLs in storage and downloads. Report their count, omit them from parcel views and rejoin by BBL if the parcel returns. The original four-row local checker fixture is separate from this format.
 
-## Public writes and recovery (R-051, R-054, R-058, R-059)
+### Storage and download formats (R-055, R-056, R-058, R-064, R-073)
 
-Use a long random URL and discourage indexing. Treat the URL as shareable. Avoid alternate public paths that bypass the Worker. Enforce filename, CSV structure, key and group validation on the server. Limit upload sizes and request rates. Reject invalid requests without changing the saved file. Give planners an actionable error.
+The [local check](../../README.md#check-soft-sites-locally) reads UTF-8 with an optional byte order mark. Accept CRLF, LF or CR record endings. Header names are case-sensitive. Only `group:` marks a group. The [CSV module](../../src/scenario.js) quotes every output field, doubles embedded quotes and separates records with CRLF.
 
-Before replacing a current file by upload or Save, retain the displaced contents for owner recovery. Keep copies separate from current scenarios, including when multiple overwrites occur close together. Make them recoverable for 30 days and configure automatic expiration. Verify that public requests cannot list, fetch or overwrite backups, even with a known backup name. Document owner restoration outside the app.
+- Use `serializeScenario` for storage. Keep text as supplied, including formula-like contents. Read those values as data.
+- Use `downloadCsv` for spreadsheet downloads. Prefix a tab inside the quotes for cells beginning with `=`, `+`, `-`, `@`, their full-width equivalents, or a tab or line break. Check past leading whitespace and control characters too. Apply this to headers, descriptions, comments and custom values. Exempt plain signed decimals, including scientific notation.
+- This follows [OWASP’s Excel guidance](https://owasp.org/www-community/attacks/CSV_Injection). A CSV reader sees the added tab. Spreadsheet behavior can vary across applications and after re-saving. Use the stored file for recovery.
 
-## Details to settle before implementation
+## Shared edits and private state (R-007 through R-010, R-018, R-055, R-065 through R-072)
 
-- Before 3.3, agree on how to distinguish group headers from extra columns without guessing from values. One proposal is to reserve a prefix for extra columns and keep existing group names unchanged. Define filename matching and spreadsheet-safe handling of formula-like text, including negative numbers. See [OWASP on CSV injection](https://owasp.org/www-community/attacks/CSV_Injection).
-- Before public writes in 3.4, choose and test size and request limits with representative files and workshop traffic. Check [R2 lifecycle timing](https://developers.cloudflare.com/r2/buckets/object-lifecycles/) when testing recovery and expiry.
+| Action | Result |
+| --- | --- |
+| Open Soft Sites | Read the latest saved annotations. All 7,792 current base parcels remain available, including lots without CSV rows. |
+| Check groups in the scenario menu | Change only this planner’s filter. No write. |
+| Confirm creation in the scenario menu | Save an empty group and optional description, regardless of selection. |
+| Check or uncheck a single lot in Add to… or remove a tag | Save that membership immediately. Both controls reflect the result. |
+| Apply a multi-lot edit | Save the requested membership changes together for the selected BBLs. Cancel or dismiss discards pending changes. |
+| Create from Add to… | Save the new group, description and selected memberships together. For a multi-lot selection, stage creation until Apply. |
+| Save a comment | Replace or clear just that BBL’s comment. Cancel abandons the draft without a write. |
+| Sync | Fetch the latest saved data. Refresh memberships, comments, descriptions and match counts while preserving private state. |
+| Download CSV | Fetch the latest saved file as `soft-sites.csv`, including empty groups, metadata, extra values and unmatched lots. Exclude drafts. Leave the browser copy untouched. |
+
+Persist each committed action immediately. A successful edit updates the planner’s affected values. Other changes arrive on open or Sync. Never send a stale browser snapshot as the replacement. Coordinate writes against the latest stored file so different fields, including on the same BBL, survive simultaneous edits. Use explicit membership additions and removals. Leave untouched groups and unselected lots alone. For conflicting edits to the same comment or membership, the last successful edit wins. Concurrent creation of the same group name must not replace the first group.
+
+Keep the active view, map camera, tree position and zoom, coloring, attribute filters, checked groups, ANY/ALL choice and selection private. Keep any unfinished comment tied to its BBL across Sync. Cancel shows the latest fetched text. Preserve pending edits on failure and allow retry. A failed refresh leaves the last loaded annotations usable.
+
+## Public writes and recovery (R-051, R-058, R-059, R-065, R-072)
+
+Use a long random URL and discourage indexing. Enforce server-side validation, size limits and request rate limits. Reject invalid changes without altering stored data. Show actionable errors. Preserve the actual preceding file for each successful replacement, including rapid successive edits. Keep backups separate, owner-only and recoverable for 30 days with automatic expiration. Verify public requests cannot list, read or overwrite them. Document owner restoration.
+
+## Implementation checks still open
+
+- In 3.4, test write coordination and recovery under contention. Choose size and request limits with representative workshop traffic. Check [R2 lifecycle timing](https://developers.cloudflare.com/r2/buckets/object-lifecycles/) and free-tier usage for frequent edits (R-058, R-059, R-065).

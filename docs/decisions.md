@@ -12,9 +12,13 @@ Planners can save a working selection as a named group. A parcel may be relevant
 
 ## D-003 — Reset private state on scenario changes
 
+**Update.** Scenario switching is deferred. D-032 preserves private state on Sync.
+
 Changing views within a scenario preserves the planner's exploration. Changing scenarios starts fresh, so a group filter or draft note cannot carry into the wrong scenario. This keeps state management simple at the cost of losing unsaved work ([R-014 through R-016 and R-021](requirements.md)).
 
 ## D-004 — Save and reload whole scenarios manually
+
+**Update.** Superseded by D-032 for all workshop edits.
 
 Typically one or two planners record decisions. The team can coordinate handoffs, so the app can avoid live synchronization, automatic merging and edit history. All 20 planners retain edit access.
 
@@ -134,11 +138,15 @@ Use Cloudflare Workers with Static Assets for the prepared app and parcel data, 
 
 ## D-027 — Use one CSV per scenario (OQ-2)
 
+**Update.** D-031 retains the CSV and defers planner uploads and switching. D-032 replaces whole-file saves.
+
 A planner can edit a downloaded file in Excel or Google Sheets and upload it using the same name to replace it or a new name to create a separate scenario. This keeps external editing independent of any spreadsheet service and fits D-004. Bring CSV exchange and scenario switching into Milestone 3. Keep in-app editing and manual Save and Reload in Milestone 4 (R-004 through R-007, R-024 through R-026, R-053 through R-055).
 
 Preserve additional columns without exposing controls for them. Keep unmatched rows through ordinary saves to prevent a temporary change in parcel coverage from losing work (R-052, R-056, R-057). An explicit replacement still replaces the whole file. See the [file rules](specs/hosted-scenarios.md).
 
 ## D-028 — Allow public collaboration with private recovery (OQ-1)
+
+**Update.** D-031 limits public edits to Soft Sites annotations. D-032 keeps recovery for each replacement.
 
 The owner accepts public read and write access for the current data and notes. Anyone who receives a forwarded URL has the same planner permissions. Revisit this decision before introducing sensitive data. Reduce accidental discovery and abuse, confirm upload replacements and keep 30 days of owner-only recovery copies. These copies support recovery from overwrites without adding user accounts or a planner-facing history (R-020, R-051, R-054, R-058, R-059).
 
@@ -149,3 +157,21 @@ The owner's quick calculation takes the highest use-specific FAR without street 
 ## D-030 — Divide selected rows by wide-street coverage (OQ-3, R-044 through R-046, R-062)
 
 The revised source resolves the earlier lack of 100-foot coverage. Revisit D-025 only for mixed rows with a documented change in FAR or height. Split the existing row after branch assignment to preserve priority, navigation and totals. Combine Full and Partial in the tree and keep them distinct in the filters and sidebar. Preserve conditional language where subarea boundaries are unknown. See the [rule review](specs/zoning-tree.md).
+
+## D-031 — Use Soft Sites for the workshop (OQ-1, OQ-2)
+
+Planners expect to work in the app. The owner initializes one R2 object, `soft-sites.csv`. Offer **Download CSV** in the app so all planners can retrieve the latest saved file without storage credentials. Defer scenario creation, switching and planner uploads. Retain public link access, server validation and owner-only recovery from D-026 through D-028 ([R-051 through R-059, R-063](requirements.md)).
+
+## D-032 — Save individual changes and pull updates on demand (OQ-2)
+
+An older browser copy must not erase someone else’s unrelated work. Apply each committed edit to the latest saved CSV, coordinating concurrent writes. The last successful edit to the same field wins. Retain the displaced file for recovery. This supersedes D-004 and the manual Save and Reload portion of D-027. No login, live updates or author history.
+
+Sync pulls saved data while planners keep their place, filters, selection and drafts. A refreshed group can change which lots match. D-003 concerns only a future scenario switch ([R-007 through R-009, R-065, R-066, R-072](requirements.md)).
+
+## D-033 — Separate private group filters from shared membership edits (OQ-2)
+
+Keep descriptions with their group columns in the [CSV](specs/hosted-scenarios.md) so a single download captures the group definitions, including empty groups. The scenario menu filters privately and can create an empty group. **Add to…** edits memberships or creates a group from the current selection. A single lot changes immediately. For many lots, mixed indicators and Apply / Cancel let planners review the scope before saving ([R-018, R-022, R-064, R-067 through R-071](requirements.md)).
+
+## D-034 — Preserve stored values and guard spreadsheet downloads (OQ-2)
+
+Use one JavaScript CSV reader and writer for local validation and the planned Worker. The hosted CSV is the source for future edits, so keep the original text there. Apply a protective tab only to formula-like fields in the planner download. Preserve signed decimal numbers. The tab is part of the downloaded cell for programmatic readers. Spreadsheet behavior varies, especially after saving and reopening. See [export rules](specs/hosted-scenarios.md) and [OWASP guidance](https://owasp.org/www-community/attacks/CSV_Injection) (R-055, R-056, R-058, R-064, R-073).

@@ -7,9 +7,9 @@ This specification supports [R-003, R-006, R-014 through R-017 and R-027](../req
 | Input | Contents | Use |
 | --- | --- | --- |
 | Augmented MapPLUTO geodatabase or GeoPackage | Parcel geometry, BBL and base attributes for the study area | Prepare a browser-readable dataset for the map, tree and clusters. |
-| Scenario CSV | BBL and manually prepared annotations | Check parcel references locally. Upload and download [hosted scenarios](hosted-scenarios.md) in Milestone 3. |
+| Scenario CSV | BBL and manually prepared annotations | Check parcel references locally. Initialize [Soft Sites](hosted-scenarios.md) and download the latest saved CSV in Milestone 3. |
 
-Both inputs live in the project folder during local development. The map must work without a scenario CSV. Loading a different scenario leaves the base dataset intact.
+Both inputs live in the project folder during local development. The map must work without a scenario CSV. Scenario edits leave the base dataset intact.
 
 ## Parcel identity
 
@@ -52,7 +52,7 @@ The [configuration](../../src/config.json) selects 45 attributes for details. Th
 | Landmark, HistDist | Landmark and historic district | string | 7673, 4407 | Color, filter by presence |
 | EDesigNum | E-designation | string | 7310 | — |
 
-The source BBL is REAL. Reject fractional, missing, malformed or duplicate base IDs. Store ten ASCII digits as text. The sample CSV has a BBL and two independent membership flags, group_1 and group_2. A y in both means membership in both, and blank means absent. There is no note column. The local sample check reports unmatched IDs separately and writes no annotations. The [hosted CSV rules](hosted-scenarios.md) cover notes, extra columns and retention of unmatched rows across saves (R-052 through R-057).
+The source BBL is REAL. Reject fractional, missing, malformed or duplicate base IDs. Store ten ASCII digits as text. The [local check](../../README.md#check-soft-sites-locally) validates `data/raw/soft-sites.csv` against the prepared BBLs using the [hosted CSV format](hosted-scenarios.md) (R-052, R-055 through R-057, R-064). The original four-row `data/raw/scenario_1.csv` fixture with `group_1`, `group_2` and lowercase `y` has a separate check. Neither check publishes annotations.
 
 ## Refresh (R-003, R-052, R-060 through R-062)
 

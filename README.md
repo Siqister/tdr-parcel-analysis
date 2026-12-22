@@ -6,7 +6,7 @@ TDR Parcel Analysis helps 20 urban planners shortlist parcels in Uptown and Midt
 
 In the tree, **Select by area** includes visible matching parcel centers inside or on the polygon. Click corners and double-click to finish. Hold Shift to add to your selection or press Escape to cancel. You can still click a dimmed parcel to inspect it.
 
-The planned workflow uses manual **Save scenario** and **Reload scenario**. Each save replaces the entire set of shared notes and groups. Planners should coordinate who saves, then reload before taking over. Reload discards local edits and resets the view.
+The planned [Soft Sites workflow](docs/specs/hosted-scenarios.md) saves each confirmed comment or group change immediately. **Sync** fetches other planners’ edits while preserving your view, filters and selection. **Download CSV** retrieves the latest saved file. The current scenario menu is still a preview.
 
 The first workshop is targeted for mid-January 2027.
 
@@ -30,7 +30,11 @@ Preparation lists the numbers from local `data/raw/scenario_<number>.csv` filena
 
 Run `npm ci` on initial setup and after dependency changes. Preparation verifies and replaces the GeoJSON, compiles Tailwind and copies the app, font and map library into the served directory. Repeat preparation after changing the extract or frontend. The [OpenFreeMap](https://openfreemap.org/quick_start/) basemap needs internet access. Street tiles and labels can fail independently of the local parcel layer.
 
-Optionally run `python3 src/prepare.py --check-csv data/raw/scenario_1.csv` to check group references. Serve only the prepared base parcels and app assets. Keep all data and credentials out of Git.
+### Check Soft Sites locally
+
+With the parcel extract prepared, run `node src/check-scenario.js` from the project root. It reads `data/raw/soft-sites.csv` by default. Pass a different path to check another copy. The command validates the [scenario format](docs/specs/hosted-scenarios.md), writes and rereads the CSV in memory, and reports group totals and unmatched BBLs against `data/prepared/parcels.geojson`. An invalid file exits with an error. A valid unmatched BBL stays in the scenario.
+
+To rebuild parcels and check the CSV together, run `python3 src/prepare.py --check-csv data/raw/soft-sites.csv`. The original `--check-csv data/raw/scenario_1.csv` still runs the separate four-row fixture check. Neither command copies annotations to the served directory. Keep data and credentials out of Git.
 
 ## Cloudflare hosting
 
@@ -107,7 +111,7 @@ Edit `filters` in [src/config.json](src/config.json), rerun preparation and refr
 
 ## Tests
 
-Run `python3 -m unittest discover -s tests -v` for the fixture checks. With Google Chrome installed and the map server running on port 8000, run `npm test` in a second terminal for the desktop checks against the 7,792-parcel extract. The tests simulate a basemap outage and a missing local file.
+Run `python3 -m unittest discover -s tests -v` for the Python fixture checks. Run `node --test tests/scenario.test.mjs` for CSV tests without a server. The full sample test requires both the original Soft Sites file and the prepared 3.2 extract. With Google Chrome installed and the map server running on port 8000, run `npm test` in a second terminal for the desktop checks against the 7,792-parcel extract. The tests simulate a basemap outage and a missing local file.
 
 Run `node tests/benchmark.mjs` separately with the same server, Chrome and internet access for the street tiles. Close other intensive workloads first. It prints the renderer, latencies in milliseconds and pan/zoom FPS for three browser contexts. Compare each run with the [Chunk 1.7 targets and results](docs/roadmap.md). The script checks the workflow and reports timings without failing on timing variance.
 

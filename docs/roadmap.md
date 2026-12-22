@@ -1,6 +1,6 @@
 # Roadmap
 
-**Milestone 3 · In progress.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Next is 3.3, CSV validation. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 3 · In progress.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Chunk 3.3 is verified locally. Next is 3.4, shared Soft Sites edits and recovery in R2. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -8,11 +8,11 @@
 | --- | --- | --- |
 | 1. Local parcel exploration | Inspect, color, filter and select parcels on a desktop map. | OQ-5 verified locally, workshop check pending |
 | 2. Zoning tree | Explore the same parcels by zoning while retaining analytical state. | OQ-5 verified locally, workshop check pending |
-| 3. Hosting and storage | Deploy the app, refresh parcels and exchange shared scenario CSVs. | OQ-1 and OQ-2 approach agreed, workshop check pending (OQ-5) |
-| 4. Collaborative scenarios | Shortlist parcels together with named groups, notes and manual Save and Reload. | |
+| 3. Hosting and storage | Host the app, refresh parcels and load, sync and download Soft Sites. | OQ-1 and OQ-2 approach agreed, workshop check pending (OQ-5) |
+| 4. Collaborative scenarios | Filter privately and save shared group and comment edits immediately. | |
 | 5. Clusters and workshop rehearsal | Explore similarity and verify the complete workflow across three views. | OQ-4 and OQ-5 for clusters |
 | 6. Data interchange and refinement | Consider other exports and workflow improvements after the MVP. | |
-| 7. Future scope | Keep login and future requests uncommitted. | |
+| 7. Future scope | Defer scenario management, login and future requests. | |
 
 **Schedule risk.** Workshop performance and similarity criteria remain open. Before Milestone 5, identify a few parcels planners expect to be similar or different. Use those examples to test the rules before building each full view. Reserve time before the workshop to rehearse on separate computers.
 
@@ -193,7 +193,7 @@ Chunk 2.5 is committed in `251962a`. Review regressions cover classic scrollbars
 
 ## Milestone 3 — Hosting and storage
 
-**In progress.** The owner approved Cloudflare and one CSV per scenario (OQ-1, OQ-2). See [D-026 through D-028](decisions.md), the [hosted scenario rules](specs/hosted-scenarios.md) and [requirements](requirements.md). Record evidence here as each chunk is verified.
+**In progress.** The owner approved one shared Soft Sites CSV in R2 with in-app editing, manual Sync and download (OQ-1, OQ-2). See [D-026 through D-028 and D-031 through D-034](decisions.md), the [hosted scenario rules](specs/hosted-scenarios.md) and [requirements](requirements.md). Record evidence here as each chunk is verified.
 
 ### Chunk 3.1 — Host the map and tree
 
@@ -214,56 +214,73 @@ Chunk 2.5 is committed in `251962a`. Review regressions cover classic scrollbars
 - [x] 3.2c · R-027, R-042, R-060 through R-062 — 11 Python and 52 JS/Chrome checks passed, including signed range filtering, map/tree fills, ordering and selection. Wrangler dry run passed. Chrome 159 on M4 gave median map load 446 ms, pan and zoom 59 FPS, full selection 94 ms. Median tree open was 102 ms at 1024 px and 114 ms at 1440 px, scroll 59 and 60 FPS.
 - [x] 3.2d · R-052, R-060 through R-062 — Deployed version `73d6fe63-f866-4b27-8ded-5bfb9b591644` to the same Worker after all 63 local checks passed. All seven changed assets matched the tested build byte for byte. Fresh Chrome sessions at 1440 and 1024 px on one Mac confirmed 7,792 parcels, 43 districts, both updated R8 labels, numbers above both diverging bars without the old headings, and selection retained on return to the map. Repeat with saved scenarios on separate computers in 3.6.
 
-### Chunk 3.3 — Define and validate CSV files
+### Chunk 3.3 — Validate the Soft Sites CSV
 
-- [ ] R-006, R-018, R-055 through R-058 — Resolve the [open file conventions](specs/hosted-scenarios.md) first. Test the four-row sample, empty scenarios, multiple groups, quoted notes, extra-only values, unmatched BBLs, malformed files and spreadsheet round trips.
+**Verified locally** on `codex/3-3-scenario-csv`. See the [commands](../README.md#check-soft-sites-locally), [format](specs/hosted-scenarios.md) and [tests](../tests/scenario.test.mjs). All 11 Python and 60 JavaScript/Chrome tests passed, including eight scenario tests with the local sample present.
 
-### Chunk 3.4 — Store current scenarios and recovery copies
+- [x] R-003, R-006, R-018, R-057, R-064 — Verified 264 unique annotated BBLs against 7,792 parcels. 263 matched and CB4 lot `1010510006` remained in the CSV. Verified four descriptions and totals of 188 BKREA, 20 CB7, 46 CB4 and 105 Crystal’s list. 89 lots belong to multiple groups. Both preparation paths produced unchanged parcel GeoJSON and source CSV digests. All four legacy fixture BBLs matched.
+- [x] R-009, R-055, R-056, R-064 — Verified empty groups, moved or absent metadata, first comment creation, lowercase flags, quoted multiline text, extra-only rows, signed numbers, zero, leading zeroes and removal after the last annotation. Python’s CSV reader independently matched every supplied field in both serialized outputs.
+- [x] R-058, R-064, R-073 — Verified rejection of malformed records, duplicate or invalid BBLs, duplicate metadata, blank or duplicate group names and invalid flags on unmatched rows. The CLI reported row 2 and `group:CB4` for a bad flag and rejected invalid UTF-8. Checked download-only tab prefixes, including quoted fields and signed-number exceptions, with JavaScript and Python CSV readers. Spreadsheet application behavior was not tested.
 
-- [ ] R-024, R-051, R-053, R-054, R-056 through R-059 — Test Worker and R2 listing, creation, reading and whole-file writes. Verify latest reads, preservation of unknown columns and unmatched rows, rejection of invalid and oversized writes, rate limits and isolation of backups. Measure representative writes against the free tier.
-- [ ] R-059 — Verify recovery after successive uploads and saves, including rapid replacements. Check the 30-day expiry policy and document owner restoration.
+### Chunk 3.4 — Store and update Soft Sites in R2
 
-### Chunk 3.5 — Manage scenarios in the browser
+**Next.** Use the 3.3 CSV module. Implement and test the shared operations before exposing editing controls.
 
-- [ ] R-004 through R-008, R-021, R-053 through R-057 — Create, list, switch, download, edit externally and upload from the menu. Test an empty list, a renamed copy, cancelled and confirmed replacement, invalid data and unmatched counts. Verify private view reset on switch and that other open copies stay unchanged.
+- [ ] R-051, R-052, R-055 through R-058, R-063, R-073 — Initialize the validated file once. Serve fresh reads and downloads via the Worker. Reject invalid and oversized edits, enforce tested request limits and exclude arbitrary file replacement. Measure representative traffic and storage against the free tier.
+- [ ] R-009, R-010, R-018, R-056, R-057, R-065, R-068 through R-072 — Test comment set/clear, empty and populated group creation, membership add/remove and bulk changes. Race two stale clients on different fields of one BBL, different lots, the same field and the same new group name. Verify unrelated edits survive, the last successful same-field write wins, duplicate creation fails safely and bulk changes succeed or fail together. Preserve extras and unmatched rows.
+- [ ] R-059, R-065 — Verify private recovery of the actual preceding CSV after each replacement, including rapid simultaneous edits. Test isolation from public access, 30-day retention and expiration. Document owner restoration.
 
-### Chunk 3.6 — Rehearse hosted file exchange
+### Chunk 3.5 — Open, sync and download Soft Sites
 
-- [ ] R-028, R-051 through R-057, R-059 — Have one planner upload and another open and download the same scenario on a separate computer. Check BBLs and annotations. Redeploy the app and refreshed parcels, remove and restore a BBL, and verify retained files, rejoined annotations and owner recovery.
-- [ ] R-042, R-058, OQ-5 — Repeat hosted benchmarks on the workshop network and check that 20 planners can load the app and exchange files under the selected limits. Record results and remaining issues.
+Depends on 3.4. Replace the hosted preview with the [scenario menu](specs/visual.md). Filtering and group creation follow in Milestone 4.
+
+- [ ] R-001, R-007, R-008, R-027, R-030, R-055, R-057, R-063 — Open **Soft Sites** by default, show unmatched counts and offer **Sync** and **Download CSV** without planner uploads, switching or R2 credentials. Verify the local map still works without hosted data.
+- [ ] R-055, R-066, R-072, R-073 — Verify the download in a workshop spreadsheet app with harmless formula-like text and signed numbers. Change the hosted data in another session. Verify the first session stays unchanged, downloads the latest CSV without refreshing, then sees the change on Sync. Preserve map camera, tree position, view, selection, coloring and filters. Simulate a failed refresh and retry.
+
+### Chunk 3.6 — Rehearse hosted access and recovery
+
+- [ ] R-002, R-028, R-051, R-052, R-055 through R-059, R-063 — Open and download on separate computers. Redeploy assets and refreshed parcels without replacing the CSV. Remove and restore a BBL and check retained data, rejoined annotations and owner recovery using test data.
+- [ ] R-042, R-058, OQ-5 — Repeat hosted benchmarks on the workshop network. Check that 20 planners can open, sync and download under the configured limits. Repeat with interactive edits in 4.4.
 
 ## Milestone 4 — Collaborative scenarios
 
-Build on Milestone 3 file exchange. Implement local editing, named groups, group filtering, the unsaved indicator and manual Save and Reload. Test a matching CSV row against its parcel details and verify an in-app save preserves extra columns and unmatched rows (R-003, R-006, R-017, R-056, R-057). Run the following examples in two independent browser sessions using the [agreed save model](decisions.md).
+Build on the verified storage operations and menu from Milestone 3. Use the [desktop controls](specs/visual.md) and [save rules](specs/hosted-scenarios.md). Run edits against a test copy.
 
-### Example meeting
+### Chunk 4.1 — Filter by group
 
-1. Alice and Bob open the same scenario in separate desktop browsers. Alice selects parcels P and Q. Bob selects parcel R (R-001, R-005, R-011, R-016).
-2. Alice creates “Shortlist” from P and Q, selects P alone and writes a note on P. She sees **Unsaved changes** until she saves the scenario. Bob still sees his selection of R and neither of Alice's edits (R-007 through R-010, R-024, R-026).
-3. Bob reloads. His selection clears. He sees Alice's group and note, creates “Needs review” from P and R and saves. Bob selects P alone. Its sidebar lists both groups and the note. Q belongs only to “Shortlist” (R-017, R-018, R-020, R-024, R-025).
-4. Bob selects R, colors parcels by attribute and filters by “Shortlist.” P and Q keep their full-opacity fill. R is dimmed with a contrasting outline. P has no extra annotation badge. Alice's view stays unchanged (R-008, R-014 through R-016, R-022, R-023).
-5. Bob selects P, edits its note and reloads without saving. The edit and unsaved indicator disappear. The view returns to the map with Land use coloring, no filters and no selection. Both saved groups and Alice's original note remain (R-025, R-026).
-6. Bob selects Q, creates a third group and switches to an empty scenario without saving. His selection clears. Switching back shows only the two saved groups and the original note in a fresh view (R-005, R-021).
+- [ ] R-008, R-015, R-016, R-022, R-023, R-036, R-037, R-039, R-046, R-047, R-067 — Check tooltips, active indicator, ANY default, ALL, Clear and Clear all filters. On the unchanged 3.2 extract with no attribute filters, BKREA and Crystal’s list yield 221 matches for ANY and 72 for ALL. CB7 and CB4 yield 65 and zero. No groups checked restores all 7,792 parcels.
+- [ ] R-014, R-022, R-041, R-049, R-066, R-067 — Combine with attribute filters. Check map, tree, counts, overview, dimming, polygon eligibility and selection persistence. Sync a membership change and recompute matches while preserving filters and color. No group coloring.
 
-### Overwrite example
+### Chunk 4.2 — Edit one parcel and create empty groups
 
-In a separate test, Alice and Bob load the same empty scenario. Alice saves a group. Bob adds a note to his older copy and saves without reloading, confirming any optional warning. When Alice reloads, she sees Bob's note and her group is gone (R-024, R-025).
+- [ ] R-017, R-018, R-065, R-067 through R-069 — Create an empty group from the top-left menu with and without a selection. Verify unique names, optional descriptions and empty columns after download and Sync. Check **Add to…** beside the address and BBL, removable tags and immediate writes. Removing a selected lot from a filtered group dims it while keeping it selected.
+- [ ] R-003, R-009, R-066, R-071, R-072 — Inspect **Current scenario** on annotated and unannotated lots. Save, cancel, clear and overwrite multiline comments. Protect drafts on Sync and selection changes. Test failed edits and retry. Check downloaded data after each action.
+
+### Chunk 4.3 — Edit multiple lots and create groups from selection
+
+- [ ] R-010, R-016, R-018, R-040, R-065, R-068, R-070 — Create a group from one or many selected lots using **Add to…**. For multiple lots, verify placement before **Clear selection**, counts and unchecked, mixed and checked states. Apply additions and removals to the selection including dimmed lots. Leave other groups and unselected members intact.
+- [ ] R-065, R-070, R-072 — Cancel staged changes including group creation without writing. Fail a bulk edit, verify no partial change and retry without losing the intended selection.
+
+### Chunk 4.4 — Rehearse with independent planners
+
+- [ ] R-007 through R-010, R-020, R-028, R-055 through R-059, R-065, R-066 — Alice creates Shortlist from P and Q. Without syncing, Bob saves a comment on P. Verify both changes in a fresh download. Alice and Bob each Sync from a different view. Check both edits and each planner’s original position, filters, coloring and selection.
+- [ ] R-009, R-058, R-065 through R-072, OQ-5 — Have both planners save different comments on P. Confirm the last successful comment wins and both memberships survive. Exercise Sync during a draft, concurrent bulk edits, failure and recovery. Rehearse with 20 connected planners and representative editing traffic.
 
 ## Milestone 5 — Clusters and MVP rehearsal
 
 1. **5.1** Define similarity attributes, missing-value handling and what filtering does to cluster membership. Check the proposed method against the example parcels.
 2. **5.2** Prototype the computation and layout on the full dataset. Evaluate the last part of OQ-5.
 3. **5.3** Integrate cluster exploration, parcel details, named group filtering, polygon selection in cluster coordinates and thematic colors (R-013 through R-017, R-022, R-041).
-4. **5.4** Rehearse on the hosted app. Select parcels on the map and verify the same selection, coloring and filter in the tree and clusters. Add parcels by area in the cluster view, then return to the map and verify the updated BBLs. Save the shortlist and have a second planner reload and confirm the same BBLs and notes (R-007, R-011 through R-018, R-024, R-025, R-028).
+4. **5.4** Rehearse on the hosted app. Select parcels on the map and verify the same selection, coloring and filter in the tree and clusters. Add parcels by area in the cluster view, then return to the map and verify the updated BBLs. Create a shortlist group and have a second planner Sync and confirm the same BBLs and comments while retaining their private view (R-007, R-011 through R-018, R-028, R-065 through R-070).
 
 ## After the MVP
 
-**Milestone 6** covers other exports and improvements based on workshop feedback. **Milestone 7** holds uncommitted requests, including login.
+**Milestone 6** covers other exports and improvements based on workshop feedback. **Milestone 7** holds deferred scenario creation, switching, planner CSV uploads and login (R-004, R-005, R-021, R-053, R-054).
 
 ## Discovery progress
 
 - [x] Confirm the meeting goal of shortlisting parcels for further investigation (confirmed by the project owner).
 - [x] Define group filtering, parcel details and shared editing access (R-017, R-020, R-022).
-- [x] Agree on manual scenario saves, reloads and overwrite behavior (D-004).
+- [x] Agree on immediate shared edits, private group filtering, manual Sync and latest CSV download (D-031 through D-033 supersede the D-004 workflow).
 - [x] Confirm all three views in the MVP and local development on one computer (project owner, D-005 and D-006).
 - [ ] Compare a likely candidate with a parcel the team would skip to guide attribute choices and test cases.

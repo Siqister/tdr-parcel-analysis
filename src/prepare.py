@@ -1,4 +1,4 @@
-"""Prepare the local map dataset and optionally check the sample group CSV."""
+"""Prepare the local map dataset and optionally validate a scenario CSV."""
 
 import argparse
 import csv
@@ -119,6 +119,7 @@ def validate(features, rows):
 
 
 def check_groups(stream, keys):
+    """Keep the original four-row preview fixture separate from Soft Sites."""
     rows = csv.DictReader(stream)
     groups = ["group_1", "group_2"]
     if rows.fieldnames != ["BBL", *groups]:
@@ -167,7 +168,7 @@ def prepare_app():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check-csv", type=Path)
+    parser.add_argument("--check-csv", type=Path, help="check a scenario against the prepared parcels")
     args = parser.parse_args()
     with sqlite3.connect(f"file:{SOURCE}?mode=ro", uri=True) as db:
         columns = {row[1] for row in db.execute(f'PRAGMA table_info("{LAYER}")')}
@@ -186,11 +187,18 @@ def main():
             json.dump(collection, file, separators=(",", ":"), allow_nan=False)
         staged.replace(target)
     prepare_app()
-    print(f"{len(keys):,} parcels verified against source → {target}")
-    if args.check_csv:
+    print(f"{len(keys):,} parcels verified against source → {target}", flush=True)
+    if not args.check_csv:
+        return
+    if args.check_csv.resolve() == (SOURCE.parent / "scenario_1.csv").resolve():
         with args.check_csv.open(encoding="utf-8-sig", newline="") as stream:
             matched, unmatched = check_groups(stream, keys)
         print(f"Matched {len(matched)} BBLs. Unmatched: {unmatched}")
+    else:
+        checker = Path(__file__).with_name("check-scenario.js")
+        result = subprocess.run(["node", checker, args.check_csv])
+        if result.returncode:
+            raise SystemExit(result.returncode)
 
 
 if __name__ == "__main__":
