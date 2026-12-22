@@ -188,6 +188,16 @@ main:has(#map[inert]) [role=alert].basemap { display: none }
 #group-filter label span { @apply block cursor-pointer rounded-md px-2 py-1 text-xs font-medium text-muted }
 #group-filter input:checked + span { @apply bg-white text-ink shadow-xs }
 #group-filter input:focus-visible + span { outline: 2px solid #5356a5 }
-#group-options label { @apply flex cursor-pointer items-center gap-2.5 rounded-md px-3 py-2 hover:bg-surface; overflow-wrap: anywhere }
-#group-options input { @apply size-3.5 shrink-0 cursor-pointer accent-ink }
+#group-options label, #memberships label { @apply flex cursor-pointer items-center gap-2.5 rounded-md px-3 py-2 hover:bg-surface; overflow-wrap: anywhere }
+#group-options input, #memberships input { @apply size-3.5 shrink-0 cursor-pointer accent-ink }
 #group-tip { overflow-wrap: anywhere; @apply pointer-events-none fixed z-30 max-w-80 rounded-lg bg-ink px-3 py-2 text-xs leading-5 text-white shadow-md }
+
+.edit-dialog { @apply m-auto w-[380px] rounded-2xl border border-rule p-6 text-sm text-ink shadow-xl }
+.edit-dialog::backdrop { background: #13151842 }
+.edit-dialog h2 { @apply text-lg font-semibold }
+.edit-input { @apply mt-1.5 block w-full resize-y rounded-lg border border-rule bg-white px-3 py-2 text-sm font-normal }
+.edit-button { @apply rounded-lg px-3 py-1.5 text-sm font-medium enabled:hover:bg-surface }
+.edit-button.primary { @apply bg-ink text-white enabled:hover:bg-[#34353b] disabled:opacity-50 }
+#tags button { @apply flex min-w-0 items-center gap-1.5 rounded-full bg-surface px-2.5 py-1 text-left text-xs font-medium hover:bg-[#e5e6ed]; overflow-wrap: anywhere }
+#tags button::after { content: "×"; @apply text-base leading-4 text-muted }
+#new-group [role=status]:not(:empty) { @apply mt-3 }

@@ -6,9 +6,16 @@ TDR Parcel Analysis helps 20 urban planners shortlist parcels in Uptown and Midt
 
 In the tree, **Select by area** includes visible matching parcel centers inside or on the polygon. Click corners and double-click to finish. Hold Shift to add to your selection or press Escape to cancel. You can still click a dimmed parcel to inspect it.
 
-The [Soft Sites menu](docs/specs/hosted-scenarios.md) in the Worker shows annotation, group and unmatched counts. In-app editing follows in Milestone 4. **Sync** fetches other planners’ edits while preserving your view, filters and selection. **Download CSV** retrieves the latest saved file. The static localhost menu remains a disabled preview.
+The [Soft Sites menu](docs/specs/hosted-scenarios.md) in the Worker shows annotation, group and unmatched counts. **Sync** fetches other planners’ edits while preserving your view, filters and selection. **Download CSV** retrieves the latest saved file. The static localhost menu remains a disabled preview.
 
 The first workshop is targeted for mid-January 2027.
+
+### Edit Soft Sites
+
+- **Soft Sites → Create new group** saves an empty group with a unique name and optional description, even when parcels are selected.
+- Select one parcel in the map or tree. Use **Add to…** to check or uncheck groups. The × on a **Current scenario** tag also removes membership. Each change is shared immediately. The checkboxes in the upper-left menu only filter your own view.
+- Edit **Comments** and choose **Save** to replace the shared text. Save an empty field to clear it. **Sync** preserves unfinished text. **Cancel** restores the most recently loaded or saved comment. Changing selection with a draft offers Save, Discard or Stay.
+- If a write fails, check the error and retry. Practice with `npm run host:preview` to keep test edits out of the workshop file.
 
 ## Local desktop map
 

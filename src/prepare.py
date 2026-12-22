@@ -158,7 +158,7 @@ def prepare_app():
     page = (src / "index.html").read_text(encoding="utf-8")
     page = page.replace("{{scenario_numbers}}", scenario_numbers(SOURCE.parent))
     (OUTPUT / "index.html").write_text(page, encoding="utf-8")
-    for name in ("map.js", "tree.js", "zoning-tree-config.json", "inspection.js", "selection.js", "coloring.js", "filters.js", "config.json"):
+    for name in ("map.js", "tree.js", "zoning-tree-config.json", "inspection.js", "annotations.js", "selection.js", "coloring.js", "filters.js", "config.json"):
         shutil.copyfile(src / name, OUTPUT / name)
     for name in ("maplibre-gl.js", "maplibre-gl.css", "LICENSE.txt"):
         shutil.copyfile(library / name, OUTPUT / name)

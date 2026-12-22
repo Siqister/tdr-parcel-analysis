@@ -49,7 +49,7 @@ export function areaSelection(points, vertices, matches, previous, add) {
   return next
 }
 
-export function enableSelection(map, features, sections, getMatches, onSelection) {
+export function enableSelection(map, features, sections, getMatches, onSelection, editor) {
   const tree = document.querySelector("#tree")
   const parcels = new Map(features.map(({ properties }) => [properties.BBL, properties]))
   // A separate lightweight source keeps selection independent of parcel paint changes.
@@ -68,11 +68,14 @@ export function enableSelection(map, features, sections, getMatches, onSelection
   function select(next) {
     hover(null)
     if (!next.size && !selected.size) return
+    const id = next.size === 1 ? next.values().next().value : null
+    if (editor && !editor.canLeave(id, () => select(next))) return
     map.getSource("selection").setData({
       type: "FeatureCollection", features: Array.from(next, id => outlines.get(id)),
     })
     selected = next
     show(selected)
+    editor?.select(id)
     onSelection(selected)
   }
   function hit(event) {
@@ -182,7 +185,16 @@ export function enableSelection(map, features, sections, getMatches, onSelection
     mode(false)
   }
   document.addEventListener("keydown", event => {
-    if (event.key !== "Escape") return
+    if (event.key !== "Escape" || document.querySelector("dialog[open]")) return
+    // Prevent this same Escape from dismissing a draft dialog opened below.
+    event.preventDefault()
+    // A pending save may have disabled the focused menu control.
+    const menu = document.querySelector("header details[open], #add-to[open]")
+    if (menu) {
+      menu.open = false
+      menu.querySelector("summary").focus()
+      return
+    }
     if (drawing.hidden) select(new Set())
     else mode(false)
   })

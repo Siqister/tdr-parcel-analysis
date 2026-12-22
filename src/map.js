@@ -1,3 +1,4 @@
+import { hostedScenario } from "./annotations.js"
 import { districts, renderTree } from "./tree.js"
 import { filterOpacity } from "./filters.js"
 import { setupAttributes } from "./coloring.js"
@@ -9,57 +10,6 @@ const fit = document.querySelector("#fit")
 const plus = document.querySelector("#plus")
 const minus = document.querySelector("#minus")
 
-function hostedScenario(features, setScenario) {
-  const keys = new Set(features.map(feature => feature.properties.BBL))
-  document.querySelector("#scenario-title").textContent = "Soft Sites"
-  document.querySelector("header details .menu").replaceWith(
-    document.querySelector("#hosted-scenario").content.cloneNode(true))
-  const sync = document.querySelector("#sync")
-  const download = document.querySelector("#download")
-  const summary = document.querySelector("#scenario-count")
-  const status = document.querySelector("#scenario-status")
-  let scenario
-
-  async function refresh() {
-    sync.disabled = true
-    status.textContent = "Syncing…"
-    try {
-      const response = await fetch("/api/soft-sites", { cache: "no-store" })
-      if (!response.ok) throw new Error()
-      const next = await response.json()
-      const ids = Object.keys(next.lots)
-      const missing = ids.filter(id => !keys.has(id)).length
-      const groups = next.columns.filter(field => field.startsWith("group:")).length
-      setScenario(next)
-      scenario = next
-      summary.textContent = [ids.length + " annotated lots", groups + " groups", missing + " unmatched"].join(" · ")
-      status.textContent = "Synced at " + new Date().toLocaleTimeString()
-    } catch {
-      status.textContent = scenario ? "Sync failed. Previous data retained. Try again." : "Could not load Soft Sites. Retry Sync."
-    } finally {
-      sync.disabled = false
-    }
-  }
-  sync.onclick = refresh
-  download.onclick = async () => {
-    download.disabled = true
-    try {
-      const response = await fetch("/api/soft-sites.csv", { cache: "no-store" })
-      if (!response.ok || !response.headers.get("Content-Type")?.startsWith("text/csv")) throw new Error()
-      const link = document.createElement("a")
-      link.href = URL.createObjectURL(await response.blob())
-      link.download = "soft-sites.csv"
-      link.click()
-      setTimeout(() => URL.revokeObjectURL(link.href), 30000)
-    } catch {
-      status.textContent = "Download failed. Try again."
-    } finally {
-      download.disabled = false
-    }
-  }
-  refresh()
-}
-
 const scenarios = document.querySelector("[data-scenarios]")
 const rowTemplate = document.querySelector("#scenario-row")
 for (const number of scenarios.dataset.scenarios.split(",").filter(Boolean)) {
@@ -69,19 +19,10 @@ for (const number of scenarios.dataset.scenarios.split(",").filter(Boolean)) {
 }
 
 document.addEventListener("click", event => {
-  for (const menu of document.querySelectorAll("header details[open]")) {
+  for (const menu of document.querySelectorAll("header details[open], #add-to[open]")) {
     if (!menu.contains(event.target)) menu.open = false
   }
 })
-document.querySelector("header").addEventListener("keydown", event => {
-  const menu = event.target.closest("details[open]")
-  if (event.key === "Escape" && menu) {
-    event.stopPropagation()
-    menu.open = false
-    menu.querySelector("summary").focus()
-  }
-})
-
 function showNotice(message) {
   notice.classList.toggle("basemap", message.startsWith("Some basemap"))
   notice.textContent = message
@@ -164,7 +105,7 @@ async function start() {
     count.textContent = (next ? next.size.toLocaleString("en-US") + " of " : "")
       + data.features.length.toLocaleString("en-US") + " parcels"
   })
-  if (document.documentElement.hasAttribute("data-hosted")) hostedScenario(data.features, setScenario)
+  const editor = document.documentElement.hasAttribute("data-hosted") ? hostedScenario(data.features, setScenario) : null
   const bounds = new maplibregl.LngLatBounds()
   for (const { geometry } of data.features) {
     const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates
@@ -205,7 +146,7 @@ async function start() {
     },
   })
   const selection = enableSelection(map, data.features, config.sections, () => matches,
-    ids => { if (!panel.hidden) tree.select(ids) })
+    ids => { if (!panel.hidden) tree.select(ids) }, editor)
   const treeButton = document.querySelector("#tree-view")
   const mapButton = document.querySelector("#map-view")
   function switchView(active) {

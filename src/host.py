@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 
 PUBLIC_FILES = (
-    "index.html", "style.css", "map.js", "tree.js", "inspection.js",
+    "index.html", "style.css", "map.js", "tree.js", "inspection.js", "annotations.js",
     "selection.js", "coloring.js", "filters.js", "config.json",
     "zoning-tree-config.json", "parcels.geojson", "maplibre-gl.js",
     "maplibre-gl.css", "LICENSE.txt", "dm-sans.woff2", "dm-sans-license.txt",

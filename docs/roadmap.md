@@ -1,6 +1,6 @@
 # Roadmap
 
-**Milestone 4 · In progress.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Chunk 3.3 is verified locally. Chunks 3.4 and 3.5 are live. The second-computer check passed. Only workshop network verification remains in 3.6. Next is 4.2, single-parcel editing and empty group creation. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 4 · In progress.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Chunk 3.3 is verified locally. Chunks 3.4 and 3.5 are live. The second-computer check passed. Only workshop network verification remains in 3.6. Chunk 4.2 is live. Next is 4.3, multi-parcel membership edits and creating groups from a selection. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -260,8 +260,11 @@ Build on the verified storage operations and menu from Milestone 3. Use the [des
 
 ### Chunk 4.2 — Edit one parcel and create empty groups
 
-- [ ] R-017, R-018, R-065, R-067 through R-069 — Create an empty group from the top-left menu with and without a selection. Verify unique names, optional descriptions and empty columns after download and Sync. Check **Add to…** beside the address and BBL, removable tags and immediate writes. Removing a selected lot from a filtered group dims it while keeping it selected.
-- [ ] R-003, R-009, R-066, R-071, R-072 — Inspect **Current scenario** on annotated and unannotated lots. Save, cancel, clear and overwrite multiline comments. Protect drafts on Sync and selection changes. Test failed edits and retry. Check downloaded data after each action.
+**Live and verified** on `codex/4-2-parcel-annotations`. Worker version `4fbc8ccd-2d4f-49ed-bc72-a11adc70eca1`. All 11 Python, 65 static app and 73 Worker preview checks passed, including four new [browser tests](../tests/map.test.mjs). All write tests used disposable local R2 data.
+
+- [x] R-017, R-018, R-065, R-067 through R-069 — Created empty groups with and without a selection. Checked duplicate rejection, optional description, failed creation and retry, CSV columns and Sync. Added two memberships on an unannotated lot. Removed one by tag while filtered and verified the selected lot dimmed and kept its other group. Unchecking the final group removed the empty CSV row.
+- [x] R-003, R-009, R-066, R-071, R-072 — Verified quoted multiline comments, overwrite, clearing and CSV values. A draft survived Sync over another planner’s change. Cancel restored that change. Tested Stay, Discard and Save on selection changes, Escape dismissal, failed saves and retries. A map draft survived a group edit, a view switch and a failed save on exit.
+- [x] Hosted check — Initial live checks timed out. Confirmed asset and API responses and repeated the checks twice in fresh Chrome sessions at 1024 and 1440 px. Verified CB4 on 1006700001, the checked menu item, preserved draft through Sync and view change, group dialog and Cancel with zero writes.
 
 ### Chunk 4.3 — Edit multiple lots and create groups from selection
 
