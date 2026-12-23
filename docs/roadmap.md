@@ -1,6 +1,6 @@
 # Roadmap
 
-**Chunk 4.5 live · Second-computer login check pending.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Chunk 3.3 is verified locally. Chunks 3.4 and 3.5 are live. The second-computer check passed before login was added. Recheck access on the workshop network in 3.6. Chunks 4.1–4.3 are live. The 4.4 collaboration rehearsal passed. Next, compare candidate and skip examples to define cluster similarity. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Milestone 4 complete · Next is 5.1.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Chunk 3.3 is verified locally. Chunks 3.4 and 3.5 are live. The owner verified shared login on a second computer and the workshop network. Workshop performance testing remains in 3.6. Chunks 4.1–4.3 are live. The 4.4 collaboration rehearsal passed. Next, compare candidate and skip examples to define cluster similarity. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -293,7 +293,7 @@ Workshop network performance remains open in 3.6. The rehearsal tested two simul
 - [x] R-020, R-028, R-066, R-072 — A draft survived session loss, login in another tab and Sync. Both [read-only](../tests/hosted-rehearsal.mjs) and [collaboration](../tests/collaboration-rehearsal.mjs) rehearsals ran on a disposable local Worker with 20 independent Chrome logins on one Mac. Two simultaneous edits survived and all 20 sessions synced and downloaded the expected CSV.
 - [x] R-074, R-075 — The initial deployment overlapped the dashboard secret change. That change left the scenario API public. Redeployed after confirming the [secret](../README.md#workshop-password) by name. Two live checks returned 401 for anonymous parcel files, scenario reads, downloads and an empty edit request. Chrome rejected a wrong password. R2 public access via r2.dev was disabled and no custom domains were connected.
 - [x] R-020, R-052, R-055, R-075 — After the owner signed in, Chrome loaded 7,792 parcels in the map and tree, synced, downloaded and reloaded successfully. The parcel file, map and annotation scripts and config matched the prepared build with no-store and noindex. The R2 checksum before and after deployment matched the signed-in CSV download. No live annotations were edited. Private files remained inaccessible and a second browser context on the same Mac still required login.
-- [ ] R-028, R-074, R-075 — Repeat login, map, tree, Sync and Download CSV on a second computer during the workshop network check in 3.6. Next is 5.1.
+- [x] R-028, R-074, R-075 — The project owner confirmed the second-computer and workshop network login checks and approved the release.
 
 ## Milestone 5 — Clusters and MVP rehearsal
 
