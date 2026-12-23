@@ -63,7 +63,7 @@ See the [hosted scenario specification](specs/hosted-scenarios.md) and [decision
 
 ### Working with groups and comments
 
-- R-067 — In the [scenario menu](specs/visual.md), check groups and choose ANY (OR, default) or ALL (AND). Show descriptions on hover. No checked groups means no restriction. Require all active attribute filters as well. Clear removes the group filter. Clear all filters includes it. Recompute matches after edits and Sync without changing selection. No group coloring.
+- R-067 — In the [scenario menu](specs/visual.md), check groups and choose **Any of** (OR, default) or **All of** (AND). Show descriptions on hover. No checked groups means no restriction. Require all active attribute filters as well. Clear removes the group filter. Clear all filters includes it. Recompute matches after edits and Sync without changing selection. No group coloring.
 - R-068 — **Create new group** in the scenario menu creates an empty group even with a selection. In **Add to…** it creates a group containing the selection. Both take a unique name and optional description.
 - R-069 — For one selected lot, **Add to…** beside the address and BBL lets a planner check or uncheck memberships immediately. Removable tags in **Current scenario** show the same memberships.
 - R-070 — For multiple lots, **Add to…** precedes **Clear selection**. Show all, some or none selected for each group with membership counts. **Apply** commits only requested changes across the selection together. **Cancel** makes no changes.
@@ -102,6 +102,12 @@ See the [hosted scenario specification](specs/hosted-scenarios.md) and [decision
 - R-048 — A planner can jump directly to any primary district or configured branch without changing filters, coloring or selection.
 - R-049 — See filter matches and selections across the entire tree in a linked overview. Click or drag to move the detail window. Zoom the detail rectangles without changing the working set.
 - R-050 — Clicking or selecting text in tree headings, row labels, counts and regulatory summaries preserves parcel selection and sidebar contents. Following a source link also preserves selection.
+
+## Workshop controls and map orientation
+
+- R-076 — Fill active attribute and group filter funnels with `#ff7847`. Preserve the current stroke and independent coloring outline. Hide each funnel when its filter clears (R-034, R-067).
+- R-077 — In the hosted menu, stack **Groups**, “Filter lots that belong to:” and a full-width toggle with equal **Any of** and **All of** segments above the group checkboxes. Preserve group matching and private selection (R-016, R-067).
+- R-078 — Keep the map at a fixed 29° bearing so Manhattan avenues run vertically. Point the north arrow toward true north. On open and **Fit study area**, frame all parcels at that bearing. Preserve the orientation through navigation, resize and view switches (R-011, R-029, R-039, R-047).
 
 ## Refreshed parcel analysis (R-052, OQ-3)
 

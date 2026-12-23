@@ -56,7 +56,7 @@ The [local check](../../README.md#check-soft-sites-locally) reads UTF-8 with an 
 
 Persist each committed action immediately. A successful edit updates the planner’s affected values. Other changes arrive on open or Sync. Never send a stale browser snapshot as the replacement. Coordinate writes against the latest stored file so different fields, including on the same BBL, survive simultaneous edits. Use explicit membership additions and removals. Leave untouched groups and unselected lots alone. For conflicting edits to the same comment or membership, the last successful edit wins. Concurrent creation of the same group name must not replace the first group.
 
-Keep the active view, map camera, tree position and zoom, coloring, attribute filters, checked groups, ANY/ALL choice and selection private. Keep any unfinished comment tied to its BBL across Sync. Cancel shows the latest fetched text. Preserve pending edits on failure and allow retry. A failed refresh leaves the last loaded annotations usable.
+Keep the active view, map camera, tree position and zoom, coloring, attribute filters, checked groups, **Any of** / **All of** choice and selection private. Keep any unfinished comment tied to its BBL across Sync. Cancel shows the latest fetched text. Preserve pending edits on failure and allow retry. A failed refresh leaves the last loaded annotations usable.
 
 ## Planner writes and recovery (R-058, R-059, R-065, R-072)
 

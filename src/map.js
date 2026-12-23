@@ -72,6 +72,40 @@ const lots = [
     paint: { "line-color": "#005347", "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1.2, 15, 3] } },
 ]
 
+const bearing = 29
+
+// Fit the parcel vertices along the screen axes. Rotating a north-up bounding
+// box would include empty corners and zoom out farther than necessary.
+function studyAreaCamera(features, container) {
+  const angle = bearing * Math.PI / 180
+  const cos = Math.cos(angle), sin = Math.sin(angle)
+  let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity
+  for (const { geometry } of features) {
+    const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates
+    for (const polygon of polygons) {
+      for (const point of polygon[0]) {
+        const { x, y } = maplibregl.MercatorCoordinate.fromLngLat(point)
+        const u = cos * x + sin * y, v = cos * y - sin * x
+        left = Math.min(left, u)
+        right = Math.max(right, u)
+        top = Math.min(top, v)
+        bottom = Math.max(bottom, v)
+      }
+    }
+  }
+
+  // MapLibre's Mercator world is 512 px wide at zoom zero. Recompute the
+  // scale for each fit so it uses the current window and clears the toolbar.
+  return () => {
+    const width = Math.max(1, container.clientWidth - 2 * 48)
+    const height = Math.max(1, container.clientHeight - 72 - 48)
+    const scale = Math.min(width / (right - left), height / (bottom - top))
+    const u = (left + right) / 2, v = (top + bottom) / 2 - (72 - 48) / (2 * scale)
+    const center = new maplibregl.MercatorCoordinate(cos * u - sin * v, sin * u + cos * v).toLngLat()
+    return { center, zoom: Math.log2(scale / 512), bearing }
+  }
+}
+
 async function start() {
   const response = await fetch("./parcels.geojson", { cache: "no-store" })
   if (!response.ok) throw new Error("Parcel request failed: " + response.status)
@@ -108,13 +142,9 @@ async function start() {
       + data.features.length.toLocaleString("en-US") + " parcels"
   })
   const editor = document.documentElement.hasAttribute("data-hosted") ? hostedScenario(data.features, setScenario) : null
-  const bounds = new maplibregl.LngLatBounds()
-  for (const { geometry } of data.features) {
-    const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates
-    for (const polygon of polygons) {
-      for (const point of polygon[0]) bounds.extend(point)
-    }
-  }
+  const container = document.querySelector("#map")
+  const camera = studyAreaCamera(data.features, container)
+  document.querySelector("#north").style.transform = `rotate(${-bearing}deg)`
 
   // Keep full records for details and filters. Tiles only need identity and color fields.
   const keys = ["BBL", ...(config.coloring?.attributes ?? []).map(a => a.key)]
@@ -122,7 +152,7 @@ async function start() {
     type: "Feature", geometry, properties: Object.fromEntries(keys.map(key => [key, properties[key]])),
   }))
   map = new maplibregl.Map({
-    container: "map", bounds, fitBoundsOptions: { padding: 48 },
+    container, ...camera(),
     canvasContextAttributes: { antialias: true },
     minZoom: 9, maxZoom: 20, boxZoom: false, dragRotate: false, pitchWithRotate: false,
     maxPitch: 0, touchPitch: false, attributionControl: false,
@@ -189,7 +219,7 @@ async function start() {
   map.addControl(new maplibregl.AttributionControl({ compact: false }), "bottom-right")
   plus.onclick = () => map.zoomIn()
   minus.onclick = () => map.zoomOut()
-  fit.onclick = () => map.fitBounds(bounds, { padding: 48, duration: 400 })
+  fit.onclick = () => map.easeTo({ ...camera(), duration: 400 })
   map.on("zoom", () => {
     plus.disabled = map.getZoom() >= map.getMaxZoom()
     minus.disabled = map.getZoom() <= map.getMinZoom()

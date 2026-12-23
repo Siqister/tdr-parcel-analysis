@@ -28,13 +28,13 @@ Open one dropdown at a time. Close on a second click, clicking outside, or Escap
 
 List one row per local `scenario_<number>.csv` filename, in numeric order. Only the number enters the page. No annotations load. Create new scenario stays visible even with an empty list. The preview ends when the hosted Soft Sites menu arrives.
 
-### Hosted scenario menu (R-008, R-022, R-030, R-055, R-057, R-063, R-066 through R-068, R-072)
+### Hosted scenario menu (R-008, R-022, R-030, R-055, R-057, R-063, R-066 through R-068, R-072, R-076, R-077)
 
-- Collapsed, show **Soft Sites** with a chevron. Use the existing funnel indicator when any group is checked.
+- Collapsed, show **Soft Sites** with a chevron. Show the same orange funnel as an active attribute filter when any group is checked.
 - Open, lead with **Soft Sites** and **Sync**. Provide **Download CSV** and report unmatched lot counts. Follow the [hosted scenario rules](hosted-scenarios.md) for reads, errors and preserving private state.
-- In Milestone 4, list each group as a checkbox with its description on hover or focus. Add **ANY (OR)** / **ALL (AND)** and **Clear** for just these checkboxes. Offer **Create new group** for an empty group with a required unique name and optional description. Keep **Use a new scenario** and the associated divider for future scope.
+- Place “Filter lots that belong to:” directly below **Groups**. On the next line, span the menu’s inner width with two equal segments, **Any of** (default) and **All of**. Keep the active segment white and show keyboard focus. List the group checkboxes below with descriptions on hover or focus. **Clear** resets just these checkboxes. Offer **Create new group** for an empty group with a required unique name and optional description. Keep **Use a new scenario** and the associated divider for future scope.
 
-Treat checked groups as one additional private filter. ANY matches at least one, ALL requires every checked group. With none checked, every lot passes this predicate, including lots absent from the CSV. Combine it with attribute filters using AND. Update attribute counts, map and tree matches, overview, and area selection eligibility using the same rules. Recompute after a saved membership change or Sync. Keep selected lots outlined even if newly dimmed. Clear all filters clears group choices too. No group colors or annotation badges.
+Treat checked groups as one additional private filter. **Any of** matches at least one checked group. **All of** requires every checked group. With none checked, every lot passes this predicate, including lots absent from the CSV. Combine it with attribute filters using AND. Update attribute counts, map and tree matches, overview, and area selection eligibility using the same rules. Recompute after a saved membership change or Sync. Keep selected lots outlined even if newly dimmed. Clear all filters clears group choices too. No group colors or annotation badges.
 
 ## Parcel selection and inspection (R-016, R-017, R-032, R-038 through R-041)
 
@@ -66,9 +66,9 @@ Show the proposed member counts as the planner makes changes. For a mixed group 
 
 **Apply** commits just the groups changed by the planner. **Cancel** closes without writing. Include selected dimmed lots and leave unselected members untouched. Both versions of **Add to…** offer **Create new group** with the same fields as the scenario menu. The selected lots become the initial members. For one lot, **Create group** saves immediately. For many, **Stage group** returns to the menu with the new name and options to edit or remove the proposed group before Apply. Show pending writes and actionable failures near the affected control.
 
-## Attribute dropdowns (R-008, R-014, R-034, R-035)
+## Attribute dropdowns (R-008, R-014, R-034, R-035, R-076)
 
-Use a single horizontally scrolling header row with arrow buttons. Keep the scenario menu and parcel count stationary. Each colorable attribute has a Color by switch, a legend and a None action. Opening a menu previews the legend without changing the map. Show a 2 px dark outline on the active coloring attribute. Show a funnel only for active filters. Leave the outline and icon independent.
+Use a single horizontally scrolling header row with arrow buttons. Keep the scenario menu and parcel count stationary. Each colorable attribute has a Color by switch, a legend and a None action. Opening a menu previews the legend without changing the map. Show a 2 px dark outline on the active coloring attribute. Only active filters show a funnel. Fill it with `#ff7847` and retain the 1.7-unit current-color stroke. Leave the outline and icon independent.
 
 Land use is the default. Activate one attribute at a time. Switch it off or choose None to restore uniform fill. Preserve inspection and map extent. Scales use the full extract. Counts follow R-037. A planner’s choice is private and should persist across views when they are added.
 
@@ -91,9 +91,9 @@ Land use is the default. Activate one attribute at a time. Switch it off or choo
 - Built FAR, lot area and building area use five quantiles. Take lower bounds at sorted indices floor(n × i / 5) for i from 0 through 4. Merge duplicate boundaries and keep ties together. Display observed ranges and counts.
 - Residential FAR, commercial FAR and year built use a linear gradient between observed minimum and maximum. Show endpoints and the populated count. Exclude missing values from all numeric scales and show them separately in gray. Treat year 0 as unknown and retain zero FAR and area.
 
-## Map (R-011, R-027, R-029)
+## Map (R-011, R-027, R-029, R-078)
 
-Start north up with the full local extract in frame. Use a pale monochrome street map. Keep river edges, street names and neighborhood labels quiet enough to distinguish the parcels. For None use periwinkle `#9492db` and `#434472` boundaries. Without filters, use 80% fill opacity. Active filters follow R-015 and R-037. At overview scale preserve the street grid. Increase boundary contrast as lots become individually legible. The uniform fill conveys no land use. Notes and memberships alone never change parcel appearance (R-023).
+Keep a fixed 29° bearing with the main Manhattan avenues vertical and numbered cross streets horizontal. Point the north arrow 29° left of vertical and hide it in the tree. Disable manual rotation. At startup and on **Fit study area**, center the full extract using the outermost parcel vertices in the rotated view, with 72 px clear at the top for the toolbar and at least 48 px on the other sides. Use the current viewport dimensions for each fit. Use a pale monochrome street map. Keep river edges, street names and neighborhood labels quiet enough to distinguish the parcels. For None use periwinkle `#9492db` and `#434472` boundaries. Without filters, use 80% fill opacity. Active filters follow R-015 and R-037. At overview scale preserve the street grid. Increase boundary contrast as lots become individually legible. The uniform fill conveys no land use. Notes and memberships alone never change parcel appearance (R-023).
 
 Drag or use arrow keys to pan. Use the wheel, double click, plus or minus to zoom. Fit the study area again with one button. Show scale and attribution. Keep the parcel count stable during navigation. Report loading and failures without presenting a false count. The local layer must still work if the context tiles fail.
 

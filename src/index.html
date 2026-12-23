@@ -31,11 +31,12 @@
           </div>
           <fieldset id="group-filter" hidden class="border-t border-rule py-2">
             <legend class="sr-only">Filter by group</legend>
-            <div class="flex items-center justify-between gap-2 px-3 py-1">
+            <div class="grid gap-1.5 px-3 py-1">
               <strong class="font-semibold">Groups</strong>
-              <div class="flex rounded-lg bg-surface p-0.5" role="group" aria-label="Match groups">
-                <label><input class="sr-only" type="radio" name="match" value="any" checked><span>ANY (OR)</span></label>
-                <label><input class="sr-only" type="radio" name="match" value="all"><span>ALL (AND)</span></label>
+              <span id="match-label" class="text-xs text-muted">Filter lots that belong to:</span>
+              <div class="grid grid-cols-2 rounded-lg bg-surface p-0.5 text-center" role="radiogroup" aria-labelledby="match-label">
+                <label><input class="sr-only" type="radio" name="match" value="any" checked><span>Any of</span></label>
+                <label><input class="sr-only" type="radio" name="match" value="all"><span>All of</span></label>
               </div>
             </div>
             <div id="group-options" class="mt-1 max-h-[min(38dvh,320px)] overflow-y-auto"></div>
@@ -232,7 +233,7 @@
           Select by area
         </button>
       </div>
-      <div class="absolute right-6 top-5 grid justify-items-center text-xs font-bold" aria-label="North is up">
+      <div class="absolute right-6 top-5 grid justify-items-center text-xs font-bold" id="north" role="img" aria-label="North points 29° left of vertical">
         N
         <svg aria-hidden="true" class="h-8 w-6" viewBox="0 0 24 32"><path fill="#fff" d="M12 2 3 29l9-5 9 5Z"/><path fill="currentColor" d="M12 2v22l-9 5Z"/></svg>
       </div>

@@ -104,7 +104,7 @@ test("desktop layout, full extract and navigation without street tiles", async t
     assert.equal(area.x, views.x + views.width + 12)
     assert.equal(area.y, views.y)
     assert.equal(area.height, views.height)
-    assert.ok(area.x + area.width < (await box('[aria-label="North is up"]')).x)
+    assert.ok(area.x + area.width < (await box("#north")).x)
   }
   await checkSelectionButton()
   const scale = page.locator(".maplibregl-ctrl-scale")
@@ -125,6 +125,59 @@ test("desktop layout, full extract and navigation without street tiles", async t
   assert.deepEqual(await box("#map"), { x: 280, y: 80, width: 744, height: 620 })
   await checkSelectionButton()
   assert.equal(await page.getByRole("status").first().innerText(), "7,792 parcels")
+})
+
+test("the 29° overview fits parcel vertices below the toolbar and keeps true north visible", async t => {
+  const page = await openPage(t)
+  await page.goto(url)
+  await page.getByText("7,792 parcels").waitFor()
+  const north = page.getByRole("img", { name: "North points 29° left of vertical" })
+  async function checkFit() {
+    await page.waitForFunction(() => !mapProbe.isMoving() && mapProbe.isSourceLoaded("lots"))
+    const frame = await page.evaluate(async () => {
+      const map = mapProbe
+      const { features } = await map.getSource("lots").getData()
+      const { clientWidth, clientHeight } = map.getContainer()
+      let left = Infinity, right = Infinity, top = Infinity, bottom = Infinity
+      for (const { geometry } of features) {
+        const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates
+        for (const polygon of polygons) {
+          for (const vertex of polygon[0]) {
+            const { x, y } = map.project(vertex)
+            left = Math.min(left, x)
+            right = Math.min(right, clientWidth - x)
+            top = Math.min(top, y)
+            bottom = Math.min(bottom, clientHeight - y)
+          }
+        }
+      }
+      return { bearing: map.getBearing(), left, right, top, bottom }
+    })
+    assert.ok(Math.abs(frame.bearing - 29) < 0.001)
+    assert.ok(Math.abs(frame.left - frame.right) < 1 && frame.left >= 47)
+    assert.ok(Math.abs(frame.top - 72) < 1 && Math.abs(frame.bottom - 48) < 1)
+    const angle = await north.evaluate(el => {
+      const matrix = new DOMMatrix(getComputedStyle(el).transform)
+      return Math.atan2(matrix.b, matrix.a) * 180 / Math.PI
+    })
+    assert.ok(Math.abs(angle + 29) < 0.001)
+  }
+  await checkFit()
+  await page.locator("#map canvas").focus()
+  await page.keyboard.press("Shift+ArrowRight")
+  await page.mouse.move(850, 450)
+  await page.mouse.down({ button: "right" })
+  await page.mouse.move(950, 450, { steps: 5 })
+  await page.mouse.up({ button: "right" })
+  await page.click("#tree-view")
+  await page.locator("#tree").waitFor()
+  assert.ok(await north.isHidden())
+  await page.click("#map-view")
+  await checkFit()
+  await page.setViewportSize({ width: 1024, height: 700 })
+  await page.waitForFunction(() => mapProbe.getCanvas().clientWidth === 744)
+  await page.click("#fit")
+  await checkFit()
 })
 
 test("missing parcel file shows an error and leaves map controls disabled", async t => {
@@ -277,6 +330,15 @@ test("scroll for attributes, change color, then restore uniform fill without los
   assert.match(await menu.innerText(), /247/)
 })
 
+async function checkFunnel(icon) {
+  assert.ok(await icon.isVisible())
+  const style = await icon.locator("path").evaluate(path => {
+    const { fill, stroke, strokeWidth } = getComputedStyle(path)
+    return { fill, stroke, strokeWidth }
+  })
+  assert.deepEqual(style, { fill: "rgb(255, 120, 71)", stroke: "rgb(19, 21, 24)", strokeWidth: "1.7px" })
+}
+
 test("live filters combine choices and ranges, update counts and preserve inspection", async t => {
   const page = await openPage(t)
   await page.setViewportSize({ width: 1280, height: 800 })
@@ -290,7 +352,7 @@ test("live filters combine choices and ranges, update counts and preserve inspec
   await check("Commercial")
   await check("Mixed use")
   assert.equal(await count(), "2,390 of 7,792 parcels")
-  assert.ok(await page.locator(".color-active.filter-active .filter-icon").isVisible())
+  await checkFunnel(page.locator(".color-active.filter-active .filter-icon"))
   await open("BuiltFAR")
   await menu.getByLabel("Max", { exact: true }).fill("4")
   assert.equal(await count(), "1,092 of 7,792 parcels")
@@ -298,6 +360,7 @@ test("live filters combine choices and ranges, update counts and preserve inspec
   const text = await menu.innerText()
   for (const n of ["837", "255", "3,404"]) assert.ok(text.includes(n))
   await menu.locator(".clear-filter").click()
+  assert.ok(await page.locator(".color-active .filter-icon").isHidden())
   assert.equal(await count(), "5,103 of 7,792 parcels")
   await open("BuiltFAR")
   assert.ok(await menu.getByLabel("Include missing values").isHidden())
@@ -1125,10 +1188,23 @@ if (process.env.WORKER_PREVIEW) {
     const open = () => page.click("#scenario-title")
     const group = name => page.locator("#group-options").getByRole("checkbox", { name, exact: true })
     const count = async n => assert.equal(await page.locator("#count").innerText(), n + " of 7,792 parcels")
-    const mode = value => page.locator("#group-filter label").filter({ hasText: value }).click()
+    const toggle = page.getByRole("radiogroup", { name: "Filter lots that belong to:" })
+    const mode = name => toggle.getByText(name, { exact: true }).click()
     const funnel = page.locator("header > details summary .filter-icon")
     await open()
-    assert.ok(await page.locator('[name=match][value=any]').isChecked())
+    const any = toggle.getByRole("radio", { name: "Any of" })
+    assert.ok(await any.isChecked())
+    const heading = await page.getByText("Groups", { exact: true }).boundingBox()
+    const prompt = await page.locator("#match-label").boundingBox()
+    const segments = await toggle.boundingBox()
+    assert.ok(heading.y + heading.height <= prompt.y && prompt.y + prompt.height <= segments.y)
+    const [anyWidth, allWidth] = await toggle.locator("label").evaluateAll(labels => labels.map(l => l.offsetWidth))
+    assert.equal(anyWidth, allWidth)
+    assert.equal(segments.width, (await page.locator("#group-filter").boundingBox()).width - 24)
+    await any.press("ArrowRight")
+    assert.ok(await toggle.getByRole("radio", { name: "All of" }).isChecked())
+    await page.keyboard.press("ArrowLeft")
+    assert.ok(await any.isChecked())
     await group("CB4").focus()
     await page.getByRole("tooltip", { name: "From CB4 Needs Assessment" }).waitFor()
     await group("CB7").hover()
@@ -1136,19 +1212,19 @@ if (process.env.WORKER_PREVIEW) {
     await group("BKREA (119 + 33)").check()
     await group("Crystal's list").check()
     await count(221)
-    await mode("ALL")
+    await mode("All of")
     await count(72)
     await page.click("#clear-groups")
     assert.ok(await funnel.isHidden())
     await group("CB7").check()
     await group("CB4").check()
     await count(0)
-    await mode("ANY")
+    await mode("Any of")
     await count(65)
     await group("CB4").uncheck()
     await count(20)
     await page.locator('[data-key="LandUse"] summary').click()
-    assert.ok(await funnel.isVisible())
+    await checkFunnel(funnel)
     const community = page.getByRole("checkbox", { name: "Community facilities", exact: true })
     assert.match(await community.locator("..").innerText(), /16$/)
     await community.check()
@@ -1165,7 +1241,7 @@ if (process.env.WORKER_PREVIEW) {
     assert.equal(await page.locator(".matches b").innerText(), "16")
     assert.equal(await page.locator(".lots span:not(.dim)").count(), 16)
     await open()
-    await mode("ALL")
+    await mode("All of")
     // Simulate another planner removing the first matching membership.
     await page.route("**/api/soft-sites", async route => {
       const response = await route.fetch()

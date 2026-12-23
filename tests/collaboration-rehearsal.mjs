@@ -106,7 +106,7 @@ try {
   await alice.locator("#attributes details[open] .color-toggle").click()
   await close(alice)
   await configure(alice, "CB4", "Commercial")
-  await alice.locator("#group-filter label").filter({ hasText: "ALL" }).click()
+  await alice.locator("#group-filter label").filter({ hasText: "All of" }).click()
   await configure(bob, "CB7", "Community facilities")
   const before = await Promise.all([state(alice), state(bob)])
   assert.deepEqual(before.map(s => s.view), ["tree-view", "map-view"])

@@ -185,3 +185,9 @@ Use one private R2 bucket and a fixed current key. Save the read version under a
 The extract now includes proprietary information. A forwarded link used to grant full access. The owner will give all 20 planners one password because everyone has the same permissions and the workshop needs no attribution. This supersedes the public access portions of D-028, D-031 and D-032 (R-002 and R-051 replaced by R-074 and R-075). Owner recovery and the loopback development workflow stay unchanged.
 
 Run the [Worker before every asset](https://developers.cloudflare.com/workers/static-assets/binding/#run_worker_first) so a direct GeoJSON request requires the same session as the workspace and Soft Sites. A signed cookie lasts 12 hours to cover a workshop day without adding a session database. Use a unique, randomly generated [Worker secret](https://developers.cloudflare.com/workers/configuration/secrets/). Rotating it ends access on subsequent requests for everyone. It cannot recall downloaded files or data already in an open tab.
+
+## D-037 — Distinguish filtering from selection and align the map to the grid
+
+Give both types of active filter the same orange funnel while preserving the separate outline for coloring. Use “Filter lots that belong to:” because checking groups changes the matches and leaves the planner’s working selection intact (R-034, R-067, R-076, R-077).
+
+The owner approved a fixed 29° bearing after comparing the study area and street-level views. The narrower overview makes room on either side, while the aligned grid makes block patterns, frontage and lot depth easier to compare. Fit the actual rotated parcels to avoid extra margins from rotating a north-up bounding box. Keep true north visible and omit manual rotation (R-011, R-078).
