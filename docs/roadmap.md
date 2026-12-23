@@ -1,6 +1,6 @@
 # Roadmap
 
-**Chunk 4.6 verified locally · Next is 5.1.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Chunk 3.3 is verified locally. Chunks 3.4 and 3.5 are live. The owner verified shared login on a second computer and the workshop network. Workshop performance testing remains in 3.6. Chunks 4.1–4.3 are live. The 4.4 collaboration rehearsal passed. Next, compare candidate and skip examples to define cluster similarity. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
+**Chunk 4.6 live and verified · Next is 5.1.** Milestones 1 and 2 are closed locally. Chunk 3.1 is complete. Chunk 3.2 is live and verified. Chunk 3.3 is verified locally. Chunks 3.4 and 3.5 are live. The owner verified shared login on a second computer and the workshop network. Workshop performance testing remains in 3.6. Chunks 4.1–4.3 are live. The 4.4 collaboration rehearsal passed. Next, compare candidate and skip examples to define cluster similarity. The first workshop target is mid-January 2027. The MVP covers Milestones 1–5, including clustering.
 
 ## Delivery plan
 
@@ -297,11 +297,12 @@ Workshop network performance remains open in 3.6. The rehearsal tested two simul
 
 ### Chunk 4.6 — Filter controls and Manhattan map orientation
 
-**Verified locally** on `codex/4-6-ui-refinements`. See the [visual specification](specs/visual.md), [D-037](decisions.md) and [Chrome checks](../tests/map.test.mjs). Preparation verified 7,792 parcels. All 11 Python, 73 static and 86 Worker preview tests passed. The Wrangler dry run passed. Deployment is pending.
+**Live** from `ef853dc` on `main` after merging `codex/4-6-ui-refinements`. See the [visual specification](specs/visual.md), [D-037](decisions.md) and [Chrome checks](../tests/map.test.mjs). Preparation verified 7,792 parcels. All 11 Python, 73 static and 86 Worker preview tests passed. The Wrangler dry run passed. Cloudflare version `bb137cce-6689-46fb-af8a-51c6ff9dff4d` received 100% of traffic on 2026-12-23.
 
 - [x] R-034, R-076 — Verified orange fill (`#ff7847`) and the existing 1.7-unit dark stroke on both active funnels. Clearing the filter hides the funnel and leaves the coloring outline intact.
 - [x] R-067, R-077 — Reviewed the label and two equal segments under Groups at 1440 × 1024 and 1024 × 700. Verified arrow-key changes, **Any of** by default, 221 matches for BKREA and Crystal’s list versus 72 for **All of**, and unchanged selection across filtering and Sync. The [20-session rehearsal](../tests/collaboration-rehearsal.mjs) preserved private views and produced matching downloads after concurrent edits on a disposable local Worker.
 - [x] R-011, R-039, R-047, R-078 — Projected every exterior vertex at initial load, after attempted manual rotation and a tree round trip, and after resizing and fitting. Verified 29° bearing, −29° arrow, horizontal centering and 72 px top and 48 px bottom margins. Reviewed the overview and street grid. Area selection covered all 7,792 lots and 583 with Commercial active.
+- [x] R-074 through R-078 — Live Chrome verified both orange funnels and strokes, stacked group controls with two 123 px segments, **Any of** by default and switching to **All of**. Zoom and Fit held the 29° bearing and −29° arrow. The deployed HTML, CSS, map script and parcels matched the build. An incorrect password failed and a fresh session still required login. Anonymous requests for data, scripts, downloads and edits returned 401. The private R2 checksum before and after deployment matched the signed-in CSV download.
 
 ## Milestone 5 — Clusters and MVP rehearsal
 
